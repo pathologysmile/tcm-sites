@@ -344,6 +344,7 @@ border-radius:6px;color:var(--ink-soft);font-family:var(--sans);font-size:12px;c
 }
 
 /* ---- 中医诊断学站补充：大纲要求折叠 / 原文块（同一套站形的增量） ---- */
+.lv-pg{background:#E9F0FA;color:#1B4F72;border:1px solid #CADCF0;font-variant-numeric:tabular-nums}
 .doc details{margin:16px 0;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
 .doc details>summary{cursor:pointer;padding:11px 15px;font-size:12.5px;color:var(--primary);font-weight:600;letter-spacing:.04em;list-style:none}
 .doc details>summary::-webkit-details-marker{display:none}
