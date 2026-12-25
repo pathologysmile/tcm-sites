@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六十一、针灸推拿基本操作 · 西学中学习全书</title>
+<style>
+:root{
+--primary:#0F766E;--secondary:#16D5C6;--accent:#0EA9A5;--accent-soft:#E8F3F1;--accent-ink:#0B4E49;
+--bg:#FCFDFD;--bg-app:#F4F8F7;--surface:#FFFFFF;--surface2:#F7FBFA;--line:#E6ECEB;
+--ink:#12312F;--ink-soft:#5E837F;--warn:#B45309;--warn-bg:#FDF3E7;--danger:#B42318;
+--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+--mono:ui-monospace,Consolas,"Courier New",monospace;
+--side:272px;--read:768px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;
+-webkit-font-smoothing:antialiased}
+
+/* ================= 壳 ================= */
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+
+/* ================= 左栏 ================= */
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
+background:var(--bg-app);border-right:1px solid var(--line)}
+.brand{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+.brand b{font-size:12px;letter-spacing:.22em;color:var(--primary);display:block;font-weight:700}
+.brand span{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-top:2px;letter-spacing:.02em}
+.brand em{display:block;font-size:11.5px;color:var(--ink-soft);font-style:normal;margin-top:3px}
+
+.pbox{padding:12px 18px;border-bottom:1px solid var(--line)}
+.pbar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;
+background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .35s ease}
+.ptxt{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-soft);margin-top:6px;
+letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.ptxt b{color:var(--primary);font-weight:700}
+
+.toc{flex:1;overflow:auto;padding:10px 8px 24px}
+.toc::-webkit-scrollbar{width:6px}
+.toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.grp{margin:2px 0 6px}
+.ghead{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;cursor:pointer;
+padding:7px 8px;border-radius:5px;text-align:left;font-family:var(--sans);color:var(--ink)}
+.ghead:hover{background:var(--accent-soft)}
+.ghead .tri{width:9px;height:9px;border-right:1.6px solid var(--ink-soft);border-bottom:1.6px solid var(--ink-soft);
+transform:rotate(45deg);transition:transform .18s;flex:none;margin-top:-3px}
+.grp.closed .ghead .tri{transform:rotate(-45deg);margin-top:0}
+.ghead .gt{flex:1;font-size:12.5px;font-weight:600;line-height:1.45}
+.ghead .gn{font-size:10.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;flex:none}
+.grp.closed .glist{display:none}
+.glist{list-style:none;margin:2px 0 4px;padding:0}
+.glist a{display:flex;gap:6px;align-items:flex-start;text-decoration:none;color:var(--ink-soft);
+font-size:12.5px;line-height:1.55;padding:5px 8px 5px 24px;border-radius:5px}
+.glist a:hover{background:var(--surface);color:var(--ink)}
+.glist a.on{background:var(--surface);color:var(--accent-ink);font-weight:600;
+box-shadow:inset 2px 0 0 var(--primary)}
+.glist a .ck{flex:none;width:11px;color:var(--primary);font-size:11px;margin-top:2px;opacity:.35}
+.glist a.done .ck{opacity:1}
+.glist a.done{color:var(--ink-soft)}
+.side-foot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg-app)}
+.side-foot button,.side-foot a{flex:1;text-align:center;font-size:11.5px;font-family:var(--sans);
+color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);
+border-radius:5px;padding:6px 0;cursor:pointer}
+.side-foot button:hover,.side-foot a:hover{color:var(--primary);border-color:var(--primary)}
+
+/* ================= 正文区 ================= */
+.main{padding:0 0 80px;min-width:0}
+.crumb{display:flex;align-items:center;gap:8px;padding:14px 46px;font-size:11.5px;color:var(--ink-soft);
+border-bottom:1px solid var(--line);letter-spacing:.04em}
+.crumb a{color:var(--ink-soft);text-decoration:none}
+.crumb a:hover{color:var(--primary)}
+.crumb .sep{opacity:.5}
+.doc{max-width:var(--read);margin:0 auto;padding:38px 46px 10px}
+.doc h1{font-size:29px;line-height:1.35;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--primary);font-weight:600;margin-bottom:10px;
+text-transform:uppercase}
+.lead{font-size:14px;color:var(--ink-soft);line-height:1.8;margin:14px 0 0;padding:14px 16px;
+background:var(--surface2);border-left:2px solid var(--primary);border-radius:0 5px 5px 0}
+.lead p{margin:0 0 6px}
+.lead p:last-child{margin:0}
+
+/* 页内小节胶囊 */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 4px;padding:0;list-style:none}
+.pills a{display:inline-block;font-size:11.5px;color:var(--ink-soft);text-decoration:none;
+border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:3px 11px}
+.pills a:hover{color:var(--primary);border-color:var(--primary)}
+
+/* markdown 正文 */
+.doc h2{font-size:20px;margin:40px 0 12px;font-weight:700;line-height:1.45}
+.doc h3{font-size:16.5px;margin:34px 0 10px;font-weight:700;line-height:1.5;padding-left:11px;
+border-left:3px solid var(--primary)}
+.doc h4{font-size:15px;margin:22px 0 8px;font-weight:600;color:var(--accent-ink)}
+.doc p{margin:11px 0}
+.doc ul,.doc ol{margin:11px 0;padding-left:22px}
+.doc li{margin:5px 0}
+.doc li::marker{color:var(--primary)}
+.doc strong{font-weight:700;color:var(--accent-ink)}
+.doc a{color:var(--primary)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.doc blockquote{margin:16px 0;padding:12px 16px;background:var(--surface2);
+border-left:2px solid var(--line);color:var(--ink-soft);font-size:14px;border-radius:0 5px 5px 0}
+.doc blockquote p{margin:0 0 6px}
+.doc blockquote p:last-child{margin:0}
+.doc code{font-family:var(--mono);font-size:12.5px;background:var(--surface2);
+border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+
+/* 表格 */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.doc table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.65}
+.doc th{background:var(--accent-soft);color:var(--accent-ink);font-weight:600;text-align:left;
+padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.doc td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc tr:last-child td{border-bottom:0}
+.doc tbody tr:nth-child(even){background:var(--surface2)}
+.doc td:first-child{color:var(--accent-ink);font-weight:600;min-width:86px}
+.doc th:first-child{min-width:86px}
+
+/* 出处 / 互见 段 */
+.doc p.src,.doc p.xsee{font-size:12.5px;color:var(--ink-soft);background:var(--surface2);
+border:1px solid var(--line);border-radius:5px;padding:8px 12px;margin:10px 0}
+.doc p.src strong,.doc p.xsee strong{color:var(--primary);font-size:11.5px;letter-spacing:.08em}
+
+/* 页脚翻页 */
+.pager{max-width:var(--read);margin:48px auto 0;padding:0 46px;display:grid;
+grid-template-columns:1fr 1fr;gap:12px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);background:var(--surface);
+border-radius:8px;padding:13px 16px;color:var(--ink)}
+.pager a:hover{border-color:var(--primary)}
+.pager .k{font-size:10.5px;letter-spacing:.16em;color:var(--ink-soft);display:block;margin-bottom:4px}
+.pager .t{font-size:13.5px;font-weight:600;line-height:1.5}
+.pager a.nx{text-align:right}
+.pager a.dis{visibility:hidden}
+
+/* 标记条 */
+.markbar{max-width:var(--read);margin:26px auto 0;padding:0 46px}
+.mark{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);
+background:var(--surface);border-radius:8px;padding:13px 16px;cursor:pointer;
+font-family:var(--sans);font-size:13.5px;color:var(--ink);text-align:left}
+.mark:hover{border-color:var(--primary)}
+.mark .box{width:19px;height:19px;border:1.5px solid var(--ink-soft);border-radius:4px;flex:none;
+display:grid;place-items:center;font-size:12px;color:transparent}
+.mark.on{border-color:var(--primary);background:var(--accent-soft)}
+.mark.on .box{background:var(--primary);border-color:var(--primary);color:#fff}
+.mark .hint{margin-left:auto;font-size:11.5px;color:var(--ink-soft)}
+
+/* ================= 封面 ================= */
+.cover{max-width:1000px;margin:0 auto;padding:56px 46px 80px}
+.cv-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);
+padding-bottom:18px}
+.cv-brand b{font-size:12px;letter-spacing:.24em;color:var(--primary);display:block}
+.cv-brand span{font-size:11.5px;color:var(--ink-soft)}
+.cv-date{font-size:11.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.cv-title{font-size:46px;line-height:1.22;font-weight:700;letter-spacing:-.02em;margin:40px 0 0}
+.cv-sub{font-size:15px;color:var(--ink-soft);margin:14px 0 0;line-height:1.9;max-width:640px}
+.cv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:1px;background:var(--line);
+border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:34px 0 0}
+.cv-stats div{background:var(--surface);padding:14px 12px}
+.cv-stats b{display:block;font-size:22px;font-weight:700;color:var(--primary);
+font-variant-numeric:tabular-nums;line-height:1.2}
+.cv-stats span{display:block;font-size:11px;color:var(--ink-soft);margin-top:3px;letter-spacing:.04em}
+
+.cv-prog{margin:26px 0 0;border:1px solid var(--line);border-radius:8px;background:var(--surface);
+padding:18px 20px}
+.cv-prog .row{display:flex;align-items:baseline;justify-content:space-between;font-size:12.5px;
+color:var(--ink-soft);margin-bottom:8px}
+.cv-prog .row b{font-size:24px;color:var(--primary);font-variant-numeric:tabular-nums}
+.cv-prog .pbar{height:7px}
+.cv-grp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;margin-top:16px}
+.cv-grp div{font-size:11.5px;color:var(--ink-soft);display:grid;grid-template-columns:1fr auto;
+gap:4px 8px;align-items:baseline}
+.cv-grp .gbar{grid-column:1/-1;height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.cv-grp .gbar i{display:block;height:100%;background:var(--primary);width:0}
+.cv-grp [data-gn]{font-variant-numeric:tabular-nums;opacity:.85}
+.cv-cta{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.cv-cta a{text-decoration:none;font-size:13px;padding:10px 20px;border-radius:6px;
+border:1px solid var(--primary);color:var(--primary)}
+.cv-cta a.pri{background:var(--primary);color:#fff}
+.cv-cta a:hover{opacity:.85}
+
+.cv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:34px 0 0}
+.cv-card{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:18px 20px;
+text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:border-color .15s}
+.cv-card:hover{border-color:var(--primary)}
+.cv-card .n{font-size:10.5px;letter-spacing:.18em;color:var(--primary);font-weight:600}
+.cv-card .h{font-size:17px;font-weight:700;margin:8px 0 6px;line-height:1.4}
+.cv-card .d{font-size:12.5px;color:var(--ink-soft);line-height:1.7;flex:1}
+.cv-card .m{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;
+align-items:center;gap:8px;font-size:11px;color:var(--ink-soft)}
+.cv-card .m .gbar{flex:1;height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.cv-card .m .gbar i{display:block;height:100%;background:var(--primary);width:0}
+
+.cv-foot{margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:11px;
+color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* 编门页 */
+.gate-list{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
+.gate-list li{border-bottom:1px solid var(--line)}
+.gate-list a{display:flex;gap:12px;align-items:baseline;padding:11px 2px;text-decoration:none;color:var(--ink)}
+.gate-list a:hover{color:var(--primary)}
+.gate-list .no{font-size:11.5px;color:var(--ink-soft);width:34px;flex:none;
+font-variant-numeric:tabular-nums}
+.gate-list .tt{flex:1;font-size:14px}
+.gate-list .ck{width:12px;font-size:11px;color:var(--primary);opacity:.3;flex:none}
+.gate-list a.done .ck{opacity:1}
+
+@media (max-width:900px){
+.shell{grid-template-columns:1fr}
+.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+.toc{max-height:44vh}
+.doc,.pager,.markbar{padding-left:22px;padding-right:22px}
+.crumb{padding:12px 22px}
+.cover{padding:34px 22px 60px}
+.cv-title{font-size:32px}
+.cv-stats{grid-template-columns:repeat(3,1fr)}
+.cv-grp{grid-template-columns:1fr}
+.cv-grid{grid-template-columns:1fr}
+.pager{grid-template-columns:1fr}
+}
+
+/* 教材图版 */
+.doc img{max-width:100%;height:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:20px 0 26px}
+.figs figure{margin:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 8px 6px;text-align:center}
+.figs img{margin:0 auto;max-height:280px;width:auto}
+a.zoom{display:block;cursor:zoom-in}
+a.zoom img{border:0}
+.figs figcaption{font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.55}
+.fig-one{margin:20px 0;text-align:center}
+.fig-one img{max-width:100%;width:520px;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px}
+.fig-one figcaption{font-size:12.5px;color:var(--ink-soft);margin-top:8px}
+
+/* ================= 交互增强 v2 ================= */
+.rprog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:92;pointer-events:none}
+.rprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .08s linear}
+
+/* 侧栏搜索入口 */
+.sfind{padding:10px 12px;border-bottom:1px solid var(--line)}
+.sfind button{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border:1px solid var(--line);
+background:var(--surface);border-radius:6px;font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);cursor:text;text-align:left}
+.sfind button:hover{border-color:var(--primary);color:var(--primary)}
+.sfind kbd{margin-left:auto;font:10.5px var(--mono);border:1px solid var(--line);border-radius:3px;
+padding:1px 4px;color:var(--ink-soft);background:var(--surface2)}
+
+/* 面包屑行工具 */
+.crumb .tools{margin-left:auto;display:flex;align-items:center;gap:6px}
+.crumb .tools button{border:1px solid var(--line);background:var(--surface);border-radius:5px;
+font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);cursor:pointer;padding:3px 8px;line-height:1.6}
+.crumb .tools button:hover{color:var(--primary);border-color:var(--primary)}
+.crumb .seg{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--surface)}
+.crumb .seg button{border:0;border-radius:0;border-left:1px solid var(--line);padding:3px 7px}
+.crumb .seg button:first-child{border-left:0}
+.crumb .seg button.on{background:var(--accent-soft);color:var(--primary);font-weight:600}
+
+/* 搜索浮层 */
+.sbox{position:fixed;inset:0;z-index:96;display:none;background:rgba(18,49,47,.30)}
+.sbox.on{display:block}
+.sbox .win{width:min(720px,92vw);margin:9vh auto 0;background:var(--surface);border:1px solid var(--line);
+border-radius:12px;box-shadow:0 24px 64px rgba(18,49,47,.22);overflow:hidden}
+.sbox input{width:100%;border:0;border-bottom:1px solid var(--line);outline:none;background:transparent;
+color:var(--ink);font-family:var(--sans);font-size:16px;padding:15px 18px}
+.sbox .list{max-height:58vh;overflow:auto}
+.sres{display:block;padding:9px 18px;border-bottom:1px solid var(--bg-app);text-decoration:none;color:inherit}
+.sres:last-child{border-bottom:0}
+.sres:hover,.sres.on{background:var(--bg-app)}
+.sres .h{font-size:13px;font-weight:600;line-height:1.5}
+.sres .m{font-size:11.5px;color:var(--ink-soft);line-height:1.65;margin-top:2px}
+.sres .g{font-size:10.5px;color:var(--primary);letter-spacing:.06em;margin-right:6px}
+.sres em,.doc mark.hl{font-style:normal;background:#FFE9A8;color:#7A4E00;border-radius:2px;padding:0 1px}
+.sbox .tip{padding:8px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);background:var(--surface2)}
+.sbox .empty{padding:26px 18px;text-align:center;font-size:13px;color:var(--ink-soft)}
+
+/* 节内目录抽屉 */
+.secnav{position:fixed;top:0;right:0;width:266px;height:100vh;z-index:86;background:var(--surface);
+border-left:1px solid var(--line);transform:translateX(102%);transition:transform .2s ease;overflow:auto;padding:16px 12px}
+body.secOn .secnav{transform:none}
+.secnav h4{margin:0 4px 10px;font-size:11px;letter-spacing:.14em;color:var(--ink-soft)}
+.secnav a{display:block;padding:6px 9px;border-radius:5px;font-size:12.5px;line-height:1.55;
+color:var(--ink-soft);text-decoration:none}
+.secnav a:hover{background:var(--bg-app);color:var(--ink)}
+.secnav a.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+
+/* 收起侧栏 */
+body.narrow .shell{grid-template-columns:0 minmax(0,1fr)}
+body.narrow .side{display:none}
+body.narrow .rprog i{background:var(--primary)}
+.sidefloat{position:fixed;left:14px;top:10px;z-index:61;display:none;border:1px solid var(--line);
+background:var(--surface);border-radius:6px;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);
+padding:4px 9px;cursor:pointer;box-shadow:0 2px 8px rgba(18,49,47,.06)}
+.sidefloat:hover{color:var(--primary);border-color:var(--primary)}
+body.narrow .sidefloat{display:block}
+.mask{display:none;position:fixed;inset:0;background:rgba(18,49,47,.30);z-index:87}
+
+/* 字号 */
+body.z1 .doc{zoom:.93}
+body.z3 .doc{zoom:1.09}
+
+/* 窄屏 */
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;width:272px;z-index:89;transform:translateX(-102%);transition:transform .2s}
+  body.sideOn .side{transform:none}
+  body.sideOn .mask{display:block}
+  .sidefloat{display:block}
+  .doc,.crumb,.pager,.markbar{padding-left:18px;padding-right:18px}
+  .crumb{flex-wrap:wrap;row-gap:6px}
+  .doc h1{font-size:23px}
+  .secnav{width:min(280px,84vw)}
+}
+
+/* 目录勾选点按（不跳转） */
+.toc a .ck{cursor:pointer;padding:0 2px}
+.toc a .ck:hover{color:var(--primary);opacity:1}
+
+/* v2 补充：面包屑吸顶 + 锚点避让 */
+.crumb{position:sticky;top:0;z-index:40;background:rgba(252,253,253,.95);backdrop-filter:blur(8px)}
+.doc h2[id],.doc h3[id],.doc h4[id]{scroll-margin-top:58px}
+html{scroll-behavior:smooth}
+.secnav.on{transform:none!important}
+
+/* v3：抽屉改为无过渡显隐，避免过渡不推进导致抽屉不出现 */
+.secnav{display:none;transform:none;transition:none}
+.secnav.on{display:block}
+@media (max-width:900px){
+  .side{display:none;transform:none;transition:none}
+  body.sideOn .side{display:flex}
+}
+.secnav.on{display:block;background:#FFFFFF;border-left:1px solid #E6ECEB;box-shadow:-10px 0 28px rgba(18,49,47,.10)}
+.secnav{background:#FFFFFF}
+.crumb{padding-right:58px}
+.crumb .tools{gap:8px}
+@media (min-width:901px){.crumb{padding-right:58px}}
+@media (max-width:900px){.crumb{padding-right:22px!important}}
+
+/* ============ 长页辅助：吸顶小节名 + 浮动翻页条 ============ */
+.crumb .cursec{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+color:var(--ink);font-weight:600;margin-left:4px;padding-left:10px;border-left:1px solid var(--line)}
+.floatbar{position:fixed;right:22px;bottom:26px;z-index:70;display:none;flex-direction:column;
+align-items:center;gap:4px;padding:6px;border:1px solid var(--line);border-radius:9px;
+background:rgba(255,255,255,.96);box-shadow:0 6px 20px rgba(18,49,47,.12)}
+body.scrolled .floatbar{display:flex}
+.floatbar button{width:34px;height:30px;border:1px solid var(--line);background:var(--surface);
+border-radius:6px;color:var(--ink-soft);font-family:var(--sans);font-size:12px;cursor:pointer;line-height:1}
+.floatbar button:hover{color:var(--primary);border-color:var(--primary)}
+.floatbar .num{font-size:10.5px;color:var(--ink-soft);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.floatbar button:disabled{opacity:.35;cursor:default}
+@media (max-width:900px){
+  .floatbar{right:12px;bottom:14px}
+  .crumb .cursec{display:none}
+}
+.crumb .cursec:empty{display:none}
+.crumb{flex-wrap:nowrap}
+.crumb > a,.crumb > span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb .cursec{flex:0 1 auto;max-width:34%}
+.crumb .tools{flex:none}
+
+</style>
+</head>
+<body data-file="p072.html" data-group="g4" data-page="sec">
+<div class="rprog"><i id="rpi"></i></div>
+<button class="sidefloat" id="sbShow" type="button">☰ 目录</button>
+<div class="floatbar" id="floatbar">
+<button id="sjUp" type="button" title="上一小节（PageUp 段）">▲</button>
+<span class="num" id="sjNum">§</span>
+<button id="sjDown" type="button" title="下一小节">▼</button>
+<button id="toTop" type="button" title="回到顶部">↑</button>
+</div>
+<div class="mask" id="mask"></div>
+<div class="shell">
+<aside class="side">
+<div class="brand"><b>PHOENIX</b><span>西学中学习全书</span><em>五编合一 · 自学台</em></div>
+<div class="sfind"><button id="sBtn" type="button">搜索全书 · 药方穴证<kbd>Ctrl K</kbd></button></div>
+<div class="pbox"><div class="pbar"><i></i></div>
+<div class="ptxt"><span>已学</span><span><b data-cnt>0</b> / 84 节 · <span data-pct>0%</span></span></div></div>
+<nav class="toc" id="toc"></nav>
+<div class="side-foot"><a href="index.html">封面</a><button id="top" type="button">顶部</button><button id="sbHide" type="button">收起目录</button></div>
+</aside>
+<main class="main">
+<div class="crumb"><a href="index.html">全书</a><span class="sep">/</span><a href="p067.html">第四编 针灸推拿</a><span class="sep">/</span><span>六十一、针灸推拿基本操作</span><span class="cursec" id="curSec"></span>
+<div class="tools"><span class="seg" id="fsSeg">
+<button type="button" data-fs="1" title="缩小字号">A−</button><button type="button" data-fs="2" class="on" title="默认字号">A</button><button type="button" data-fs="3" title="放大字号">A+</button>
+</span><button id="secBtn" type="button" style="display:none">本节目录</button></div>
+</div>
+<article class="doc">
+<div class="kicker">第四编 针灸推拿</div>
+<h1>六十一、针灸推拿基本操作</h1>
+
+<h3 id="一毫针刺法">（一）毫针刺法</h3>
+<div class="figs">
+<figure><a class="zoom" href="assets/jl/10-64.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-64.gif" alt="纸垫练针：纸垫扎成“井”字，持针反复穿透"></a><figcaption>纸垫练针：纸垫扎成“井”字，持针反复穿透</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-65.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-65.gif" alt="棉团练针：棉团松软，可练提插、捻转"></a><figcaption>棉团练针：棉团松软，可练提插、捻转</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-66.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-66.gif" alt="指切进针：左手甲缘切按穴旁，右针紧贴甲面刺入"></a><figcaption>指切进针：左手甲缘切按穴旁，右针紧贴甲面刺入</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-67.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-67.gif" alt="夹持进针：左手棉球夹住针身下端，右手捻入"></a><figcaption>夹持进针：左手棉球夹住针身下端，右手捻入</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-68.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-68.gif" alt="舒张进针：左手撑开绷紧皮肤，从两指间刺入"></a><figcaption>舒张进针：左手撑开绷紧皮肤，从两指间刺入</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-69.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-69.gif" alt="提捏进针：捏起皮肤从上端刺入，宜印堂等皮薄处"></a><figcaption>提捏进针：捏起皮肤从上端刺入，宜印堂等皮薄处</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-70.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-70.gif" alt="平刺：针身与皮肤约 15°，沿皮刺入"></a><figcaption>平刺：针身与皮肤约 15°，沿皮刺入</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-71.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-71.gif" alt="提插：浅层向下为插，深层向上为提"></a><figcaption>提插：浅层向下为插，深层向上为提</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-72.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-72.gif" alt="捻转：拇食中指持柄，一前一后来回旋转"></a><figcaption>捻转：拇食中指持柄，一前一后来回旋转</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-73.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-73.gif" alt="刮柄：指腹抵针尾，指甲由下而上频刮催气"></a><figcaption>刮柄：指腹抵针尾，指甲由下而上频刮催气</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-74.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-74.gif" alt="教材原图（毫针行气法，图号见图内）"></a><figcaption>教材原图（毫针行气法，图号见图内）</figcaption></figure>
+</div>
+
+<p><strong>（一）毫针的构造和规格</strong></p>
+<p>毫针分为五个部分：以铜丝或铅丝紧密缠绕的一端为针柄；针柄的末端多缠绕成圆筒状称针尾；针的尖端锋锐的部分称针尖；针柄与针尖之间的部分称针身；针柄与针身的连接之处为针根。毫针的长短、粗细规格，是指针身而言（其规格见表10－20，21）表10－20毫针的长短规格表10－20毫针的粗细规格</p>
+<p><strong>（二）针刺练习</strong></p>
+<p>针刺练习，主要是指指力和手法的练习，是初学针刺者的基本技能训练</p>
+<p>1．纸垫练针法用松软的纸张，折迭成长约8厘米，宽约5厘米，厚约2－3厘米的纸块。用线如“井”字形扎紧，做成纸垫。练针时，左手执垫，右手拇、食、中指前后交替地捻动针柄，穿透纸垫，反复练习</p>
+<p>2．棉团练针法用棉花做衬，用布将棉花扎紧,成直径约6－7厘米的棉团，练针方法同纸垫练针法。所不同的是棉团松软，可做提插、捻转等多种基本的练习</p>
+<p><strong>（三）针刺前的准备</strong></p>
+<p>1．选择针具选择针具，应根据病人的性别、年龄肥瘦、体质、病情、病位及所取腧穴，选取长短、粗细适宜的针具。《灵枢·官针》篇说“九针之宜，各有所为，长短大小，各有所施也”如男性，体壮、形肥、且病位较深者，可选取稍粗稍长的毫针。反之若为女性，体弱、形瘦、而病位较浅者，则应选用较短、较细的针具，临床上选针常以将针刺入腧穴应至之深度，而针身还应露在皮肤上稍许为宜</p>
+<p>2．选择体位为了使患者在治疗中有较为舒适而又能耐久的体位，既便于取穴、操作，又能适当留针，因此在针刺时必须选择好体位。临床常用的有仰靠坐位、俯伏坐位，仰卧位，侧臣位等。对于初诊、精神紧张或年老、体弱、病重的患者。有条件时应昼取卧位，以避免发生晕针等意外事故</p>
+<p>3．消毒包括针具消毒、腧穴部位的消毒和医者手指的消毒。针具可用高压蒸气消毒或75％酒精浸泡30分钟消毒。同时应注意尽可能做到一穴一针。腧穴部位可用75％洒精棉球拭擦消毒，或先用</p>
+<p>2．5％碘酒棉球擦试后再用洒精棉球涂擦消毒。至于医者手指，应先用肥皂水洗净，再用75％洒精棉球擦拭即可</p>
+<p><strong>（四）刺法</strong></p>
+<p>1．进针法在针刺时，一般用右手持针操作，称“刺手”，右手爪切按压所刺部位或辅助针身，称“押手”。具体方法有以下几种：①指切进针法又称爪切进针法，用左手拇指或食指端切按在腧穴位置旁，右手持针，紧靠左手指甲面将针刺入。此法适宜于短针的进针②夹持进针法用左手拇、食二指持捏消毒干棉球，夹住针身下端，将针尖固定在腧穴表面，右手捻动针柄，将针刺入腧穴，此法适用于长针的进针③舒张进针法用左手食、拇指将所刺腧穴部位的皮肤向两侧撑开，使皮肤绷紧，右手持针，使针从左手拇、食二指的中间刺入。此法主要用于皮肤弛部位的腧穴④提捏进针法用左手拇、食二指将针刺部位的皮肤捏起，右手持针，从捏起的上端将针刺入。</p>
+<h3 id="二灸法">（二）灸法</h3>
+<div class="figs">
+<figure><a class="zoom" href="assets/jl/10-75.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-75.gif" alt="艾炷：艾绒搓成圆锥状，燃一炷为一壮"></a><figcaption>艾炷：艾绒搓成圆锥状，燃一炷为一壮</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-76.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-76.gif" alt="直接灸：艾炷置皮肤上施灸，分瘢痕灸与无瘢痕灸"></a><figcaption>直接灸：艾炷置皮肤上施灸，分瘢痕灸与无瘢痕灸</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-77.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-77.gif" alt="教材原图（灸法分类，图号见图内）"></a><figcaption>教材原图（灸法分类，图号见图内）</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-78.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-78.gif" alt="艾条灸：艾条点燃悬于穴上施灸"></a><figcaption>艾条灸：艾条点燃悬于穴上施灸</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-79.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-79.gif" alt="温针灸：艾绒捏于针柄点燃，热由针身传入"></a><figcaption>温针灸：艾绒捏于针柄点燃，热由针身传入</figcaption></figure>
+</div>
+
+<p>灸法是用艾绒为主要材料制成的艾炷或艾条点燃以后，在体表的一定部位熏灼，给人体以温热性刺激以防治疾病的一种疗法，也是针灸学的一个重要组成部分。《灵枢·官能》篇指出“针所不为，灸之所宜。”《医学入门》也说，凡病“药之不及，针之不到，必须灸之。”均说明灸法可以弥补针刺之不足</p>
+<p><strong>（一）常用灸法</strong></p>
+<p>1．艾炷灸将纯净的艾绒放在平板上，用手指搓捏成圆锥形状，称为艾炷。每燃烧一个艾炷称为一壮。艾柱灸分为直接灸和间接灸两类</p>
+<p>（1）直接灸将艾炷直接放在皮肤上施灸称直接灸。分为瘢痕灸和无瘢痕焦无瘢痕灸：将艾炷置于穴位上点燃，当艾炷燃到2／5左右，病人感到灼痛时，即更换艾炷再灸。一般灸3－5壮，使局部皮肤充血起红晕为度瘢痕灸：又称“化脓灸”，施焦前用大蒜捣汁涂敷施焦部位后，放置艾炷施焦。每炷必须燃尽方可继续加炷施焦，一般灸5－10壮。因施灸时疼痛较剧，灸后产生化脓并留有瘢痕，所以灸前必须征得患者的同意。对施灸中的疼痛，可用手在施灸部周围轻轻拍打，以缓解灼疼。在正常情况下，灸后一周左右，施术部位化脓（称“灸疮”），5－6周后，灸疮自行痊愈，结痂脱落，留下瘢痕</p>
+<p>（2）间接灸艾炷不直接城皮肤上，而用药物隔开放在皮肤上施灸称之，有：隔姜灸：用鲜生姜切成约1分厚的薄片中间以针刺数孔，置于施术处，上面再放艾炷灸之隔附子饼灸用附子粉末和酒，做成小硬币大的附子饼，中间以针刺数孔，置于施术处，上面放艾炷灸之隔盐灸：用食盐填敷于脐部，上置大艾炷连续施焦，至证候改善为止</p>
+<p>2．艾条灸艾条是取艾绒24克，平铺在26厘米长，20厘米宽，质地柔软疏松而又坚韧的桑皮纸上，将其卷成直径芍</p>
+<p>1．5厘米的圆柱形封口而成。也有在艾绒中掺入其他药物粉末的，称药条药条处方：肉桂、干姜、丁香、木香、独活、细辛、白芷、雄黄、苍术、没药、乳香、川椒各等分，研为细末，每支药条在艾绒中掺药6克艾条灸分温和灸、雀啄灸两类</p>
+<p>（1）温和灸：将艾条的一端点燃，对准施灸处，约距</p>
+<p>0．5－1寸左右进行熏烤，使患者局部有温热感而无灼痛。</p>
+<h3 id="三拔罐法">（三）拔罐法</h3>
+<p>拔罐法是以罐为工具，利用燃烧排除罐内空气，造成负压，使罐吸附于施术部位，产生温热刺激并造成郁血现象的一种疗法。火罐种类有竹罐、陶罐和玻璃罐。现临床常用广口罐头瓶代替</p>
+<p><strong>（1）操作方法</strong></p>
+<p>（1）投火法：将酒精棉球或纸片点燃后，投入罐内，然后速将火罐罩在施术部位。此法适于侧面横拔，否则会因燃物下落而烧伤皮肤</p>
+<p>（2）闪火法：用镊子或止血钳挟住燃烧的酒精棉球，在火罐内壁中段绕一圈后，迅速退出，然后将罐罩在施术部位。此法较安全，不受体位限制，节约棉球拔罐后，一般留罐10分钟左右，待局部皮肤充血，瘀血呈紫红色时即可取罐。取罐时，一手扶罐身，一手手指按压罐口的皮肤，使空气进入罐内，火罐即可脱落，不可硬拉或拖动</p>
+<p><strong>（2）适应范围</strong></p>
+<p>拔罐法有温经通络、祛湿逐寒、行气活血及消肿止痛作用。临床多用于以下几个方面：</p>
+<p>（1）风寒湿痹：如肩背痛，腰腿痛</p>
+<p>（2）胃肠疾病：如胃痛、呕吐、腹泻</p>
+<p>（3）肺部疾病：如咳嗽、哮喘</p>
+<p>（4）刺血拔罐适于急性扭伤有瘀血者，疮疠和部分皮肤病如丹毒、神经性皮炎等</p>
+<p><strong>（3）注意事项</strong></p>
+<p>（1）患者要有舒适的体位，应根据不同部位选择不同口径的火罐。注意选择肌肉丰满，富有弹性，没毛发和骨骼凹凸的部位，以防掉罐。</p>
+<h3 id="四推拿按摩手法与施治原则">（四）推拿（按摩）手法与施治原则</h3>
+<div class="figs">
+<figure><a class="zoom" href="assets/jl/10-89.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-89.gif" alt="推法（指）：指腹着力单向推动"></a><figcaption>推法（指）：指腹着力单向推动</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-90.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-90.gif" alt="推法（掌）：掌或鱼际贴体表回旋推转"></a><figcaption>推法（掌）：掌或鱼际贴体表回旋推转</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-91.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-91.gif" alt="拿法：对称拿捏肌肉筋腱，一部位 1—3 次"></a><figcaption>拿法：对称拿捏肌肉筋腱，一部位 1—3 次</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-92.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-92.gif" alt="按法：拇指、掌根或肘尖按压，稍留片刻"></a><figcaption>按法：拇指、掌根或肘尖按压，稍留片刻</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-93.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-93.gif" alt="摩法（指）：盘旋摩动，快 120 次/分、慢 50 次/分"></a><figcaption>摩法（指）：盘旋摩动，快 120 次/分、慢 50 次/分</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-94.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-94.gif" alt="摩法（掌）：同法以掌面操作，适用全身"></a><figcaption>摩法（掌）：同法以掌面操作，适用全身</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-95.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-95.gif" alt="揉法：大鱼际或掌根着力，腕关节回旋"></a><figcaption>揉法：大鱼际或掌根着力，腕关节回旋</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-96.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-96.gif" alt="摇法（颈）：托住关节缓缓旋转摇动"></a><figcaption>摇法（颈）：托住关节缓缓旋转摇动</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-97.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-97.gif" alt="摇法（四肢）：同上，幅度由小到大"></a><figcaption>摇法（四肢）：同上，幅度由小到大</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-98.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-98.gif" alt="滚法：前臂旋转带动指掌关节滚动"></a><figcaption>滚法：前臂旋转带动指掌关节滚动</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-99.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-99.gif" alt="搓法：双掌挟住相对搓揉，上下往返"></a><figcaption>搓法：双掌挟住相对搓揉，上下往返</figcaption></figure>
+<figure><a class="zoom" href="assets/jl/10-100.gif" target="_blank" rel="noopener" title="点开看原图"><img src="assets/jl/10-100.gif" alt="掐法：拇食指对称掐取，开窍提神"></a><figcaption>掐法：拇食指对称掐取，开窍提神</figcaption></figure>
+</div>
+
+<p><strong>《针灸学》第五章“按摩疗法”（原文节录）</strong>：按摩疗法是运用医护人员的双手，在病员身上推穴道，循经络，并结合有关部位进行按摩，使机体内部产生发散、宣通、补泻等作用，从而达到散寒止痛、健脾与胃、消积导滞、疏通经络、滑利关节、强筋壮骨、扶正祛邪的目的</p>
+<p><strong>（一）适应证</strong></p>
+<p>发热畏寒头痛、咳嗽气喘、腹胀泄泻、脘痛纳呆、痿证、痹证、跌打损伤、筋骨不利等</p>
+<p><strong>（二）操作方法</strong></p>
+<p>1．推法用拇指指腹或指侧面贴于治疗部位，通过有节律的腕关节的活动和拇指关节的屈伸，使力作用于患处；或用食中二指着力于治疗部位来回有规律地推动；或以手掌或大小鱼际紧贴体表作回旋推转的动作。适用于全身各个部位</p>
+<p>2．拿法用大拇指或其他手指作对称使劲，拿捏治疗部位之肌肉或筋腱关节的方法。此法是强刺激手法之一。适用于四肢、肩、颈、腋下，一个部位拿1－3次即可</p>
+<p>3．按法用拇指或掌根、肘关节鹰嘴突按压治疗部位而稍留片刻的方法。适用于全身各部</p>
+<p>4．摩法用拇指或掌根、鱼际贴于患部，作不断的，盘旋动作的方法。快速法每分钟120次左右，慢速法每分钟50次左右。适用于全身各部</p>
+<p>5．揉法将大鱼际或掌根或拇指指腹着力于患部，微用力左右不停地移动。要求腕关节转动旋回。全身各部均适用</p>
+<p>6．摇法用两手在病关节上下或前，托住或握住，左右旋转摇动，缓缓而行。适用于四肢、颈部及腰关节</p>
+<p>7．磙法手法微曲，以手背指掌关节处接触患部，前臂作连续内旋、外旋动作，带动指掌关节滚动。一般用单手或双手交替操作，也可用双手同时操作。</p>
+<p><strong>《中医伤科按摩学》第四章“伤科按摩手法与施治原则”（原文节录）</strong>：</p>
+<p>的类型，它的发展变化在各个阶段中亦有不同的特点，在治疗中必须贯彻局部与整体兼顾，筋骨并重，动静结合，医患协作的原则进行辨证、辨病，选择不同的手法与方法施治。《素问。血气形志篇》曰：“形数·凉恐，经络不通，病生于不仁，治之以按摩醪药。”《素问.举痛论》曰：“寒气客于背俞之脉则脉泣，脉泣则血虚，血虚则痛，其俞注于心，故相引而痛。按之则热气至，热气至则痛止矣。”《诸病源候论》也指出：“为断皮肉骨髓，伤筋脉，皆是卒然致损，故气血隔绝，不能周荣，所以需善系缚、按摩、导引，令其气血复也，</p>
+<p>教材本章逐法列出的手法（名称与要点原文节录，完整施法细节回查原章）：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>手法</th>
+<th>教材要点（原文节录）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按法</td>
+<td>为镇静止痛之法。按是压抑的意思，用手指、手掌或肘部在体表的特定部位或穴位上停留一定时间，逐渐用力深压，称为按法。《医宗金鉴．正骨心法要旨》曰：“按者，谓以手往下</td>
+</tr>
+<tr>
+<td>摩法</td>
+<td>为散瘀消肿之法。摩是抚摩的意思，用手掌或多指掌面附着于一定的部位上，以脘关节连同前臂作环行有节律的轻快抚摩动作，称为摩法。《医宗金鉴．正骨心法要旨》曰：“摩者，</td>
+</tr>
+<tr>
+<td>推法</td>
+<td>为疏通复位手法。推者，是以手向前或向外用力，使物体移动之意。作为一种手法，则是以手指或手掌的某一部位着力，在人体一定部位或穴位上作单方向的直线或弧线移动，称为推</td>
+</tr>
+<tr>
+<td>拿法</td>
+<td>解痉通络之法。拿是把物体握在手里的意思，用一手或双手多指（或拇、食二指）相对用力捏紧提起施术部位的皮肤、筋肉，称为拿法。《医宗金鉴．正骨心法要旨》曰：“拿者，或</td>
+</tr>
+<tr>
+<td>揉法</td>
+<td>为活散止痛之法。揉是以手回旋地按、抚摩的意思用拇指、多指或手掌（大、小鱼际与掌根）部着力，在一定的部位或穴位上做轻快或沉稳而柔和的回旋动作，以带动该处皮下组织，</td>
+</tr>
+<tr>
+<td>滚法</td>
+<td>为活血散瘀，消除疲劳之法。“滚”是不断地旋转着往返移动的意思，用手掌手背的近小鱼际部或除拇、食指以外的掌指关节部着力，在一定的部位上，通过腕关节屈、伸和旋转的连</td>
+</tr>
+<tr>
+<td>搓法</td>
+<td>为松散之法。搓是手掌与接触面往返摩擦的意思，用单手或双手掌面着力，在躯干与四肢的某一部位上作用力均匀地快速往返摩擦动作，称为搓法。《厘正按摩要术》中曰：“搓以转</td>
+</tr>
+<tr>
+<td>动法</td>
+<td>为舒筋正骨之法。动是从原来位置上离开或改变原来的位置与姿态之意；用一手握住或扶住关节近端的肢体（固定），另手拿住关节远端的肢体，做相反方向的牵拉、推扳及屈伸与旋</td>
+</tr>
+<tr>
+<td>拨法</td>
+<td>为分筋解痉之法。拨是推动或挑动的意思；用手指或肘尖在一定部位或穴位上，适当用力下压至有峻肿感时，再作与筋肉纤维垂直方向的来回推动，使其从指下或肘下滑脱，称为拨法</td>
+</tr>
+<tr>
+<td>打法</td>
+<td>为震动、疏通、调和之法。打是击的意思。用空拳、拳背、虚掌、掌根、掌侧（小鱼际）、指背、指侧、指端或用桑枝棒，在体表有节奏地、轻重适宜叩、拍、捶、敲击的动作，称为</td>
+</tr>
+</tbody>
+</table></div>
+<p>出处：《中医伤科按摩学》第四章“伤科按摩手法与施治原则”。</p>
+</article>
+<div class="markbar"><button class="mark" type="button" data-id="g4-05"><span class="box"></span><span class="lb">标记本节已学</span><span class="hint">← → 翻节 · / 搜索 · Esc 回封面</span></button></div>
+<footer class="pager">
+<a class="pv" href="p071.html"><span class="k">上一节</span><span class="t">六十、奇穴 40 穴：定位、主治与操作</span></a>
+<a class="nx" href="p073.html"><span class="k">下一节</span><span class="t">六十二、耳穴 70 穴：分部、定位与主治</span></a>
+</footer>
+</main>
+</div>
+<nav class="secnav" id="secNav"><h4>本节目录</h4><div id="secList"></div></nav>
+<div class="sbox" id="sbox"><div class="win">
+<input id="sInput" placeholder="搜药名、方名、穴位、病证、条文……" autocomplete="off" spellcheck="false">
+<div class="list" id="sList"></div><div class="tip" id="sTip">全书 90 节全文检索 · Ctrl K 打开 · Esc 关闭</div>
+</div></div>
+<script>window.BOOK={"title": "西学中学习全书：中药 · 方剂 · 经方温病 · 临床各科 · 针灸推拿", "total": 84, "groups": [{"k": "g0", "name": "卷首 怎么用这一本", "items": [{"f": "index.html", "t": "封面 · 全书导览", "id": "", "n": ""}, {"f": "p002.html", "t": "这一本的结构", "id": "g0-01", "n": ""}, {"f": "p003.html", "t": "六周走完的顺序（自学压缩版）", "id": "g0-02", "n": ""}, {"f": "p004.html", "t": "三遍读法（同一本，三种用法）", "id": "g0-03", "n": ""}, {"f": "p005.html", "t": "交叉索引：药—方—证—穴四层怎么串", "id": "g0-04", "n": ""}, {"f": "p006.html", "t": "15 个自测问（答不出就按括号回查）", "id": "g0-05", "n": ""}, {"f": "p007.html", "t": "口径与红线", "id": "g0-06", "n": ""}]}, {"k": "g1", "name": "第一编 中药", "items": [{"f": "p008.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p009.html", "t": "怎么读这份表", "id": "g1-01", "n": "一"}, {"f": "p010.html", "t": "药名总览（18 类 128 味）", "id": "g1-02", "n": "二"}, {"f": "p011.html", "t": "解表药（14 味）", "id": "g1-03", "n": "三"}, {"f": "p012.html", "t": "清热药（20 味）", "id": "g1-04", "n": "四"}, {"f": "p013.html", "t": "泻下药（2 味）", "id": "g1-05", "n": "五"}, {"f": "p014.html", "t": "祛风湿药（7 味）", "id": "g1-06", "n": "六"}, {"f": "p015.html", "t": "化湿药（3 味）", "id": "g1-07", "n": "七"}, {"f": "p016.html", "t": "利水渗湿药（6 味）", "id": "g1-08", "n": "八"}, {"f": "p017.html", "t": "温里药（4 味）", "id": "g1-09", "n": "九"}, {"f": "p018.html", "t": "理气药（4 味）", "id": "g1-10", "n": "十"}, {"f": "p019.html", "t": "消食药（5 味）", "id": "g1-11", "n": "十一"}, {"f": "p020.html", "t": "驱虫药（1 味）", "id": "g1-12", "n": "十二"}, {"f": "p021.html", "t": "止血药（6 味）", "id": "g1-13", "n": "十三"}, {"f": "p022.html", "t": "活血化瘀药（9 味）", "id": "g1-14", "n": "十四"}, {"f": "p023.html", "t": "化痰止咳平喘药（11 味）", "id": "g1-15", "n": "十五"}, {"f": "p024.html", "t": "安神药（4 味）", "id": "g1-16", "n": "十六"}, {"f": "p025.html", "t": "平肝息风药（7 味）", "id": "g1-17", "n": "十七"}, {"f": "p026.html", "t": "开窍药（2 味）", "id": "g1-18", "n": "十八"}, {"f": "p027.html", "t": "补虚药（19 味）", "id": "g1-19", "n": "十九"}, {"f": "p028.html", "t": "收涩药（4 味）", "id": "g1-20", "n": "二十"}, {"f": "p029.html", "t": "缺项与替代（如实列出）", "id": "g1-21", "n": "二十一"}, {"f": "p030.html", "t": "这份表的用法与红线", "id": "g1-22", "n": "二十二"}]}, {"k": "g2", "name": "第二编 方剂", "items": [{"f": "p031.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p032.html", "t": "口径与结论", "id": "g2-01", "n": "二十三"}, {"f": "p033.html", "t": "逐类对方（17 类 82 首）", "id": "g2-02", "n": "二十四"}, {"f": "p034.html", "t": "解表剂（9 首）", "id": "g2-03", "n": "二十五"}, {"f": "p035.html", "t": "泻下剂（5 首）", "id": "g2-04", "n": "二十六"}, {"f": "p036.html", "t": "和解剂（含表里双解剂）（5 首）", "id": "g2-05", "n": "二十七"}, {"f": "p037.html", "t": "清热剂（10 首）", "id": "g2-06", "n": "二十八"}, {"f": "p038.html", "t": "温里剂（5 首）", "id": "g2-07", "n": "二十九"}, {"f": "p039.html", "t": "补益剂（12 首）", "id": "g2-08", "n": "三十"}, {"f": "p040.html", "t": "固涩剂（2 首）", "id": "g2-09", "n": "三十一"}, {"f": "p041.html", "t": "安神剂（2 首）", "id": "g2-10", "n": "三十二"}, {"f": "p042.html", "t": "开窍剂（1 首）", "id": "g2-11", "n": "三十三"}, {"f": "p043.html", "t": "理气剂（5 首）", "id": "g2-12", "n": "三十四"}, {"f": "p044.html", "t": "理血剂（4 首）", "id": "g2-13", "n": "三十五"}, {"f": "p045.html", "t": "治风剂（2 首）", "id": "g2-14", "n": "三十六"}, {"f": "p046.html", "t": "治燥剂（2 首）", "id": "g2-15", "n": "三十七"}, {"f": "p047.html", "t": "祛湿剂（10 首）", "id": "g2-16", "n": "三十八"}, {"f": "p048.html", "t": "祛痰剂（4 首）", "id": "g2-17", "n": "三十九"}, {"f": "p049.html", "t": "消食剂（1 首）", "id": "g2-18", "n": "四十"}, {"f": "p050.html", "t": "驱虫剂（1 首）", "id": "g2-19", "n": "四十一"}, {"f": "p051.html", "t": "缺项与替补方案", "id": "g2-20", "n": "四十二"}, {"f": "p052.html", "t": "边界声明与用法", "id": "g2-21", "n": "四十三"}]}, {"k": "g3", "name": "第三编 经方温病临床", "items": [{"f": "p053.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p054.html", "t": "口径与三条结论", "id": "g3-01", "n": "四十四"}, {"f": "p055.html", "t": "经方·伤寒类（37 首，原表照录）", "id": "g3-02", "n": "四十五"}, {"f": "p056.html", "t": "经方·金匮类（40 首，原表照录）", "id": "g3-03", "n": "四十六"}, {"f": "p057.html", "t": "温病辨证与常用诊法（卫气营血 / 三焦 / 十法）", "id": "g3-04", "n": "四十七"}, {"f": "p058.html", "t": "呼吸系统（11 条）", "id": "g3-05", "n": "四十八"}, {"f": "p059.html", "t": "心血管系统（11 条）", "id": "g3-06", "n": "四十九"}, {"f": "p060.html", "t": "消化系统（13 条）", "id": "g3-07", "n": "五十"}, {"f": "p061.html", "t": "风湿免疫病（7 条）", "id": "g3-08", "n": "五十一"}, {"f": "p062.html", "t": "神经系统疾病（11 条）", "id": "g3-09", "n": "五十二"}, {"f": "p063.html", "t": "内分泌疾病（8 条）", "id": "g3-10", "n": "五十三"}, {"f": "p064.html", "t": "血液系统疾病（6 条）", "id": "g3-11", "n": "五十四"}, {"f": "p065.html", "t": "泌尿系统疾病（9 条）", "id": "g3-12", "n": "五十五"}, {"f": "p066.html", "t": "缺口、边界与补齐路径", "id": "g3-13", "n": "五十六"}]}, {"k": "g4", "name": "第四编 针灸推拿", "items": [{"f": "p067.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p068.html", "t": "本编口径（四条）", "id": "g4-01", "n": "五十七"}, {"f": "p069.html", "t": "经络基本知识", "id": "g4-02", "n": "五十八"}, {"f": "p070.html", "t": "126 个重点腧穴：定位与主治（按十二经）", "id": "g4-03", "n": "五十九"}, {"f": "p071.html", "t": "奇穴 40 穴：定位、主治与操作", "id": "g4-04", "n": "六十"}, {"f": "p072.html", "t": "针灸推拿基本操作", "id": "g4-05", "n": "六十一"}, {"f": "p073.html", "t": "耳穴 70 穴：分部、定位与主治", "id": "g4-06", "n": "六十二"}, {"f": "p074.html", "t": "头针 13 个刺激区：定位与主治", "id": "g4-07", "n": "六十三"}, {"f": "p075.html", "t": "临床运用：常见病证针灸治疗（教材示例 10 病）", "id": "g4-08", "n": "六十四"}, {"f": "p076.html", "t": "缺口与边界", "id": "g4-09", "n": "六十五"}]}, {"k": "g5", "name": "附录 A 教材核对", "items": [{"f": "p077.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p078.html", "t": "结论（五条）", "id": "g5-01", "n": "六十六"}, {"f": "p079.html", "t": "核对口径", "id": "g5-02", "n": "六十七"}, {"f": "p080.html", "t": "逐门对照表（27 门）", "id": "g5-03", "n": "六十八"}, {"f": "p081.html", "t": "覆盖度（两个口径）", "id": "g5-04", "n": "六十九"}, {"f": "p082.html", "t": "五个能直接开课的强项", "id": "g5-05", "n": "七十"}, {"f": "p083.html", "t": "缺口清单（按补齐成本排序）", "id": "g5-06", "n": "七十一"}, {"f": "p084.html", "t": "版本风险（必须写在方案首页的那一条）", "id": "g5-07", "n": "七十二"}, {"f": "p085.html", "t": "版权与使用边界", "id": "g5-08", "n": "七十三"}, {"f": "p086.html", "t": "补齐路线（三步，都不需要额外开发）", "id": "g5-09", "n": "七十四"}, {"f": "p087.html", "t": "世界已有 / 你已有", "id": "g5-10", "n": "七十五"}, {"f": "p088.html", "t": "不可替代性", "id": "g5-11", "n": "七十六"}, {"f": "p089.html", "t": "如果这条路是错的", "id": "g5-12", "n": "七十七"}]}, {"k": "g6", "name": "附录 B 缺口表", "items": [{"f": "p090.html", "t": "全库缺口与补齐路线", "id": "g6-01", "n": ""}]}]};</script>
+<script>
+(function () {
+  var B = window.BOOK || { total: 0, groups: [] };
+  var K = { d: 'xxz.done', o: 'xxz.open', l: 'xxz.last' };
+  function load(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  var done = load(K.d, {}) || {};
+  var body = document.body;
+  var cur = body.dataset.file || '';
+  var curG = body.dataset.group || '';
+
+  /* ---------- 计数 ---------- */
+  function total() { return B.total || 0; }
+  function cnt() { var n = 0; for (var k in done) if (done[k]) n++; return n; }
+  function grpCount(g) { var t = 0, d = 0; g.items.forEach(function (i) { if (i.id) { t++; if (done[i.id]) d++; } }); return [d, t]; }
+
+  function paintBars() {
+    var n = cnt(), t = total() || 1, pct = Math.round(n / t * 100);
+    document.querySelectorAll('.pbar > i').forEach(function (el) { el.style.width = pct + '%'; });
+    document.querySelectorAll('[data-cnt]').forEach(function (el) { el.textContent = n; });
+    document.querySelectorAll('[data-pct]').forEach(function (el) { el.textContent = pct + '%'; });
+  }
+
+  /* ---------- 侧栏目录 ---------- */
+  var toc = document.getElementById('toc');
+  function renderToc() {
+    if (!toc) return;
+    var st = load(K.o, null);
+    var h = '';
+    B.groups.forEach(function (g) {
+      var c = grpCount(g);
+      var isCur = g.k === curG;
+      var open = isCur || ((st === null) ? false : !!st[g.k]);
+      h += '<div class="grp' + (open ? '' : ' closed') + '" data-k="' + g.k + '">';
+      h += '<button class="ghead" type="button"><span class="tri"></span><span class="gt">' + esc(g.name) +
+           '</span><span class="gn">' + (c[1] ? c[0] + '/' + c[1] : '') + '</span></button><ul class="glist">';
+      g.items.forEach(function (it) {
+        var cls = [];
+        if (it.f === cur) cls.push('on');
+        if (it.id && done[it.id]) cls.push('done');
+        h += '<li><a class="' + cls.join(' ') + '" href="' + it.f + '" data-f="' + it.f + '"' +
+             (it.id ? ' data-id="' + it.id + '"' : '') + '>' +
+             '<span class="ck">' + (it.id ? (done[it.id] ? '✓' : '○') : '') + '</span><span>' + esc(it.t) + '</span></a></li>';
+      });
+      h += '</ul></div>';
+    });
+    toc.innerHTML = h;
+    var keep = toc.scrollTop;
+    toc.querySelectorAll('.ghead').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var grp = b.parentNode;
+        var closed = grp.classList.toggle('closed');
+        var s2 = load(K.o, {}) || {};
+        s2[grp.dataset.k] = !closed;
+        save(K.o, s2);
+      });
+    });
+    var on = toc.querySelector('a.on');
+    if (on) {
+      var r = on.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+      if (r.top < tr.top + 8 || r.bottom > tr.bottom - 8) on.scrollIntoView({ block: 'center' });
+    } else { toc.scrollTop = keep; }
+    /* 点 ○ 只切已学，不跳转 */
+    toc.querySelectorAll('a[data-id] .ck').forEach(function (ck) {
+      ck.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var id = ck.parentNode.dataset.id;
+        if (!id) return;
+        if (done[id]) delete done[id]; else done[id] = 1;
+        save(K.d, done);
+        paintBars();
+        paintGate();
+        var mk2 = document.querySelector('.mark');
+        if (mk2 && mk2.dataset.id === id) {
+          var on2 = !!done[id];
+          mk2.classList.toggle('on', on2);
+          mk2.querySelector('.box').textContent = on2 ? '✓' : '';
+          var lb = mk2.querySelector('.lb');
+          if (lb) lb.textContent = on2 ? '已学 · 点击取消' : '标记本节已学';
+        }
+        renderToc();
+      });
+    });
+  }
+
+  /* ---------- 编门页勾选同步 ---------- */
+  function paintGate() {
+    document.querySelectorAll('.gate-list a[data-id]').forEach(function (a) {
+      var on = !!done[a.dataset.id];
+      a.classList.toggle('done', on);
+      var ck = a.querySelector('.ck'); if (ck) ck.textContent = on ? '✓' : '○';
+    });
+  }
+
+  /* ---------- 标记已学 ---------- */
+  var mk = document.querySelector('.mark');
+  if (mk) {
+    var id = mk.dataset.id;
+    var label = mk.querySelector('.lb');
+    function paintMark() {
+      var on = !!done[id];
+      mk.classList.toggle('on', on);
+      mk.querySelector('.box').textContent = on ? '✓' : '';
+      if (label) label.textContent = on ? '已学 · 点击取消' : '标记本节已学';
+    }
+    paintMark();
+    mk.addEventListener('click', function () {
+      if (done[id]) delete done[id]; else done[id] = 1;
+      save(K.d, done);
+      paintMark(); paintBars(); renderToc(); paintGate();
+    });
+  }
+
+  /* ---------- 页内小节胶囊 ---------- */
+  var art = document.querySelector('.doc');
+  if (art) {
+    var hs = art.querySelectorAll('h3[id]');
+    if (hs.length >= 3) {
+      var ul = document.createElement('ul');
+      ul.className = 'pills';
+      hs.forEach(function (h3) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + h3.id;
+        a.textContent = h3.textContent.replace(/^[一二三四五六七八九十百]+、\s*/, '');
+        li.appendChild(a); ul.appendChild(li);
+      });
+      hs[0].parentNode.insertBefore(ul, hs[0]);
+    }
+  }
+
+  /* ---------- 封面 ---------- */
+  if (body.dataset.page === 'cover') {
+    document.querySelectorAll('.cv-card').forEach(function (card) {
+      var g = B.groups.filter(function (x) { return x.k === card.dataset.k; })[0];
+      if (!g) return;
+      var c = grpCount(g), bar = card.querySelector('.gbar > i'), tx = card.querySelector('[data-gtx]');
+      if (bar) bar.style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+      if (tx) tx.textContent = c[1] ? c[0] + ' / ' + c[1] + ' 节' : '总览';
+    });
+    document.querySelectorAll('.cv-grp div[data-k]').forEach(function (row) {
+      var g = B.groups.filter(function (x) { return x.k === row.dataset.k; })[0];
+      if (!g) return;
+      var c = grpCount(g);
+      row.querySelector('i').style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+      var n = row.querySelector('[data-gn]');
+      if (n) n.textContent = c[0] + '/' + c[1];
+    });
+    // 继续上次
+    var last = load(K.l, null), cont = document.getElementById('cont');
+    if (cont) {
+      if (last && last.f) {
+        var it = null;
+        B.groups.forEach(function (g) { g.items.forEach(function (x) { if (x.f === last.f) it = x; }); });
+        if (it) { cont.href = it.f; cont.textContent = '继续上次：' + it.t; cont.style.display = ''; }
+      } else { cont.style.display = ''; cont.textContent = '从头读第一节'; }
+    }
+    var rst = document.getElementById('reset');
+    if (rst) rst.addEventListener('click', function () {
+      if (rst.dataset.arm !== '1') {
+        rst.dataset.arm = '1';
+        rst.textContent = '再点一次清空 ' + cnt() + ' 节';
+        setTimeout(function () {
+          if (rst.dataset.arm === '1') { rst.dataset.arm = ''; rst.textContent = '清空进度'; }
+        }, 3000);
+        return;
+      }
+      rst.dataset.arm = '';
+      rst.textContent = '清空进度';
+      done = {}; save(K.d, done); paintBars();
+      document.querySelectorAll('.cv-card').forEach(function (card) {
+        var g = B.groups.filter(function (x) { return x.k === card.dataset.k; })[0]; if (!g) return;
+        var c = grpCount(g);
+        card.querySelector('.gbar > i').style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+        var tx = card.querySelector('[data-gtx]'); if (tx) tx.textContent = c[1] ? c[0] + ' / ' + c[1] + ' 节' : '总览';
+      });
+      document.querySelectorAll('.cv-grp div[data-k]').forEach(function (row) {
+        var g = B.groups.filter(function (x) { return x.k === row.dataset.k; })[0]; if (!g) return;
+        var c = grpCount(g);
+        row.querySelector('i').style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+        var n = row.querySelector('[data-gn]'); if (n) n.textContent = c[0] + '/' + c[1];
+      });
+    });
+  }
+
+  /* ---------- 记住位置 ---------- */
+  if (cur) save(K.l, { f: cur, t: (document.querySelector('.doc h1') || {}).textContent || '' });
+
+  /* ---------- 键盘翻页 ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    var k = e.key;
+    if (k === 'ArrowLeft') { var p = document.querySelector('.pager a.pv'); if (p) location.href = p.href; }
+    if (k === 'ArrowRight') { var n = document.querySelector('.pager a.nx'); if (n) location.href = n.href; }
+    if (k === 'Escape') {
+      var sbx = document.getElementById('sbox');
+      if (sbx && sbx.classList.contains('on')) { sbx.classList.remove('on'); return; }
+      if (document.body.classList.contains('secOn')) {
+        var nvx = document.getElementById('secNav');
+        if (nvx) nvx.classList.remove('on');
+        document.body.classList.remove('secOn');
+        return;
+      }
+      location.href = 'index.html';
+    }
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var tp = document.getElementById('top');
+  if (tp) tp.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  paintBars();
+  renderToc();
+  paintGate();
+
+  /* ================= 交互增强 v2 ================= */
+  (function () {
+    var K2 = { z: 'xxz.z', nb: 'xxz.nb' };
+    function L(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+    function S(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function esc2(t) { return String(t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+    function rx(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+    /* 阅读进度 */
+    var rpi = document.getElementById('rpi');
+    if (rpi) {
+      var rp = function () {
+        var d = document.documentElement, h = d.scrollHeight - d.clientHeight, y = window.pageYOffset || d.scrollTop;
+        rpi.style.width = (h > 4 ? Math.min(100, y / h * 100) : 0) + '%';
+      };
+      addEventListener('scroll', rp, { passive: true }); rp();
+    }
+
+    /* 字号 */
+    var z = L(K2.z, 2), seg = document.getElementById('fsSeg');
+    function paintZ() {
+      document.body.classList.remove('z1', 'z3');
+      if (z === 1) document.body.classList.add('z1');
+      if (z === 3) document.body.classList.add('z3');
+      if (seg) [].forEach.call(seg.querySelectorAll('button'), function (b) { b.classList.toggle('on', +b.dataset.fs === z); });
+    }
+    if (seg) [].forEach.call(seg.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () { z = +b.dataset.fs; S(K2.z, z); paintZ(); });
+    });
+    paintZ();
+
+    /* 侧栏收起 / 窄屏抽屉 */
+    var nar = L(K2.nb, false);
+    function paintNb() { document.body.classList.toggle('narrow', !!nar); }
+    paintNb();
+    var hb = document.getElementById('sbHide'), sb = document.getElementById('sbShow'), msk = document.getElementById('mask');
+    if (hb) hb.addEventListener('click', function () { nar = true; S(K2.nb, true); paintNb(); });
+    if (sb) sb.addEventListener('click', function () {
+      if (window.innerWidth <= 900) { document.body.classList.toggle('sideOn'); return; }
+      nar = !nar; S(K2.nb, nar); paintNb();
+    });
+    if (msk) msk.addEventListener('click', function () { document.body.classList.remove('sideOn'); });
+
+    /* 节内目录 */
+    var secs = [].slice.call(document.querySelectorAll('.doc h3[id]'));
+    var secBtn = document.getElementById('secBtn'), secList = document.getElementById('secList');
+    if (secBtn && secList && secs.length >= 2) {
+      secBtn.style.display = '';
+      secBtn.textContent = '本节目录 ' + secs.length;
+      secList.innerHTML = secs.map(function (h, i) {
+        return '<a href="#' + h.id + '">' + (i + 1) + '. ' +
+               esc2(h.textContent.replace(/^[一二三四五六七八九十百]+、\s*/, '')) + '</a>';
+      }).join('');
+      var secNavEl = document.getElementById('secNav');
+      function setSec(on) {
+        if (!secNavEl) return;
+        secNavEl.classList.toggle('on', !!on);
+        document.body.classList.toggle('secOn', !!on);
+      }
+      secBtn.addEventListener('click', function () {
+        setSec(!secNavEl.classList.contains('on'));
+      });
+      secList.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a') : null;
+        if (!a) return;
+        setTimeout(function () { setSec(false); }, 0);
+      });
+      var sy = function () {
+        var on = -1;
+        secs.forEach(function (h, i) { if (h.getBoundingClientRect().top < 150) on = i; });
+        [].forEach.call(secList.querySelectorAll('a'), function (a, i) { a.classList.toggle('on', i === on); });
+      };
+      addEventListener('scroll', sy, { passive: true }); sy();
+    } else if (secBtn) { secBtn.style.display = 'none'; }
+
+    /* 搜索 */
+    var sbox = document.getElementById('sbox'), sInput = document.getElementById('sInput'),
+        sL = document.getElementById('sList'), sBtn = document.getElementById('sBtn'), sTip = document.getElementById('sTip');
+    var IDX = null, curI = -1, RES = [], LOADING = false, PEND = [];
+    function loadIdx(cb) {
+      if (window.SXZ_SEARCH && window.SXZ_SEARCH.length) { IDX = window.SXZ_SEARCH; return cb(); }
+      if (LOADING) { PEND.push(cb); return; }
+      LOADING = true; PEND = [cb];
+      var s = document.createElement('script');
+      s.src = 'assets/search.js';
+      function done(ok) {
+        IDX = ok ? (window.SXZ_SEARCH || []) : [];
+        LOADING = false;
+        var q = PEND.slice(); PEND = [];
+        q.forEach(function (f) { try { f(); } catch (e) {} });
+      }
+      s.onload = function () { done(true); };
+      s.onerror = function () { done(false); };
+      document.head.appendChild(s);
+    }
+    function openS() {
+      if (!sbox) return;
+      sbox.classList.add('on');
+      if (sInput) { sInput.value = ''; sInput.focus(); }
+      sL.innerHTML = '<div class="empty">输入关键词：药名、方名、穴位、病证、条文……</div>';
+      if (sTip) sTip.textContent = '全书 90 节全文检索 · Ctrl K 打开 · Esc 关闭';
+      RES = []; curI = -1;
+      loadIdx(function () { if (sInput && sInput.value.trim()) doSearch(); });
+    }
+    function closeS() { if (sbox) sbox.classList.remove('on'); }
+    if (sBtn) sBtn.addEventListener('click', openS);
+    if (sbox) sbox.addEventListener('click', function (e) { if (e.target === sbox) closeS(); });
+
+    function hl(t, ws) {
+      var o = esc2(t);
+      ws.forEach(function (w) { if (w) o = o.replace(new RegExp(rx(w), 'gi'), function (m) { return '<em>' + m + '</em>'; }); });
+      return o;
+    }
+    function doSearch() {
+      if (!IDX || !sInput) return;
+      var q = sInput.value.trim();
+      if (!q) { sL.innerHTML = '<div class="empty">输入关键词：药名、方名、穴位、病证、条文……</div>'; RES = []; return; }
+      var ws = q.toLowerCase().split(/\s+/).filter(Boolean);
+      RES = [];
+      IDX.forEach(function (p) {
+        var t = (p.t || '').toLowerCase(), x = (p.x || '').toLowerCase(), score = 0, pos = -1;
+        var kk = (p.k || '').toLowerCase();
+        var ok = ws.every(function (w) {
+          var a = t.indexOf(w), b = x.indexOf(w);
+          if (a < 0 && b < 0) return false;
+          if (a >= 0) score += 14;
+          if (kk.indexOf(w) >= 0) score += 30;
+          if (b >= 0) {
+            var c = 0, at = 0;
+            while ((at = x.indexOf(w, at)) >= 0) { c++; at += w.length; if (c > 30) break; }
+            score += Math.min(c, 30) * 1.5;
+            if (pos < 0) pos = b;
+          }
+          return true;
+        });
+        if (ok) RES.push({ p: p, s: score, pos: pos });
+      });
+      RES.sort(function (a, b) { return b.s - a.s; });
+      RES = RES.slice(0, 40);
+      curI = RES.length ? 0 : -1;
+      if (!RES.length) {
+        sL.innerHTML = '<div class="empty">没有命中。换个词试试：「黄芪」「羚角钩藤汤」「太冲」「消渴」</div>';
+        if (sTip) sTip.textContent = '无结果';
+        return;
+      }
+      sL.innerHTML = RES.map(function (r, i) {
+        var p = r.p, frag;
+        if (r.pos >= 0) {
+          var st = Math.max(0, r.pos - 26);
+          frag = (st > 0 ? '…' : '') + p.x.substr(st, 88) + (p.x.length > st + 88 ? '…' : '');
+        } else { frag = (p.x || '').substr(0, 80) + '…'; }
+        return '<a class="sres' + (i === 0 ? ' on' : '') + '" href="' + p.f + '" data-k="' + esc2(q) + '">' +
+          '<div class="h"><span class="g">' + esc2(p.g || '') + '</span>' + hl(p.t, ws) + '</div>' +
+          '<div class="m">' + hl(frag, ws) + '</div></a>';
+      }).join('');
+      if (sTip) sTip.textContent = '命中 ' + RES.length + ' 节（最多 40 条）· ↑↓ 选择 · Enter 打开';
+    }
+    if (sInput) {
+      sInput.addEventListener('input', function () {
+        if (!IDX || !IDX.length) { loadIdx(function () { doSearch(); }); } else { doSearch(); }
+      });
+      sInput.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!RES.length) return;
+          curI = (curI + (e.key === 'ArrowDown' ? 1 : RES.length - 1)) % RES.length;
+          [].forEach.call(sL.querySelectorAll('.sres'), function (a, i) {
+            a.classList.toggle('on', i === curI);
+            if (i === curI) a.scrollIntoView({ block: 'nearest' });
+          });
+          return;
+        }
+        if (e.key === 'Enter') {
+          var a = sL.querySelector('.sres.on') || sL.querySelector('.sres');
+          if (a) { try { sessionStorage.setItem('xxz.hl', a.dataset.k || ''); } catch (x) {} location.href = a.getAttribute('href'); }
+        }
+        if (e.key === 'Escape') closeS();
+      });
+    }
+    if (sL) sL.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('.sres') : null;
+      if (a) { try { sessionStorage.setItem('xxz.hl', a.dataset.k || ''); } catch (x) {} }
+    });
+
+    /* 关键词高亮（从搜索结果跳进来时） */
+    var HL = '';
+    try { HL = sessionStorage.getItem('xxz.hl') || ''; if (HL) sessionStorage.removeItem('xxz.hl'); } catch (x) {}
+    if (HL) {
+      var ws2 = HL.split(/\s+/).filter(Boolean), root = document.querySelector('.doc');
+      if (root && ws2.length) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (n) {
+            if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            var pn = n.parentNode;
+            if (!pn) return NodeFilter.FILTER_REJECT;
+            var tg = pn.nodeName;
+            if (tg === 'SCRIPT' || tg === 'STYLE' || tg === 'MARK') return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        var nodes = [], nn;
+        while ((nn = walker.nextNode())) nodes.push(nn);
+        var first = null;
+        nodes.forEach(function (tn) {
+          var v = tn.nodeValue, hit = false, h = v;
+          ws2.forEach(function (w) {
+            if (!w) return;
+            var re = new RegExp(rx(w), 'gi');
+            if (re.test(h)) { hit = true; h = h.replace(re, function (m) { return '\u0001' + m + '\u0002'; }); }
+          });
+          if (!hit) return;
+          var sp = document.createElement('span');
+          sp.innerHTML = esc2(h).replace(/\u0001/g, '<mark class="hl">').replace(/\u0002/g, '</mark>');
+          tn.parentNode.replaceChild(sp, tn);
+          if (!first) first = sp.querySelector('mark');
+        });
+        if (first) setTimeout(function () { first.scrollIntoView({ block: 'center' }); }, 80);
+      }
+    }
+
+    /* 快捷键：Ctrl/⌘+K 或 / 搜索，\ 开合节内目录 */
+    document.addEventListener('keydown', function (e) {
+      var tg = e.target.tagName;
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openS(); return; }
+      if (tg === 'INPUT' || tg === 'TEXTAREA') return;
+      if (e.key === '/') { e.preventDefault(); openS(); return; }
+      if (e.key === '\\') { var sbk = document.getElementById('secBtn'); if (sbk) sbk.click(); return; }
+    });
+
+    /* 长页辅助：吸顶小节名 + 浮动翻页条 */
+    var h3s = [].slice.call(document.querySelectorAll('.doc h3[id]'));
+    var fb = document.getElementById('floatbar');
+    var sjU = document.getElementById('sjUp'), sjD = document.getElementById('sjDown'),
+        sjN = document.getElementById('sjNum'), toTop = document.getElementById('toTop'),
+        chead = document.getElementById('curSec');
+    function secIndex() {
+      var on = -1;
+      h3s.forEach(function (h, i) { if (h.getBoundingClientRect().top < 130) on = i; });
+      return on;
+    }
+    function goSec(i) {
+      if (!h3s.length) return;
+      i = Math.max(0, Math.min(h3s.length - 1, i));
+      h3s[i].scrollIntoView({ block: 'start' });
+      setTimeout(paintFloat, 420);
+    }
+    function paintFloat() {
+      var sc = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      document.body.classList.toggle('scrolled', sc > 480);
+      var i = h3s.length ? secIndex() : -1;
+      if (chead) chead.textContent = i >= 0 ? h3s[i].textContent.replace(/^[一二三四五六七八九十百]+、\s*/, '') : '';
+      if (sjN) sjN.textContent = i < 0 ? '§' : (i + 1) + '/' + h3s.length;
+      if (sjU) sjU.disabled = i <= 0;
+      if (sjD) sjD.disabled = i < 0 || i >= h3s.length - 1;
+      if (fb && h3s.length < 2) { sjN && (sjN.style.display = 'none'); sjU && (sjU.style.display = 'none'); sjD && (sjD.style.display = 'none'); }
+    }
+    if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    if (chead) {
+      chead.style.cursor = 'pointer';
+      chead.title = '点击打开本节目录';
+      chead.addEventListener('click', function () {
+        var b = document.getElementById('secBtn');
+        if (b && getComputedStyle(b).display !== 'none') b.click();
+      });
+    }
+    if (sjU) sjU.addEventListener('click', function () { goSec(secIndex() - 1); });
+    if (sjD) sjD.addEventListener('click', function () { goSec(secIndex() + 1); });
+    addEventListener('scroll', paintFloat, { passive: true });
+    paintFloat();
+  })();
+
+})();
+
+</script>
+</body>
+</html>

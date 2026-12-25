@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五十、消化系统（13 条） · 西学中学习全书</title>
+<style>
+:root{
+--primary:#0F766E;--secondary:#16D5C6;--accent:#0EA9A5;--accent-soft:#E8F3F1;--accent-ink:#0B4E49;
+--bg:#FCFDFD;--bg-app:#F4F8F7;--surface:#FFFFFF;--surface2:#F7FBFA;--line:#E6ECEB;
+--ink:#12312F;--ink-soft:#5E837F;--warn:#B45309;--warn-bg:#FDF3E7;--danger:#B42318;
+--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+--mono:ui-monospace,Consolas,"Courier New",monospace;
+--side:272px;--read:768px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;
+-webkit-font-smoothing:antialiased}
+
+/* ================= 壳 ================= */
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+
+/* ================= 左栏 ================= */
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
+background:var(--bg-app);border-right:1px solid var(--line)}
+.brand{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+.brand b{font-size:12px;letter-spacing:.22em;color:var(--primary);display:block;font-weight:700}
+.brand span{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-top:2px;letter-spacing:.02em}
+.brand em{display:block;font-size:11.5px;color:var(--ink-soft);font-style:normal;margin-top:3px}
+
+.pbox{padding:12px 18px;border-bottom:1px solid var(--line)}
+.pbar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;
+background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .35s ease}
+.ptxt{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-soft);margin-top:6px;
+letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.ptxt b{color:var(--primary);font-weight:700}
+
+.toc{flex:1;overflow:auto;padding:10px 8px 24px}
+.toc::-webkit-scrollbar{width:6px}
+.toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.grp{margin:2px 0 6px}
+.ghead{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;cursor:pointer;
+padding:7px 8px;border-radius:5px;text-align:left;font-family:var(--sans);color:var(--ink)}
+.ghead:hover{background:var(--accent-soft)}
+.ghead .tri{width:9px;height:9px;border-right:1.6px solid var(--ink-soft);border-bottom:1.6px solid var(--ink-soft);
+transform:rotate(45deg);transition:transform .18s;flex:none;margin-top:-3px}
+.grp.closed .ghead .tri{transform:rotate(-45deg);margin-top:0}
+.ghead .gt{flex:1;font-size:12.5px;font-weight:600;line-height:1.45}
+.ghead .gn{font-size:10.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;flex:none}
+.grp.closed .glist{display:none}
+.glist{list-style:none;margin:2px 0 4px;padding:0}
+.glist a{display:flex;gap:6px;align-items:flex-start;text-decoration:none;color:var(--ink-soft);
+font-size:12.5px;line-height:1.55;padding:5px 8px 5px 24px;border-radius:5px}
+.glist a:hover{background:var(--surface);color:var(--ink)}
+.glist a.on{background:var(--surface);color:var(--accent-ink);font-weight:600;
+box-shadow:inset 2px 0 0 var(--primary)}
+.glist a .ck{flex:none;width:11px;color:var(--primary);font-size:11px;margin-top:2px;opacity:.35}
+.glist a.done .ck{opacity:1}
+.glist a.done{color:var(--ink-soft)}
+.side-foot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg-app)}
+.side-foot button,.side-foot a{flex:1;text-align:center;font-size:11.5px;font-family:var(--sans);
+color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);
+border-radius:5px;padding:6px 0;cursor:pointer}
+.side-foot button:hover,.side-foot a:hover{color:var(--primary);border-color:var(--primary)}
+
+/* ================= 正文区 ================= */
+.main{padding:0 0 80px;min-width:0}
+.crumb{display:flex;align-items:center;gap:8px;padding:14px 46px;font-size:11.5px;color:var(--ink-soft);
+border-bottom:1px solid var(--line);letter-spacing:.04em}
+.crumb a{color:var(--ink-soft);text-decoration:none}
+.crumb a:hover{color:var(--primary)}
+.crumb .sep{opacity:.5}
+.doc{max-width:var(--read);margin:0 auto;padding:38px 46px 10px}
+.doc h1{font-size:29px;line-height:1.35;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--primary);font-weight:600;margin-bottom:10px;
+text-transform:uppercase}
+.lead{font-size:14px;color:var(--ink-soft);line-height:1.8;margin:14px 0 0;padding:14px 16px;
+background:var(--surface2);border-left:2px solid var(--primary);border-radius:0 5px 5px 0}
+.lead p{margin:0 0 6px}
+.lead p:last-child{margin:0}
+
+/* 页内小节胶囊 */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 4px;padding:0;list-style:none}
+.pills a{display:inline-block;font-size:11.5px;color:var(--ink-soft);text-decoration:none;
+border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:3px 11px}
+.pills a:hover{color:var(--primary);border-color:var(--primary)}
+
+/* markdown 正文 */
+.doc h2{font-size:20px;margin:40px 0 12px;font-weight:700;line-height:1.45}
+.doc h3{font-size:16.5px;margin:34px 0 10px;font-weight:700;line-height:1.5;padding-left:11px;
+border-left:3px solid var(--primary)}
+.doc h4{font-size:15px;margin:22px 0 8px;font-weight:600;color:var(--accent-ink)}
+.doc p{margin:11px 0}
+.doc ul,.doc ol{margin:11px 0;padding-left:22px}
+.doc li{margin:5px 0}
+.doc li::marker{color:var(--primary)}
+.doc strong{font-weight:700;color:var(--accent-ink)}
+.doc a{color:var(--primary)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.doc blockquote{margin:16px 0;padding:12px 16px;background:var(--surface2);
+border-left:2px solid var(--line);color:var(--ink-soft);font-size:14px;border-radius:0 5px 5px 0}
+.doc blockquote p{margin:0 0 6px}
+.doc blockquote p:last-child{margin:0}
+.doc code{font-family:var(--mono);font-size:12.5px;background:var(--surface2);
+border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+
+/* 表格 */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.doc table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.65}
+.doc th{background:var(--accent-soft);color:var(--accent-ink);font-weight:600;text-align:left;
+padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.doc td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc tr:last-child td{border-bottom:0}
+.doc tbody tr:nth-child(even){background:var(--surface2)}
+.doc td:first-child{color:var(--accent-ink);font-weight:600;min-width:86px}
+.doc th:first-child{min-width:86px}
+
+/* 出处 / 互见 段 */
+.doc p.src,.doc p.xsee{font-size:12.5px;color:var(--ink-soft);background:var(--surface2);
+border:1px solid var(--line);border-radius:5px;padding:8px 12px;margin:10px 0}
+.doc p.src strong,.doc p.xsee strong{color:var(--primary);font-size:11.5px;letter-spacing:.08em}
+
+/* 页脚翻页 */
+.pager{max-width:var(--read);margin:48px auto 0;padding:0 46px;display:grid;
+grid-template-columns:1fr 1fr;gap:12px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);background:var(--surface);
+border-radius:8px;padding:13px 16px;color:var(--ink)}
+.pager a:hover{border-color:var(--primary)}
+.pager .k{font-size:10.5px;letter-spacing:.16em;color:var(--ink-soft);display:block;margin-bottom:4px}
+.pager .t{font-size:13.5px;font-weight:600;line-height:1.5}
+.pager a.nx{text-align:right}
+.pager a.dis{visibility:hidden}
+
+/* 标记条 */
+.markbar{max-width:var(--read);margin:26px auto 0;padding:0 46px}
+.mark{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);
+background:var(--surface);border-radius:8px;padding:13px 16px;cursor:pointer;
+font-family:var(--sans);font-size:13.5px;color:var(--ink);text-align:left}
+.mark:hover{border-color:var(--primary)}
+.mark .box{width:19px;height:19px;border:1.5px solid var(--ink-soft);border-radius:4px;flex:none;
+display:grid;place-items:center;font-size:12px;color:transparent}
+.mark.on{border-color:var(--primary);background:var(--accent-soft)}
+.mark.on .box{background:var(--primary);border-color:var(--primary);color:#fff}
+.mark .hint{margin-left:auto;font-size:11.5px;color:var(--ink-soft)}
+
+/* ================= 封面 ================= */
+.cover{max-width:1000px;margin:0 auto;padding:56px 46px 80px}
+.cv-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);
+padding-bottom:18px}
+.cv-brand b{font-size:12px;letter-spacing:.24em;color:var(--primary);display:block}
+.cv-brand span{font-size:11.5px;color:var(--ink-soft)}
+.cv-date{font-size:11.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.cv-title{font-size:46px;line-height:1.22;font-weight:700;letter-spacing:-.02em;margin:40px 0 0}
+.cv-sub{font-size:15px;color:var(--ink-soft);margin:14px 0 0;line-height:1.9;max-width:640px}
+.cv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:1px;background:var(--line);
+border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:34px 0 0}
+.cv-stats div{background:var(--surface);padding:14px 12px}
+.cv-stats b{display:block;font-size:22px;font-weight:700;color:var(--primary);
+font-variant-numeric:tabular-nums;line-height:1.2}
+.cv-stats span{display:block;font-size:11px;color:var(--ink-soft);margin-top:3px;letter-spacing:.04em}
+
+.cv-prog{margin:26px 0 0;border:1px solid var(--line);border-radius:8px;background:var(--surface);
+padding:18px 20px}
+.cv-prog .row{display:flex;align-items:baseline;justify-content:space-between;font-size:12.5px;
+color:var(--ink-soft);margin-bottom:8px}
+.cv-prog .row b{font-size:24px;color:var(--primary);font-variant-numeric:tabular-nums}
+.cv-prog .pbar{height:7px}
+.cv-grp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;margin-top:16px}
+.cv-grp div{font-size:11.5px;color:var(--ink-soft);display:grid;grid-template-columns:1fr auto;
+gap:4px 8px;align-items:baseline}
+.cv-grp .gbar{grid-column:1/-1;height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.cv-grp .gbar i{display:block;height:100%;background:var(--primary);width:0}
+.cv-grp [data-gn]{font-variant-numeric:tabular-nums;opacity:.85}
+.cv-cta{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.cv-cta a{text-decoration:none;font-size:13px;padding:10px 20px;border-radius:6px;
+border:1px solid var(--primary);color:var(--primary)}
+.cv-cta a.pri{background:var(--primary);color:#fff}
+.cv-cta a:hover{opacity:.85}
+
+.cv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:34px 0 0}
+.cv-card{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:18px 20px;
+text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:border-color .15s}
+.cv-card:hover{border-color:var(--primary)}
+.cv-card .n{font-size:10.5px;letter-spacing:.18em;color:var(--primary);font-weight:600}
+.cv-card .h{font-size:17px;font-weight:700;margin:8px 0 6px;line-height:1.4}
+.cv-card .d{font-size:12.5px;color:var(--ink-soft);line-height:1.7;flex:1}
+.cv-card .m{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;
+align-items:center;gap:8px;font-size:11px;color:var(--ink-soft)}
+.cv-card .m .gbar{flex:1;height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.cv-card .m .gbar i{display:block;height:100%;background:var(--primary);width:0}
+
+.cv-foot{margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:11px;
+color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* 编门页 */
+.gate-list{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
+.gate-list li{border-bottom:1px solid var(--line)}
+.gate-list a{display:flex;gap:12px;align-items:baseline;padding:11px 2px;text-decoration:none;color:var(--ink)}
+.gate-list a:hover{color:var(--primary)}
+.gate-list .no{font-size:11.5px;color:var(--ink-soft);width:34px;flex:none;
+font-variant-numeric:tabular-nums}
+.gate-list .tt{flex:1;font-size:14px}
+.gate-list .ck{width:12px;font-size:11px;color:var(--primary);opacity:.3;flex:none}
+.gate-list a.done .ck{opacity:1}
+
+@media (max-width:900px){
+.shell{grid-template-columns:1fr}
+.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+.toc{max-height:44vh}
+.doc,.pager,.markbar{padding-left:22px;padding-right:22px}
+.crumb{padding:12px 22px}
+.cover{padding:34px 22px 60px}
+.cv-title{font-size:32px}
+.cv-stats{grid-template-columns:repeat(3,1fr)}
+.cv-grp{grid-template-columns:1fr}
+.cv-grid{grid-template-columns:1fr}
+.pager{grid-template-columns:1fr}
+}
+
+/* 教材图版 */
+.doc img{max-width:100%;height:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:20px 0 26px}
+.figs figure{margin:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 8px 6px;text-align:center}
+.figs img{margin:0 auto;max-height:280px;width:auto}
+a.zoom{display:block;cursor:zoom-in}
+a.zoom img{border:0}
+.figs figcaption{font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.55}
+.fig-one{margin:20px 0;text-align:center}
+.fig-one img{max-width:100%;width:520px;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px}
+.fig-one figcaption{font-size:12.5px;color:var(--ink-soft);margin-top:8px}
+
+/* ================= 交互增强 v2 ================= */
+.rprog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:92;pointer-events:none}
+.rprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .08s linear}
+
+/* 侧栏搜索入口 */
+.sfind{padding:10px 12px;border-bottom:1px solid var(--line)}
+.sfind button{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border:1px solid var(--line);
+background:var(--surface);border-radius:6px;font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);cursor:text;text-align:left}
+.sfind button:hover{border-color:var(--primary);color:var(--primary)}
+.sfind kbd{margin-left:auto;font:10.5px var(--mono);border:1px solid var(--line);border-radius:3px;
+padding:1px 4px;color:var(--ink-soft);background:var(--surface2)}
+
+/* 面包屑行工具 */
+.crumb .tools{margin-left:auto;display:flex;align-items:center;gap:6px}
+.crumb .tools button{border:1px solid var(--line);background:var(--surface);border-radius:5px;
+font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);cursor:pointer;padding:3px 8px;line-height:1.6}
+.crumb .tools button:hover{color:var(--primary);border-color:var(--primary)}
+.crumb .seg{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--surface)}
+.crumb .seg button{border:0;border-radius:0;border-left:1px solid var(--line);padding:3px 7px}
+.crumb .seg button:first-child{border-left:0}
+.crumb .seg button.on{background:var(--accent-soft);color:var(--primary);font-weight:600}
+
+/* 搜索浮层 */
+.sbox{position:fixed;inset:0;z-index:96;display:none;background:rgba(18,49,47,.30)}
+.sbox.on{display:block}
+.sbox .win{width:min(720px,92vw);margin:9vh auto 0;background:var(--surface);border:1px solid var(--line);
+border-radius:12px;box-shadow:0 24px 64px rgba(18,49,47,.22);overflow:hidden}
+.sbox input{width:100%;border:0;border-bottom:1px solid var(--line);outline:none;background:transparent;
+color:var(--ink);font-family:var(--sans);font-size:16px;padding:15px 18px}
+.sbox .list{max-height:58vh;overflow:auto}
+.sres{display:block;padding:9px 18px;border-bottom:1px solid var(--bg-app);text-decoration:none;color:inherit}
+.sres:last-child{border-bottom:0}
+.sres:hover,.sres.on{background:var(--bg-app)}
+.sres .h{font-size:13px;font-weight:600;line-height:1.5}
+.sres .m{font-size:11.5px;color:var(--ink-soft);line-height:1.65;margin-top:2px}
+.sres .g{font-size:10.5px;color:var(--primary);letter-spacing:.06em;margin-right:6px}
+.sres em,.doc mark.hl{font-style:normal;background:#FFE9A8;color:#7A4E00;border-radius:2px;padding:0 1px}
+.sbox .tip{padding:8px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);background:var(--surface2)}
+.sbox .empty{padding:26px 18px;text-align:center;font-size:13px;color:var(--ink-soft)}
+
+/* 节内目录抽屉 */
+.secnav{position:fixed;top:0;right:0;width:266px;height:100vh;z-index:86;background:var(--surface);
+border-left:1px solid var(--line);transform:translateX(102%);transition:transform .2s ease;overflow:auto;padding:16px 12px}
+body.secOn .secnav{transform:none}
+.secnav h4{margin:0 4px 10px;font-size:11px;letter-spacing:.14em;color:var(--ink-soft)}
+.secnav a{display:block;padding:6px 9px;border-radius:5px;font-size:12.5px;line-height:1.55;
+color:var(--ink-soft);text-decoration:none}
+.secnav a:hover{background:var(--bg-app);color:var(--ink)}
+.secnav a.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+
+/* 收起侧栏 */
+body.narrow .shell{grid-template-columns:0 minmax(0,1fr)}
+body.narrow .side{display:none}
+body.narrow .rprog i{background:var(--primary)}
+.sidefloat{position:fixed;left:14px;top:10px;z-index:61;display:none;border:1px solid var(--line);
+background:var(--surface);border-radius:6px;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);
+padding:4px 9px;cursor:pointer;box-shadow:0 2px 8px rgba(18,49,47,.06)}
+.sidefloat:hover{color:var(--primary);border-color:var(--primary)}
+body.narrow .sidefloat{display:block}
+.mask{display:none;position:fixed;inset:0;background:rgba(18,49,47,.30);z-index:87}
+
+/* 字号 */
+body.z1 .doc{zoom:.93}
+body.z3 .doc{zoom:1.09}
+
+/* 窄屏 */
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;width:272px;z-index:89;transform:translateX(-102%);transition:transform .2s}
+  body.sideOn .side{transform:none}
+  body.sideOn .mask{display:block}
+  .sidefloat{display:block}
+  .doc,.crumb,.pager,.markbar{padding-left:18px;padding-right:18px}
+  .crumb{flex-wrap:wrap;row-gap:6px}
+  .doc h1{font-size:23px}
+  .secnav{width:min(280px,84vw)}
+}
+
+/* 目录勾选点按（不跳转） */
+.toc a .ck{cursor:pointer;padding:0 2px}
+.toc a .ck:hover{color:var(--primary);opacity:1}
+
+/* v2 补充：面包屑吸顶 + 锚点避让 */
+.crumb{position:sticky;top:0;z-index:40;background:rgba(252,253,253,.95);backdrop-filter:blur(8px)}
+.doc h2[id],.doc h3[id],.doc h4[id]{scroll-margin-top:58px}
+html{scroll-behavior:smooth}
+.secnav.on{transform:none!important}
+
+/* v3：抽屉改为无过渡显隐，避免过渡不推进导致抽屉不出现 */
+.secnav{display:none;transform:none;transition:none}
+.secnav.on{display:block}
+@media (max-width:900px){
+  .side{display:none;transform:none;transition:none}
+  body.sideOn .side{display:flex}
+}
+.secnav.on{display:block;background:#FFFFFF;border-left:1px solid #E6ECEB;box-shadow:-10px 0 28px rgba(18,49,47,.10)}
+.secnav{background:#FFFFFF}
+.crumb{padding-right:58px}
+.crumb .tools{gap:8px}
+@media (min-width:901px){.crumb{padding-right:58px}}
+@media (max-width:900px){.crumb{padding-right:22px!important}}
+
+/* ============ 长页辅助：吸顶小节名 + 浮动翻页条 ============ */
+.crumb .cursec{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+color:var(--ink);font-weight:600;margin-left:4px;padding-left:10px;border-left:1px solid var(--line)}
+.floatbar{position:fixed;right:22px;bottom:26px;z-index:70;display:none;flex-direction:column;
+align-items:center;gap:4px;padding:6px;border:1px solid var(--line);border-radius:9px;
+background:rgba(255,255,255,.96);box-shadow:0 6px 20px rgba(18,49,47,.12)}
+body.scrolled .floatbar{display:flex}
+.floatbar button{width:34px;height:30px;border:1px solid var(--line);background:var(--surface);
+border-radius:6px;color:var(--ink-soft);font-family:var(--sans);font-size:12px;cursor:pointer;line-height:1}
+.floatbar button:hover{color:var(--primary);border-color:var(--primary)}
+.floatbar .num{font-size:10.5px;color:var(--ink-soft);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.floatbar button:disabled{opacity:.35;cursor:default}
+@media (max-width:900px){
+  .floatbar{right:12px;bottom:14px}
+  .crumb .cursec{display:none}
+}
+.crumb .cursec:empty{display:none}
+.crumb{flex-wrap:nowrap}
+.crumb > a,.crumb > span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb .cursec{flex:0 1 auto;max-width:34%}
+.crumb .tools{flex:none}
+
+</style>
+</head>
+<body data-file="p060.html" data-group="g3" data-page="sec">
+<div class="rprog"><i id="rpi"></i></div>
+<button class="sidefloat" id="sbShow" type="button">☰ 目录</button>
+<div class="floatbar" id="floatbar">
+<button id="sjUp" type="button" title="上一小节（PageUp 段）">▲</button>
+<span class="num" id="sjNum">§</span>
+<button id="sjDown" type="button" title="下一小节">▼</button>
+<button id="toTop" type="button" title="回到顶部">↑</button>
+</div>
+<div class="mask" id="mask"></div>
+<div class="shell">
+<aside class="side">
+<div class="brand"><b>PHOENIX</b><span>西学中学习全书</span><em>五编合一 · 自学台</em></div>
+<div class="sfind"><button id="sBtn" type="button">搜索全书 · 药方穴证<kbd>Ctrl K</kbd></button></div>
+<div class="pbox"><div class="pbar"><i></i></div>
+<div class="ptxt"><span>已学</span><span><b data-cnt>0</b> / 84 节 · <span data-pct>0%</span></span></div></div>
+<nav class="toc" id="toc"></nav>
+<div class="side-foot"><a href="index.html">封面</a><button id="top" type="button">顶部</button><button id="sbHide" type="button">收起目录</button></div>
+</aside>
+<main class="main">
+<div class="crumb"><a href="index.html">全书</a><span class="sep">/</span><a href="p053.html">第三编 经方温病临床</a><span class="sep">/</span><span>五十、消化系统（13 条）</span><span class="cursec" id="curSec"></span>
+<div class="tools"><span class="seg" id="fsSeg">
+<button type="button" data-fs="1" title="缩小字号">A−</button><button type="button" data-fs="2" class="on" title="默认字号">A</button><button type="button" data-fs="3" title="放大字号">A+</button>
+</span><button id="secBtn" type="button" style="display:none">本节目录</button></div>
+</div>
+<article class="doc">
+<div class="kicker">第三编 经方温病临床</div>
+<h1>五十、消化系统（13 条）</h1>
+
+<h3 id="胃炎">胃炎</h3>
+<p><strong>对应病证</strong>：胃痛（《中医内科学》胃痛节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：胃痛是由于胃气阻滞，胃络瘀阻，胃失所养，不通则痛导致的以上腹胃脘部发生疼痛为主症的一种脾胃肠病证。胃痛，又称胃脘痛。</li>
+<li><strong>病因病机（原文节录）</strong>：1．寒邪客胃寒属阴邪，其性凝滞收引。胃脘上部以口与外界相通，气候寒冷，寒邪由口吸人，或脘腹受凉，寒邪直中，内客于胃，或服药苦寒太过，或寒食伤中，致使寒凝气滞，胃气失和，胃气阻滞，不通则痛。正如《素问，举痛论篇》所说：“寒气客于肠胃之间，膜原之下，血不得散，小络急引，故痛。”2．饮食伤胃胃主受纳腐熟水谷，其气以和降为顺，故胃痛的发生与饮食不节关系最为密切。若饮食不节，暴饮暴食，损伤脾胃，饮食停滞，致</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>寒邪客胃</td>
+<td>温胃散寒，理气止痛</td>
+<td>良附丸</td>
+</tr>
+<tr>
+<td>饮食停滞</td>
+<td>消食导滞，和胃止痛</td>
+<td>保和丸</td>
+</tr>
+<tr>
+<td>肝气犯胃</td>
+<td>疏肝理气，泄热和中</td>
+<td>丹栀逍遥散合左金丸</td>
+</tr>
+<tr>
+<td>瘀血停滞</td>
+<td>活血化瘀，理气止痛</td>
+<td>失笑散合丹参饮</td>
+</tr>
+<tr>
+<td>脾胃湿热</td>
+<td>养阴益胃，和中止痛</td>
+<td>益胃汤合芍药甘草汤</td>
+</tr>
+<tr>
+<td>脾胃虚寒</td>
+<td>温中健脾，和胃止痛</td>
+<td>黄芪建中汤</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：对胃脘痛患者，要重视生活调摄，尤其是饮食与精神方面的调摄。饮食以少食多餐，营养丰富，清淡易消化为原则，不宜饮酒及过食生冷、辛辣食物，切忌粗硬饮食，暴饮暴食，或饥饱无常；应保持精神愉快，避免忧思恼怒及情绪紧张；注意劳逸结合，避免劳累，病情较重时，需适当休息，这样可减轻胃痛和减少胃痛发作，进而达到预防胃痛的目的。</li>
+</ul>
+<h3 id="消化性溃疡">消化性溃疡</h3>
+<p><strong>对应病证</strong>：胃痛（《中医内科学》胃痛节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：胃痛是由于胃气阻滞，胃络瘀阻，胃失所养，不通则痛导致的以上腹胃脘部发生疼痛为主症的一种脾胃肠病证。胃痛，又称胃脘痛。</li>
+<li><strong>病因病机（原文节录）</strong>：1．寒邪客胃寒属阴邪，其性凝滞收引。胃脘上部以口与外界相通，气候寒冷，寒邪由口吸人，或脘腹受凉，寒邪直中，内客于胃，或服药苦寒太过，或寒食伤中，致使寒凝气滞，胃气失和，胃气阻滞，不通则痛。正如《素问，举痛论篇》所说：“寒气客于肠胃之间，膜原之下，血不得散，小络急引，故痛。”2．饮食伤胃胃主受纳腐熟水谷，其气以和降为顺，故胃痛的发生与饮食不节关系最为密切。若饮食不节，暴饮暴食，损伤脾胃，饮食停滞，致</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>寒邪客胃</td>
+<td>温胃散寒，理气止痛</td>
+<td>良附丸</td>
+</tr>
+<tr>
+<td>饮食停滞</td>
+<td>消食导滞，和胃止痛</td>
+<td>保和丸</td>
+</tr>
+<tr>
+<td>肝气犯胃</td>
+<td>疏肝理气，泄热和中</td>
+<td>丹栀逍遥散合左金丸</td>
+</tr>
+<tr>
+<td>瘀血停滞</td>
+<td>活血化瘀，理气止痛</td>
+<td>失笑散合丹参饮</td>
+</tr>
+<tr>
+<td>脾胃湿热</td>
+<td>养阴益胃，和中止痛</td>
+<td>益胃汤合芍药甘草汤</td>
+</tr>
+<tr>
+<td>脾胃虚寒</td>
+<td>温中健脾，和胃止痛</td>
+<td>黄芪建中汤</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：对胃脘痛患者，要重视生活调摄，尤其是饮食与精神方面的调摄。饮食以少食多餐，营养丰富，清淡易消化为原则，不宜饮酒及过食生冷、辛辣食物，切忌粗硬饮食，暴饮暴食，或饥饱无常；应保持精神愉快，避免忧思恼怒及情绪紧张；注意劳逸结合，避免劳累，病情较重时，需适当休息，这样可减轻胃痛和减少胃痛发作，进而达到预防胃痛的目的。</li>
+</ul>
+<h3 id="功能性消化不良">功能性消化不良</h3>
+<p><strong>对应病证</strong>：痞满（《中医内科学》痞满节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：痞满是由表邪内陷，饮食不节，痰湿阻滞，情志失调，脾胃虚弱等导致脾胃功能失调，升降失司，胃气壅塞而成的以胸脘痞塞满闷不舒，按之柔软，压之不痛，视之无胀大之形为主要临床特征的一种脾胃病证。本证按部位可划分为胸痞、心下痞等，心下即胃脘部，故心下痞又可称为胃痞。本节主要讨论胃痞。</li>
+<li><strong>病因病机（原文节录）</strong>：脾胃同居中焦，脾主升清，胃主降浊，共司水谷的纳运和吸收，清升浊降，纳运如常，则胃气调畅。若因表邪内陷入里，饮食不节，痰湿阻滞，情志失调，或脾胃虚弱等各种原因导致脾胃损伤，升降失司，胃气壅塞，即可发生痞满。1．表邪入里外邪侵袭肌表，治疗不得其法，滥施攻里泻下，脾胃受损，外邪乘虚内陷入里，结于胃脘，阻塞中焦气机，升降失司，胃气壅塞，遂成痞满。如《伤寒论》所云：“脉浮而紧，而复下之，紧反人里，则作痞，按</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>邪热内陷</td>
+<td>泻热消痞，理气开结</td>
+<td>大黄黄连泻心汤</td>
+</tr>
+<tr>
+<td>饮食停滞</td>
+<td>消食导滞，行气消痞</td>
+<td>保和丸</td>
+</tr>
+<tr>
+<td>痰湿内阻</td>
+<td>燥湿化痰，理气宽中</td>
+<td>二陈汤合平胃散</td>
+</tr>
+<tr>
+<td>肝郁气滞</td>
+<td>疏肝解郁，理气消痞</td>
+<td>越鞠丸</td>
+</tr>
+<tr>
+<td>脾胃虚弱</td>
+<td>健脾益气，升清降浊</td>
+<td>补中益气汤</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：对胃痞患者，要重视生活调摄，尤其是饮食与精神方面的调摄。饮食以少食多餐，营养丰富，清淡易消化为原则，不宜饮酒及过食生冷、辛辣食物，切忌粗硬饮食，暴饮暴食，或饥饱无常；应保持精神愉快，避免忧思恼怒及情绪紧张；注意劳逸结合，避免劳累，病情较重时，需适当休息。</li>
+</ul>
+<h3 id="肠易激综合征">肠易激综合征</h3>
+<p><strong>对应病证</strong>：泄泻（《中医内科学》泄泻节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：泄泻是以大便次数增多，粪质稀薄，甚至泻出如水样为临床特征的一种脾胃肠病证。泄与泻在病情上有一定区别，粪出少而势缓，若漏泄之状者为泄；粪大出而势直无阻，若倾泻之状者为泻，然近代多泄、泻并称，统称为泄泻。</li>
+<li><strong>病因病机（原文节录）</strong>：致泻的病因是多方面的，主要有感受外邪，饮食所伤，情志失调，脾胃虚弱，命门火衰等等。这些病因导致脾虚湿盛，脾失健运，大小肠传化失常，升降失调，清浊不分，而成泄泻。1．感受外邪引起泄泻的外邪以暑、湿、寒、热较为常见，其中又以感受湿邪致泄者最多。脾喜燥而恶湿，外来湿邪，最易困阻脾土，以致升降失调，清浊不分，水谷杂下而发生泄泻，故有“湿多成五泄”之说。寒邪和暑热之邪，虽然除了侵袭皮毛肺卫之外，亦能直接损伤</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>寒湿泄泻</td>
+<td>芳香化湿，解表散寒</td>
+<td>藿香正气散</td>
+</tr>
+<tr>
+<td>湿热泄泻</td>
+<td>清肠利湿</td>
+<td>葛根黄芩黄连汤</td>
+</tr>
+<tr>
+<td>伤食泄泻</td>
+<td>消食导滞</td>
+<td>保和丸</td>
+</tr>
+<tr>
+<td>脾虚泄泻</td>
+<td>健脾益气，和胃渗湿</td>
+<td>参苓白术散</td>
+</tr>
+<tr>
+<td>肾虚泄泻</td>
+<td>温补脾肾，固涩止泻</td>
+<td>四神丸</td>
+</tr>
+<tr>
+<td>肝郁泄泻</td>
+<td>抑肝扶脾，调中止泻</td>
+<td>痛泻要方</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：平时要养成良好的卫生习惯，不饮生水，忌食腐馊变质饮食，少食生冷瓜果；居处冷暖适宜；并可结合食疗健脾益胃。一些急性泄泻病人可暂禁食，以利于病情的恢复；对重度泄泻者，应注意防止津液亏损，及时补充体液。一般情况下可给予流质或半流质饮食。</li>
+</ul>
+<p><strong>对应病证</strong>：便秘（《中医内科学》便秘节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：便秘是指由于大肠传导功能失常导致的以大便排出困难，排便时间或排便间隔时间延长为临床特征的一种大肠病证。</li>
+<li><strong>基本病机（原文）</strong>：归纳起来，形成便秘的基本病机是邪滞大肠，腑气闭塞不通或肠失温润，推动无力，导致大肠传导功能失常。</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>气机郁滞</td>
+<td>顺气导滞</td>
+<td>六磨汤</td>
+</tr>
+<tr>
+<td>阴寒积滞</td>
+<td>温里散寒，通便导滞</td>
+<td>大黄附子汤</td>
+</tr>
+<tr>
+<td>气虚</td>
+<td>补气润肠，健脾升阳</td>
+<td>黄芪汤</td>
+</tr>
+<tr>
+<td>血虚</td>
+<td>养血润肠</td>
+<td>润肠丸</td>
+</tr>
+<tr>
+<td>阴虚</td>
+<td>滋阴润肠通便</td>
+<td>增液汤</td>
+</tr>
+<tr>
+<td>阳虚</td>
+<td>温阳润肠</td>
+<td>济川煎</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：应注意饮食调节，便干量少者，适当多食富含纤维素的粗粮、蔬菜、水果、避免辛辣燥火之食。增加体力活动，加强腹肌锻炼，避免久坐少动。应保持心情舒畅，戒忧思恼怒。养成定时排便的习惯。</li>
+</ul>
+<h3 id="溃疡性结肠炎">溃疡性结肠炎</h3>
+<p><strong>对应病证</strong>：痢疾（《中医内科学》痢疾节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：痢疾是因外感时行疫毒，内伤饮食而致邪蕴肠腑，气血壅滞，传导失司，以腹痛腹泻，里急后重．，排赤白脓血便为主要临床表现的具有传染性的外感疾病。</li>
+<li><strong>病因病机（原文节录）</strong>：1．时邪疫毒时邪，主要指感受暑湿热之邪，痢疾多发于夏秋之交，气候正值热郁湿蒸之际，湿热之邪内侵人体，蕴于肠腑，乃是本病发生的重要因素。《景岳全书·痢疾》说：“痢疾之病，多病于夏秋之交，古法相传，皆谓炎暑大行，相火司令，酷热之毒蓄积为痢。”疫毒，非风、非寒、非暑、非湿，“乃天地间别有一种异气”（《温疫论·序》），“此气之来，无论老少强弱，触之者即病”（《温疫论·原病》），即疫毒为一种具有强烈传染性的</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿热痢</td>
+<td>清肠化湿，解毒，调气行血</td>
+<td>芍药汤</td>
+</tr>
+<tr>
+<td>疫毒痢</td>
+<td>清热凉血，解毒清肠</td>
+<td>白头翁汤合芍药汤</td>
+</tr>
+<tr>
+<td>寒湿痢</td>
+<td>温中燥湿，调气和血</td>
+<td>不换金正气散</td>
+</tr>
+<tr>
+<td>虚寒痢</td>
+<td>温补脾肾，收涩固脱</td>
+<td>桃花汤合真人养脏汤</td>
+</tr>
+<tr>
+<td>休息痢</td>
+<td>温中清肠，佐以调气化滞</td>
+<td>连理汤</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：痢疾是一种急性传染病，在夏秋季节采取积极有效的预防措施，对于控制痢疾的传播和流行，是十分重要的。有效的方法是做好水、粪的管理，饮食的管理，消灭苍蝇等。另外，药物预防也很有必要。在流行季节，可适当食用生蒜办，每次1-3办，每日2-3次，或将大蒜办放人菜食之中食用。亦可用马齿苋、绿豆适量，煎汤饮用，或马齿苋、陈茶叶共研细末，大蒜办捣泥拌和，人糊为丸，如龙眼大小，每次1丸，每日2次，连服l周。</li>
+</ul>
+<p><strong>对应病证</strong>：泄泻（《中医内科学》泄泻节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：泄泻是以大便次数增多，粪质稀薄，甚至泻出如水样为临床特征的一种脾胃肠病证。泄与泻在病情上有一定区别，粪出少而势缓，若漏泄之状者为泄；粪大出而势直无阻，若倾泻之状者为泻，然近代多泄、泻并称，统称为泄泻。</li>
+<li><strong>病因病机（原文节录）</strong>：致泻的病因是多方面的，主要有感受外邪，饮食所伤，情志失调，脾胃虚弱，命门火衰等等。这些病因导致脾虚湿盛，脾失健运，大小肠传化失常，升降失调，清浊不分，而成泄泻。1．感受外邪引起泄泻的外邪以暑、湿、寒、热较为常见，其中又以感受湿邪致泄者最多。脾喜燥而恶湿，外来湿邪，最易困阻脾土，以致升降失调，清浊不分，水谷杂下而发生泄泻，故有“湿多成五泄”之说。寒邪和暑热之邪，虽然除了侵袭皮毛肺卫之外，亦能直接损伤</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>寒湿泄泻</td>
+<td>芳香化湿，解表散寒</td>
+<td>藿香正气散</td>
+</tr>
+<tr>
+<td>湿热泄泻</td>
+<td>清肠利湿</td>
+<td>葛根黄芩黄连汤</td>
+</tr>
+<tr>
+<td>伤食泄泻</td>
+<td>消食导滞</td>
+<td>保和丸</td>
+</tr>
+<tr>
+<td>脾虚泄泻</td>
+<td>健脾益气，和胃渗湿</td>
+<td>参苓白术散</td>
+</tr>
+<tr>
+<td>肾虚泄泻</td>
+<td>温补脾肾，固涩止泻</td>
+<td>四神丸</td>
+</tr>
+<tr>
+<td>肝郁泄泻</td>
+<td>抑肝扶脾，调中止泻</td>
+<td>痛泻要方</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：平时要养成良好的卫生习惯，不饮生水，忌食腐馊变质饮食，少食生冷瓜果；居处冷暖适宜；并可结合食疗健脾益胃。一些急性泄泻病人可暂禁食，以利于病情的恢复；对重度泄泻者，应注意防止津液亏损，及时补充体液。一般情况下可给予流质或半流质饮食。</li>
+</ul>
+<h3 id="克罗恩病">克罗恩病</h3>
+<p><strong>对应病证</strong>：腹痛（《中医内科学》腹痛节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：腹痛是指胃脘以下，耻骨毛际以上部位发生疼痛为主要表现的一种脾胃肠病证。多种原因导致脏腑气机不利，经脉气血阻滞，脏腑经络失养，皆可引起腹痛。文献中的“脐腹痛”、“小腹痛”、“少腹痛”、“环脐而痛”、“绕脐痛”等，均属本病范畴。</li>
+<li><strong>病因病机（原文节录）</strong>：腹内有肝、胆、脾、肾、大肠、小肠、膀胱等诸多脏腑，并是足三阴、足少阳、手阳明、足阳明、冲、任、带等诸多经脉循行之处，因此，腹痛的病因病机也比较复杂。凡外邪人侵，饮食所伤，情志失调，跌仆损伤，以及气血不足，阳气虚弱等原因，引起腹部脏腑气机不利，经脉气血阻滞，脏腑经络失养，均可发生腹痛。1．外邪入侵六淫外邪，侵入腹中，可引起腹痛。伤于风寒，则寒凝气滞，导致脏腑经脉气机阻滞，不通则痛。因寒性收引，故寒邪</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>寒邪内阻</td>
+<td>—</td>
+<td>良附丸合正气天香散</td>
+</tr>
+<tr>
+<td>湿热积滞</td>
+<td>通腑泄热，行气导滞</td>
+<td>大承气汤</td>
+</tr>
+<tr>
+<td>饮食停滞</td>
+<td>消食导滞</td>
+<td>枳实导滞丸</td>
+</tr>
+<tr>
+<td>气机郁滞</td>
+<td>疏肝解郁，理气止痛</td>
+<td>柴胡疏肝散</td>
+</tr>
+<tr>
+<td>瘀血阻滞</td>
+<td>活血化瘀，理气止痛</td>
+<td>少腹逐瘀汤</td>
+</tr>
+<tr>
+<td>中虚脏寒</td>
+<td>温中补虚，缓急止痛</td>
+<td>小建中汤</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：腹痛预防与调摄的大要是节饮食，适寒温，调情志。寒痛者要注意保温，虚痛者宜进食易消化食物，热痛者忌食肥甘厚味和醇酒辛辣，食积者注意节制饮食，气滞者要保持心情舒畅。</li>
+</ul>
+<p><strong>对应病证</strong>：泄泻（《中医内科学》泄泻节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：泄泻是以大便次数增多，粪质稀薄，甚至泻出如水样为临床特征的一种脾胃肠病证。泄与泻在病情上有一定区别，粪出少而势缓，若漏泄之状者为泄；粪大出而势直无阻，若倾泻之状者为泻，然近代多泄、泻并称，统称为泄泻。</li>
+<li><strong>病因病机（原文节录）</strong>：致泻的病因是多方面的，主要有感受外邪，饮食所伤，情志失调，脾胃虚弱，命门火衰等等。这些病因导致脾虚湿盛，脾失健运，大小肠传化失常，升降失调，清浊不分，而成泄泻。1．感受外邪引起泄泻的外邪以暑、湿、寒、热较为常见，其中又以感受湿邪致泄者最多。脾喜燥而恶湿，外来湿邪，最易困阻脾土，以致升降失调，清浊不分，水谷杂下而发生泄泻，故有“湿多成五泄”之说。寒邪和暑热之邪，虽然除了侵袭皮毛肺卫之外，亦能直接损伤</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>寒湿泄泻</td>
+<td>芳香化湿，解表散寒</td>
+<td>藿香正气散</td>
+</tr>
+<tr>
+<td>湿热泄泻</td>
+<td>清肠利湿</td>
+<td>葛根黄芩黄连汤</td>
+</tr>
+<tr>
+<td>伤食泄泻</td>
+<td>消食导滞</td>
+<td>保和丸</td>
+</tr>
+<tr>
+<td>脾虚泄泻</td>
+<td>健脾益气，和胃渗湿</td>
+<td>参苓白术散</td>
+</tr>
+<tr>
+<td>肾虚泄泻</td>
+<td>温补脾肾，固涩止泻</td>
+<td>四神丸</td>
+</tr>
+<tr>
+<td>肝郁泄泻</td>
+<td>抑肝扶脾，调中止泻</td>
+<td>痛泻要方</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：平时要养成良好的卫生习惯，不饮生水，忌食腐馊变质饮食，少食生冷瓜果；居处冷暖适宜；并可结合食疗健脾益胃。一些急性泄泻病人可暂禁食，以利于病情的恢复；对重度泄泻者，应注意防止津液亏损，及时补充体液。一般情况下可给予流质或半流质饮食。</li>
+</ul>
+<h3 id="急性胰腺炎">急性胰腺炎</h3>
+<p><strong>对应病证</strong>：腹痛（《中医内科学》腹痛节）　｜　教材腹痛节含胰腺炎之急腹痛辨治</p>
+<ul>
+<li><strong>定义（原文）</strong>：腹痛是指胃脘以下，耻骨毛际以上部位发生疼痛为主要表现的一种脾胃肠病证。多种原因导致脏腑气机不利，经脉气血阻滞，脏腑经络失养，皆可引起腹痛。文献中的“脐腹痛”、“小腹痛”、“少腹痛”、“环脐而痛”、“绕脐痛”等，均属本病范畴。</li>
+<li><strong>病因病机（原文节录）</strong>：腹内有肝、胆、脾、肾、大肠、小肠、膀胱等诸多脏腑，并是足三阴、足少阳、手阳明、足阳明、冲、任、带等诸多经脉循行之处，因此，腹痛的病因病机也比较复杂。凡外邪人侵，饮食所伤，情志失调，跌仆损伤，以及气血不足，阳气虚弱等原因，引起腹部脏腑气机不利，经脉气血阻滞，脏腑经络失养，均可发生腹痛。1．外邪入侵六淫外邪，侵入腹中，可引起腹痛。伤于风寒，则寒凝气滞，导致脏腑经脉气机阻滞，不通则痛。因寒性收引，故寒邪</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>寒邪内阻</td>
+<td>—</td>
+<td>良附丸合正气天香散</td>
+</tr>
+<tr>
+<td>湿热积滞</td>
+<td>通腑泄热，行气导滞</td>
+<td>大承气汤</td>
+</tr>
+<tr>
+<td>饮食停滞</td>
+<td>消食导滞</td>
+<td>枳实导滞丸</td>
+</tr>
+<tr>
+<td>气机郁滞</td>
+<td>疏肝解郁，理气止痛</td>
+<td>柴胡疏肝散</td>
+</tr>
+<tr>
+<td>瘀血阻滞</td>
+<td>活血化瘀，理气止痛</td>
+<td>少腹逐瘀汤</td>
+</tr>
+<tr>
+<td>中虚脏寒</td>
+<td>温中补虚，缓急止痛</td>
+<td>小建中汤</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：腹痛预防与调摄的大要是节饮食，适寒温，调情志。寒痛者要注意保温，虚痛者宜进食易消化食物，热痛者忌食肥甘厚味和醇酒辛辣，食积者注意节制饮食，气滞者要保持心情舒畅。</li>
+</ul>
+<h3 id="肝硬化">肝硬化</h3>
+<p><strong>对应病证</strong>：鼓胀（《中医内科学》鼓胀节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：鼓胀系指肝病日久，肝脾肾功能失调，气滞、血瘀、水停于腹中所导致的以腹胀大如鼓，皮色苍黄，脉络暴露为主要临床表现的一种病证。本病在古医籍中又称单腹胀、臌、蜘蛛蛊等。</li>
+<li><strong>基本病机（原文）</strong>：总之，鼓胀的病变部位在肝、脾、肾，基本病机是肝脾肾三脏功能失调，气滞、血瘀、水停于腹中。</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>气滞湿阻</td>
+<td>疏肝理气，健脾利水</td>
+<td>柴胡疏肝散合胃苓汤</td>
+</tr>
+<tr>
+<td>寒湿困脾</td>
+<td>温中健脾，行气利水</td>
+<td>实脾饮</td>
+</tr>
+<tr>
+<td>湿热蕴结</td>
+<td>清热利湿，攻下逐水</td>
+<td>中满分消丸合茵陈蒿汤、舟车丸</td>
+</tr>
+<tr>
+<td>肝脾血瘀</td>
+<td>活血化瘀，行气利水</td>
+<td>调营饮</td>
+</tr>
+<tr>
+<td>脾肾阳虚</td>
+<td>温补脾肾，化气行水</td>
+<td>附子理中丸合五苓散、济生肾气丸</td>
+</tr>
+<tr>
+<td>肝肾阴虚</td>
+<td>滋养肝肾，凉血化瘀</td>
+<td>六味地黄丸或一贯煎合膈下逐瘀汤</td>
+</tr>
+<tr>
+<td>鼓胀出血</td>
+<td>清胃泻火，化瘀止血</td>
+<td>泻心汤合十灰散</td>
+</tr>
+<tr>
+<td>鼓胀神昏</td>
+<td>清心开窍</td>
+<td>安宫牛黄丸、紫雪丹、至宝丹或用醒脑静注射液</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：加强对病毒性肝炎的早期防治，避免与血吸虫、疫水及对肝脏有毒物质的接触，及时治疗黄疸、积证患者。《杂病源流犀烛·肿胀源流》对调摄也有很好的经验：“先令却盐味，厚衣衾，断妄想，禁忿怒。”即注意保暖，避免反复感邪；注意劳逸结合，病情较重时应多卧床休息，腹水较多者可取半卧位，避免劳累；注意营养，避免饮酒过度，病后应忌酒及粗硬饮食，腹水期应忌盐；宜安心静养，避免郁怒伤肝。</li>
+</ul>
+<h3 id="代谢相关脂肪性肝病">代谢相关脂肪性肝病</h3>
+<p><strong>对应病证</strong>：胁痛（《中医内科学》胁痛节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：胁痛是以胁肋部疼痛为主要表现的一种肝胆病证。胁，指侧胸部，为腋以下至第十二肋骨部位的统称。如《医宗金鉴·卷八十九》明确指出：“其两侧自腋而下，至肋骨之尽处，统名曰胁。”《医方考·胁痛门》又谓：“胁者，肝胆之区也。”且肝胆经脉布于两胁，故“胁”现代又指两侧下胸肋及肋缘部，肝胆胰所居之处。</li>
+<li>
+<p><strong>病因病机（原文节录）</strong>：胁痛主要责之于肝胆。因为肝位居于胁下，其经脉循行两胁，胆附于肝，与肝呈表里关系，其脉亦循于两胁。肝为刚脏，主疏泄，性喜条达；主藏血，体阴而用阳。若情志不舒，饮食不节，久病耗伤，劳倦过度，或外感湿热等病因，累及于肝胆，导致气滞、血瘀、湿热蕴结，肝胆疏泄不利，或肝阴不足，络脉失养，即可引起胁痛。其具体病因病机分述如下：1．肝气郁结若情志不舒，或抑郁，或暴怒气逆，均可导致肝脉不畅，肝气郁结，气机阻滞，不</p>
+</li>
+<li>
+<p><strong>预防与调摄（原文）</strong>：胁痛皆与肝的疏泄功能失常有关。所以，精神愉快，情绪稳定，气机条达，对预防与治疗有着重要的作用。胁痛属于肝阴不足者，应注意休息，劳逸结合，多食蔬菜、水果、瘦肉等清淡而富有营养的食物。胁痛属于湿热蕴结者，尤应注意饮食，要忌酒，忌辛辣肥甘之晶，生冷不洁之品也应注意。</p>
+</li>
+</ul>
+<p><strong>对应病证</strong>：积聚（《中医内科学》积聚节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：积聚是由于体虚复感外邪，情志饮食所伤，以及它病日久不愈等原因引起的，以正气亏虚，脏腑失和，气滞、血瘀、痰浊蕴结腹内为基本病机，以腹内结块；或胀或痛为主要临床特征的一类病证。</li>
+<li><strong>病因病机（原文节录）</strong>：1．情志抑郁，气滞血瘀正如《济生方·积聚论治》所说：“忧、思、喜、怒之气，人之所不能无者，过则伤乎五脏，……留结而为五积。”情志致病，首先病及气分，使肝气不舒，脾气郁结，导致肝脾气机阻滞。继则由气及血，使血行不畅，经隧不利，脉络瘀阻。若偏重于影响气机的运行，则为聚；气血瘀滞，日积月累，凝结成块则为积。2．酒食内伤，滋生痰浊由于饮酒过度，或嗜食肥甘厚味、煎撙辛辣之品；或饮食不节，损伤脾胃，使脾失健运</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>肝气郁滞</td>
+<td>疏肝解郁，行气消聚</td>
+<td>木香顺气散</td>
+</tr>
+<tr>
+<td>食浊阻滞</td>
+<td>理气化浊，导滞通腑</td>
+<td>六磨汤</td>
+</tr>
+<tr>
+<td>气滞血阻</td>
+<td>理气活血，通络消积</td>
+<td>荆蓬煎丸</td>
+</tr>
+<tr>
+<td>气结血瘀</td>
+<td>祛瘀软坚，补益脾胃</td>
+<td>膈下逐瘀汤、六君子汤</td>
+</tr>
+<tr>
+<td>正虚瘀结</td>
+<td>补益气血，化瘀消积</td>
+<td>八珍汤、化积丸</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：积聚之病，起于情志失和者不少，故正确对待各种事物，解除忧虑、紧张，避免情志内伤，对防与治均很重要。饮食上应少食肥甘厚味及辛辣刺激之晶，多吃新鲜蔬菜。注意劳逸适度，避免过劳。如有胃脘痛、胁痛、泄泻、便血等病证，应及早检查治疗。</li>
+</ul>
+<h3 id="胆石症">胆石症</h3>
+<p><strong>对应病证</strong>：胆胀（《中医内科学》胆胀节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：胆胀多发生于40岁至65岁年龄组，女性多于男性，且以偏肥胖体型为多见。当今胆胀的发病率呈上升趋势，其原因可能与人们饮食结构的变化有关。中医药治疗本病效果较好，远期疗效尤其是减少复发的疗效更为显着。</li>
+<li><strong>病因病机（原文节录）</strong>：胆腑内藏精汁。若胆道通降功能正常，在肝胆疏泄作用下，胆液经胆道排人肠中，助脾胃腐熟消化水谷。若因饮食偏嗜，忧思暴怒，外感湿热，虚损劳倦，胆石等原因导致胆腑气机郁滞，或郁而化火，胆液失于通降即可发生胆胀。1．胆腑气郁忧思暴怒，情志不遂，肝脏疏泄失常，累及胆腑，气机郁滞，或郁而化火，胆液通达降泄失常，郁滞于胆，则发为胆胀。2．湿热蕴结饮食偏嗜，过食肥甘厚腻，久则生湿蕴热，或邪热外袭，或感受湿邪化热，或</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>肝胆气郁</td>
+<td>疏肝利胆，理气通降</td>
+<td>柴胡疏肝散</td>
+</tr>
+<tr>
+<td>气滞血瘀</td>
+<td>疏肝利胆，理气活血</td>
+<td>四逆散合失笑散</td>
+</tr>
+<tr>
+<td>胆腑郁热</td>
+<td>清泻肝胆之火，解郁通腑</td>
+<td>清胆汤</td>
+</tr>
+<tr>
+<td>肝胆湿热</td>
+<td>清热利湿，疏肝利胆</td>
+<td>茵陈蒿汤</td>
+</tr>
+<tr>
+<td>阴虚郁滞</td>
+<td>滋阴清热，疏肝利胆</td>
+<td>一贯煎</td>
+</tr>
+<tr>
+<td>阳虚郁滞</td>
+<td>温阳益气，疏肝利胆</td>
+<td>理中汤加味</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：积极治疗胁痛、黄疽等肝胆疾病及虫病，疗程要足，除邪务尽，病证治愈后要注重调摄，皆为预防胆胀的重要措施。</li>
+</ul>
+<h3 id="肝豆状核变性">肝豆状核变性</h3>
+<p><strong>对应病证</strong>：颤震（《中医内科学》颤震节）　｜　中医无对应病名，按震颤、痉急之证参治</p>
+<ul>
+<li><strong>定义（原文）</strong>：颤震是指由内伤积损或其他慢性病证致筋脉失荣失控，以头身肢体不自主地摇动、颤抖为主要临床表现的一种病证。古代亦称．“颤振”或“振掉”。</li>
+<li><strong>病因病机（原文节录）</strong>：本病的病因较多，以内伤为主，尤以年老体衰多见，正如《证治准绳·杂病‘颤振》所说：“壮年鲜有，中年以后乃有之，老年尤多。”劳欲太过，醇酒厚味，药物所伤，情志郁怒等为颤震的重要病因，但也有外感成为病因者，如《医学纲目·颤振》所说：“此症多由风相合，亦有风寒所中者，亦有风挟湿痰者。”本病有如下病机：1．风阳内动中年以后，肾精渐亏，若加之劳欲太过，或药物所伤，致使肾气不足，肾精亏耗，肾水不能滋养肝木，筋脉</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>风阳内动</td>
+<td>滋阴潜阳</td>
+<td>滋生青阳汤</td>
+</tr>
+<tr>
+<td>髓海不足</td>
+<td>填精益髓</td>
+<td>龟鹿二仙丹</td>
+</tr>
+<tr>
+<td>气血亏虚</td>
+<td>补中益气</td>
+<td>补中益气汤或四君子汤送服天王补心丹</td>
+</tr>
+<tr>
+<td>痰热动风</td>
+<td>豁痰熄风。?</td>
+<td>导痰汤</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>对应病证</strong>：痉病（《中医内科学》痉病节）　｜　中医无对应病名，按震颤、痉急之证参治</p>
+<ul>
+<li><strong>定义（原文）</strong>：痉病系指由于筋脉失养所引起的以项背强急，四肢抽搐，甚至角弓反张为主要特征的临床常见病。</li>
+<li><strong>基本病机（原文）</strong>：总之，或虚或实，筋脉失养而挛急，此为基本病机之所在。</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>邪壅经络</td>
+<td>祛风散寒，燥湿和营</td>
+<td>羌活胜湿汤</td>
+</tr>
+<tr>
+<td>热甚发痉</td>
+<td>泄热存阴，增液柔筋</td>
+<td>增液承气汤</td>
+</tr>
+<tr>
+<td>温热致痉</td>
+<td>清热透络，镇痉止抽</td>
+<td>羚麻白虎汤</td>
+</tr>
+<tr>
+<td>瘀血内阻</td>
+<td>益气化瘀，活络止痉</td>
+<td>通窍活血汤</td>
+</tr>
+<tr>
+<td>气血亏虚</td>
+<td>益气补血，缓急止痉</td>
+<td>圣愈汤</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：痉病的预防十分重要。若能有效地预防其发病，对减少病残率、降低病死率具有重要意义。关键在于对易引起痉病的原发病进行积极有效的治疗。如外感病初起，宜积极疏散外邪，避免其壅塞经络；热盛于里，应及时清解并注意护津；见到亡血失津等病证时，应及时养血滋阴以濡筋。痉病发作前往往有先兆表现，应密切观察，及时处理。如发现双目不瞬、口角肌肉抽动当立即在辨证论治基础上酌加羚羊角、钩藤、全蝎等止痉药物急煎顿服，或用针刺治</li>
+</ul>
+<h3 id="肝纤维化">肝纤维化</h3>
+<p><strong>对应病证</strong>：积聚（《中医内科学》积聚节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：积聚是由于体虚复感外邪，情志饮食所伤，以及它病日久不愈等原因引起的，以正气亏虚，脏腑失和，气滞、血瘀、痰浊蕴结腹内为基本病机，以腹内结块；或胀或痛为主要临床特征的一类病证。</li>
+<li><strong>病因病机（原文节录）</strong>：1．情志抑郁，气滞血瘀正如《济生方·积聚论治》所说：“忧、思、喜、怒之气，人之所不能无者，过则伤乎五脏，……留结而为五积。”情志致病，首先病及气分，使肝气不舒，脾气郁结，导致肝脾气机阻滞。继则由气及血，使血行不畅，经隧不利，脉络瘀阻。若偏重于影响气机的运行，则为聚；气血瘀滞，日积月累，凝结成块则为积。2．酒食内伤，滋生痰浊由于饮酒过度，或嗜食肥甘厚味、煎撙辛辣之品；或饮食不节，损伤脾胃，使脾失健运</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>肝气郁滞</td>
+<td>疏肝解郁，行气消聚</td>
+<td>木香顺气散</td>
+</tr>
+<tr>
+<td>食浊阻滞</td>
+<td>理气化浊，导滞通腑</td>
+<td>六磨汤</td>
+</tr>
+<tr>
+<td>气滞血阻</td>
+<td>理气活血，通络消积</td>
+<td>荆蓬煎丸</td>
+</tr>
+<tr>
+<td>气结血瘀</td>
+<td>祛瘀软坚，补益脾胃</td>
+<td>膈下逐瘀汤、六君子汤</td>
+</tr>
+<tr>
+<td>正虚瘀结</td>
+<td>补益气血，化瘀消积</td>
+<td>八珍汤、化积丸</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：积聚之病，起于情志失和者不少，故正确对待各种事物，解除忧虑、紧张，避免情志内伤，对防与治均很重要。饮食上应少食肥甘厚味及辛辣刺激之晶，多吃新鲜蔬菜。注意劳逸适度，避免过劳。如有胃脘痛、胁痛、泄泻、便血等病证，应及早检查治疗。</li>
+</ul>
+<p><strong>对应病证</strong>：胁痛（《中医内科学》胁痛节）</p>
+<ul>
+<li><strong>定义（原文）</strong>：胁痛是以胁肋部疼痛为主要表现的一种肝胆病证。胁，指侧胸部，为腋以下至第十二肋骨部位的统称。如《医宗金鉴·卷八十九》明确指出：“其两侧自腋而下，至肋骨之尽处，统名曰胁。”《医方考·胁痛门》又谓：“胁者，肝胆之区也。”且肝胆经脉布于两胁，故“胁”现代又指两侧下胸肋及肋缘部，肝胆胰所居之处。</li>
+<li>
+<p><strong>病因病机（原文节录）</strong>：胁痛主要责之于肝胆。因为肝位居于胁下，其经脉循行两胁，胆附于肝，与肝呈表里关系，其脉亦循于两胁。肝为刚脏，主疏泄，性喜条达；主藏血，体阴而用阳。若情志不舒，饮食不节，久病耗伤，劳倦过度，或外感湿热等病因，累及于肝胆，导致气滞、血瘀、湿热蕴结，肝胆疏泄不利，或肝阴不足，络脉失养，即可引起胁痛。其具体病因病机分述如下：1．肝气郁结若情志不舒，或抑郁，或暴怒气逆，均可导致肝脉不畅，肝气郁结，气机阻滞，不</p>
+</li>
+<li>
+<p><strong>预防与调摄（原文）</strong>：胁痛皆与肝的疏泄功能失常有关。所以，精神愉快，情绪稳定，气机条达，对预防与治疗有着重要的作用。胁痛属于肝阴不足者，应注意休息，劳逸结合，多食蔬菜、水果、瘦肉等清淡而富有营养的食物。胁痛属于湿热蕴结者，尤应注意饮食，要忌酒，忌辛辣肥甘之晶，生冷不洁之品也应注意。</p>
+</li>
+</ul>
+<h3 id="慢加急性肝衰竭">慢加急性肝衰竭</h3>
+<p><strong>对应病证</strong>：黄疸（《中医内科学》黄疸节）　｜　即“急黄”，教材黄疸节有急黄辨治</p>
+<ul>
+<li><strong>定义（原文）</strong>：黄疸是由于感受湿热疫毒等外邪，导致湿浊阻滞，脾胃肝胆功能失调，胆液不循常道，随血泛溢引起的以目黄、身黄、尿黄为主要临床表现的一种肝胆病证。</li>
+<li><strong>病因病机（原文节录）</strong>：黄疽的病因主要有外感时邪，饮食所伤，脾胃虚弱及肝胆结石、积块瘀阻等，其发病往往是内外因相因为患。1．外感时邪外感湿浊、湿热、疫毒等时邪自口而人，蕴结于中焦，脾胃运化失常，湿热熏蒸于脾胃，累及肝胆，以致肝失疏泄，胆液不循常道，随血泛溢，外溢肌肤，上注眼目，下流膀胱，使身目小便俱黄，而成黄疸。若疫毒较重者，则可伤及营血，内陷心包，发为急黄。2．饮食所伤饥饱失常或嗜酒过度，皆能损伤脾胃，以致运化功能失职</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>证型</th>
+<th>治法</th>
+<th>方药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿热兼表</td>
+<td>清热化湿，佐以解表</td>
+<td>麻黄连翘赤小豆汤合甘露消毒丹</td>
+</tr>
+<tr>
+<td>热重于湿</td>
+<td>健脾利湿，清热利胆</td>
+<td>茵陈四苓汤</td>
+</tr>
+<tr>
+<td>胆腑郁热</td>
+<td>清热化湿，疏肝利胆</td>
+<td>大柴胡汤</td>
+</tr>
+<tr>
+<td>疫毒发黄</td>
+<td>温中化湿，健脾利胆</td>
+<td>茵陈术附汤</td>
+</tr>
+<tr>
+<td>脾虚湿郁</td>
+<td>健脾益气，祛湿利胆</td>
+<td>六君子汤加茵陈、柴胡</td>
+</tr>
+<tr>
+<td>脾虚血亏</td>
+<td>补养气血，健脾退黄</td>
+<td>小建中汤</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>预防与调摄（原文）</strong>：本病病程相对较长，除了药物治疗以外，精神状态、生活起居、休息营养等，对本病有着重要的辅助治疗意义。具体内容包括：</li>
+</ul>
+</article>
+<div class="markbar"><button class="mark" type="button" data-id="g3-07"><span class="box"></span><span class="lb">标记本节已学</span><span class="hint">← → 翻节 · / 搜索 · Esc 回封面</span></button></div>
+<footer class="pager">
+<a class="pv" href="p059.html"><span class="k">上一节</span><span class="t">四十九、心血管系统（11 条）</span></a>
+<a class="nx" href="p061.html"><span class="k">下一节</span><span class="t">五十一、风湿免疫病（7 条）</span></a>
+</footer>
+</main>
+</div>
+<nav class="secnav" id="secNav"><h4>本节目录</h4><div id="secList"></div></nav>
+<div class="sbox" id="sbox"><div class="win">
+<input id="sInput" placeholder="搜药名、方名、穴位、病证、条文……" autocomplete="off" spellcheck="false">
+<div class="list" id="sList"></div><div class="tip" id="sTip">全书 90 节全文检索 · Ctrl K 打开 · Esc 关闭</div>
+</div></div>
+<script>window.BOOK={"title": "西学中学习全书：中药 · 方剂 · 经方温病 · 临床各科 · 针灸推拿", "total": 84, "groups": [{"k": "g0", "name": "卷首 怎么用这一本", "items": [{"f": "index.html", "t": "封面 · 全书导览", "id": "", "n": ""}, {"f": "p002.html", "t": "这一本的结构", "id": "g0-01", "n": ""}, {"f": "p003.html", "t": "六周走完的顺序（自学压缩版）", "id": "g0-02", "n": ""}, {"f": "p004.html", "t": "三遍读法（同一本，三种用法）", "id": "g0-03", "n": ""}, {"f": "p005.html", "t": "交叉索引：药—方—证—穴四层怎么串", "id": "g0-04", "n": ""}, {"f": "p006.html", "t": "15 个自测问（答不出就按括号回查）", "id": "g0-05", "n": ""}, {"f": "p007.html", "t": "口径与红线", "id": "g0-06", "n": ""}]}, {"k": "g1", "name": "第一编 中药", "items": [{"f": "p008.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p009.html", "t": "怎么读这份表", "id": "g1-01", "n": "一"}, {"f": "p010.html", "t": "药名总览（18 类 128 味）", "id": "g1-02", "n": "二"}, {"f": "p011.html", "t": "解表药（14 味）", "id": "g1-03", "n": "三"}, {"f": "p012.html", "t": "清热药（20 味）", "id": "g1-04", "n": "四"}, {"f": "p013.html", "t": "泻下药（2 味）", "id": "g1-05", "n": "五"}, {"f": "p014.html", "t": "祛风湿药（7 味）", "id": "g1-06", "n": "六"}, {"f": "p015.html", "t": "化湿药（3 味）", "id": "g1-07", "n": "七"}, {"f": "p016.html", "t": "利水渗湿药（6 味）", "id": "g1-08", "n": "八"}, {"f": "p017.html", "t": "温里药（4 味）", "id": "g1-09", "n": "九"}, {"f": "p018.html", "t": "理气药（4 味）", "id": "g1-10", "n": "十"}, {"f": "p019.html", "t": "消食药（5 味）", "id": "g1-11", "n": "十一"}, {"f": "p020.html", "t": "驱虫药（1 味）", "id": "g1-12", "n": "十二"}, {"f": "p021.html", "t": "止血药（6 味）", "id": "g1-13", "n": "十三"}, {"f": "p022.html", "t": "活血化瘀药（9 味）", "id": "g1-14", "n": "十四"}, {"f": "p023.html", "t": "化痰止咳平喘药（11 味）", "id": "g1-15", "n": "十五"}, {"f": "p024.html", "t": "安神药（4 味）", "id": "g1-16", "n": "十六"}, {"f": "p025.html", "t": "平肝息风药（7 味）", "id": "g1-17", "n": "十七"}, {"f": "p026.html", "t": "开窍药（2 味）", "id": "g1-18", "n": "十八"}, {"f": "p027.html", "t": "补虚药（19 味）", "id": "g1-19", "n": "十九"}, {"f": "p028.html", "t": "收涩药（4 味）", "id": "g1-20", "n": "二十"}, {"f": "p029.html", "t": "缺项与替代（如实列出）", "id": "g1-21", "n": "二十一"}, {"f": "p030.html", "t": "这份表的用法与红线", "id": "g1-22", "n": "二十二"}]}, {"k": "g2", "name": "第二编 方剂", "items": [{"f": "p031.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p032.html", "t": "口径与结论", "id": "g2-01", "n": "二十三"}, {"f": "p033.html", "t": "逐类对方（17 类 82 首）", "id": "g2-02", "n": "二十四"}, {"f": "p034.html", "t": "解表剂（9 首）", "id": "g2-03", "n": "二十五"}, {"f": "p035.html", "t": "泻下剂（5 首）", "id": "g2-04", "n": "二十六"}, {"f": "p036.html", "t": "和解剂（含表里双解剂）（5 首）", "id": "g2-05", "n": "二十七"}, {"f": "p037.html", "t": "清热剂（10 首）", "id": "g2-06", "n": "二十八"}, {"f": "p038.html", "t": "温里剂（5 首）", "id": "g2-07", "n": "二十九"}, {"f": "p039.html", "t": "补益剂（12 首）", "id": "g2-08", "n": "三十"}, {"f": "p040.html", "t": "固涩剂（2 首）", "id": "g2-09", "n": "三十一"}, {"f": "p041.html", "t": "安神剂（2 首）", "id": "g2-10", "n": "三十二"}, {"f": "p042.html", "t": "开窍剂（1 首）", "id": "g2-11", "n": "三十三"}, {"f": "p043.html", "t": "理气剂（5 首）", "id": "g2-12", "n": "三十四"}, {"f": "p044.html", "t": "理血剂（4 首）", "id": "g2-13", "n": "三十五"}, {"f": "p045.html", "t": "治风剂（2 首）", "id": "g2-14", "n": "三十六"}, {"f": "p046.html", "t": "治燥剂（2 首）", "id": "g2-15", "n": "三十七"}, {"f": "p047.html", "t": "祛湿剂（10 首）", "id": "g2-16", "n": "三十八"}, {"f": "p048.html", "t": "祛痰剂（4 首）", "id": "g2-17", "n": "三十九"}, {"f": "p049.html", "t": "消食剂（1 首）", "id": "g2-18", "n": "四十"}, {"f": "p050.html", "t": "驱虫剂（1 首）", "id": "g2-19", "n": "四十一"}, {"f": "p051.html", "t": "缺项与替补方案", "id": "g2-20", "n": "四十二"}, {"f": "p052.html", "t": "边界声明与用法", "id": "g2-21", "n": "四十三"}]}, {"k": "g3", "name": "第三编 经方温病临床", "items": [{"f": "p053.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p054.html", "t": "口径与三条结论", "id": "g3-01", "n": "四十四"}, {"f": "p055.html", "t": "经方·伤寒类（37 首，原表照录）", "id": "g3-02", "n": "四十五"}, {"f": "p056.html", "t": "经方·金匮类（40 首，原表照录）", "id": "g3-03", "n": "四十六"}, {"f": "p057.html", "t": "温病辨证与常用诊法（卫气营血 / 三焦 / 十法）", "id": "g3-04", "n": "四十七"}, {"f": "p058.html", "t": "呼吸系统（11 条）", "id": "g3-05", "n": "四十八"}, {"f": "p059.html", "t": "心血管系统（11 条）", "id": "g3-06", "n": "四十九"}, {"f": "p060.html", "t": "消化系统（13 条）", "id": "g3-07", "n": "五十"}, {"f": "p061.html", "t": "风湿免疫病（7 条）", "id": "g3-08", "n": "五十一"}, {"f": "p062.html", "t": "神经系统疾病（11 条）", "id": "g3-09", "n": "五十二"}, {"f": "p063.html", "t": "内分泌疾病（8 条）", "id": "g3-10", "n": "五十三"}, {"f": "p064.html", "t": "血液系统疾病（6 条）", "id": "g3-11", "n": "五十四"}, {"f": "p065.html", "t": "泌尿系统疾病（9 条）", "id": "g3-12", "n": "五十五"}, {"f": "p066.html", "t": "缺口、边界与补齐路径", "id": "g3-13", "n": "五十六"}]}, {"k": "g4", "name": "第四编 针灸推拿", "items": [{"f": "p067.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p068.html", "t": "本编口径（四条）", "id": "g4-01", "n": "五十七"}, {"f": "p069.html", "t": "经络基本知识", "id": "g4-02", "n": "五十八"}, {"f": "p070.html", "t": "126 个重点腧穴：定位与主治（按十二经）", "id": "g4-03", "n": "五十九"}, {"f": "p071.html", "t": "奇穴 40 穴：定位、主治与操作", "id": "g4-04", "n": "六十"}, {"f": "p072.html", "t": "针灸推拿基本操作", "id": "g4-05", "n": "六十一"}, {"f": "p073.html", "t": "耳穴 70 穴：分部、定位与主治", "id": "g4-06", "n": "六十二"}, {"f": "p074.html", "t": "头针 13 个刺激区：定位与主治", "id": "g4-07", "n": "六十三"}, {"f": "p075.html", "t": "临床运用：常见病证针灸治疗（教材示例 10 病）", "id": "g4-08", "n": "六十四"}, {"f": "p076.html", "t": "缺口与边界", "id": "g4-09", "n": "六十五"}]}, {"k": "g5", "name": "附录 A 教材核对", "items": [{"f": "p077.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p078.html", "t": "结论（五条）", "id": "g5-01", "n": "六十六"}, {"f": "p079.html", "t": "核对口径", "id": "g5-02", "n": "六十七"}, {"f": "p080.html", "t": "逐门对照表（27 门）", "id": "g5-03", "n": "六十八"}, {"f": "p081.html", "t": "覆盖度（两个口径）", "id": "g5-04", "n": "六十九"}, {"f": "p082.html", "t": "五个能直接开课的强项", "id": "g5-05", "n": "七十"}, {"f": "p083.html", "t": "缺口清单（按补齐成本排序）", "id": "g5-06", "n": "七十一"}, {"f": "p084.html", "t": "版本风险（必须写在方案首页的那一条）", "id": "g5-07", "n": "七十二"}, {"f": "p085.html", "t": "版权与使用边界", "id": "g5-08", "n": "七十三"}, {"f": "p086.html", "t": "补齐路线（三步，都不需要额外开发）", "id": "g5-09", "n": "七十四"}, {"f": "p087.html", "t": "世界已有 / 你已有", "id": "g5-10", "n": "七十五"}, {"f": "p088.html", "t": "不可替代性", "id": "g5-11", "n": "七十六"}, {"f": "p089.html", "t": "如果这条路是错的", "id": "g5-12", "n": "七十七"}]}, {"k": "g6", "name": "附录 B 缺口表", "items": [{"f": "p090.html", "t": "全库缺口与补齐路线", "id": "g6-01", "n": ""}]}]};</script>
+<script>
+(function () {
+  var B = window.BOOK || { total: 0, groups: [] };
+  var K = { d: 'xxz.done', o: 'xxz.open', l: 'xxz.last' };
+  function load(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  var done = load(K.d, {}) || {};
+  var body = document.body;
+  var cur = body.dataset.file || '';
+  var curG = body.dataset.group || '';
+
+  /* ---------- 计数 ---------- */
+  function total() { return B.total || 0; }
+  function cnt() { var n = 0; for (var k in done) if (done[k]) n++; return n; }
+  function grpCount(g) { var t = 0, d = 0; g.items.forEach(function (i) { if (i.id) { t++; if (done[i.id]) d++; } }); return [d, t]; }
+
+  function paintBars() {
+    var n = cnt(), t = total() || 1, pct = Math.round(n / t * 100);
+    document.querySelectorAll('.pbar > i').forEach(function (el) { el.style.width = pct + '%'; });
+    document.querySelectorAll('[data-cnt]').forEach(function (el) { el.textContent = n; });
+    document.querySelectorAll('[data-pct]').forEach(function (el) { el.textContent = pct + '%'; });
+  }
+
+  /* ---------- 侧栏目录 ---------- */
+  var toc = document.getElementById('toc');
+  function renderToc() {
+    if (!toc) return;
+    var st = load(K.o, null);
+    var h = '';
+    B.groups.forEach(function (g) {
+      var c = grpCount(g);
+      var isCur = g.k === curG;
+      var open = isCur || ((st === null) ? false : !!st[g.k]);
+      h += '<div class="grp' + (open ? '' : ' closed') + '" data-k="' + g.k + '">';
+      h += '<button class="ghead" type="button"><span class="tri"></span><span class="gt">' + esc(g.name) +
+           '</span><span class="gn">' + (c[1] ? c[0] + '/' + c[1] : '') + '</span></button><ul class="glist">';
+      g.items.forEach(function (it) {
+        var cls = [];
+        if (it.f === cur) cls.push('on');
+        if (it.id && done[it.id]) cls.push('done');
+        h += '<li><a class="' + cls.join(' ') + '" href="' + it.f + '" data-f="' + it.f + '"' +
+             (it.id ? ' data-id="' + it.id + '"' : '') + '>' +
+             '<span class="ck">' + (it.id ? (done[it.id] ? '✓' : '○') : '') + '</span><span>' + esc(it.t) + '</span></a></li>';
+      });
+      h += '</ul></div>';
+    });
+    toc.innerHTML = h;
+    var keep = toc.scrollTop;
+    toc.querySelectorAll('.ghead').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var grp = b.parentNode;
+        var closed = grp.classList.toggle('closed');
+        var s2 = load(K.o, {}) || {};
+        s2[grp.dataset.k] = !closed;
+        save(K.o, s2);
+      });
+    });
+    var on = toc.querySelector('a.on');
+    if (on) {
+      var r = on.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+      if (r.top < tr.top + 8 || r.bottom > tr.bottom - 8) on.scrollIntoView({ block: 'center' });
+    } else { toc.scrollTop = keep; }
+    /* 点 ○ 只切已学，不跳转 */
+    toc.querySelectorAll('a[data-id] .ck').forEach(function (ck) {
+      ck.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var id = ck.parentNode.dataset.id;
+        if (!id) return;
+        if (done[id]) delete done[id]; else done[id] = 1;
+        save(K.d, done);
+        paintBars();
+        paintGate();
+        var mk2 = document.querySelector('.mark');
+        if (mk2 && mk2.dataset.id === id) {
+          var on2 = !!done[id];
+          mk2.classList.toggle('on', on2);
+          mk2.querySelector('.box').textContent = on2 ? '✓' : '';
+          var lb = mk2.querySelector('.lb');
+          if (lb) lb.textContent = on2 ? '已学 · 点击取消' : '标记本节已学';
+        }
+        renderToc();
+      });
+    });
+  }
+
+  /* ---------- 编门页勾选同步 ---------- */
+  function paintGate() {
+    document.querySelectorAll('.gate-list a[data-id]').forEach(function (a) {
+      var on = !!done[a.dataset.id];
+      a.classList.toggle('done', on);
+      var ck = a.querySelector('.ck'); if (ck) ck.textContent = on ? '✓' : '○';
+    });
+  }
+
+  /* ---------- 标记已学 ---------- */
+  var mk = document.querySelector('.mark');
+  if (mk) {
+    var id = mk.dataset.id;
+    var label = mk.querySelector('.lb');
+    function paintMark() {
+      var on = !!done[id];
+      mk.classList.toggle('on', on);
+      mk.querySelector('.box').textContent = on ? '✓' : '';
+      if (label) label.textContent = on ? '已学 · 点击取消' : '标记本节已学';
+    }
+    paintMark();
+    mk.addEventListener('click', function () {
+      if (done[id]) delete done[id]; else done[id] = 1;
+      save(K.d, done);
+      paintMark(); paintBars(); renderToc(); paintGate();
+    });
+  }
+
+  /* ---------- 页内小节胶囊 ---------- */
+  var art = document.querySelector('.doc');
+  if (art) {
+    var hs = art.querySelectorAll('h3[id]');
+    if (hs.length >= 3) {
+      var ul = document.createElement('ul');
+      ul.className = 'pills';
+      hs.forEach(function (h3) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + h3.id;
+        a.textContent = h3.textContent.replace(/^[一二三四五六七八九十百]+、\s*/, '');
+        li.appendChild(a); ul.appendChild(li);
+      });
+      hs[0].parentNode.insertBefore(ul, hs[0]);
+    }
+  }
+
+  /* ---------- 封面 ---------- */
+  if (body.dataset.page === 'cover') {
+    document.querySelectorAll('.cv-card').forEach(function (card) {
+      var g = B.groups.filter(function (x) { return x.k === card.dataset.k; })[0];
+      if (!g) return;
+      var c = grpCount(g), bar = card.querySelector('.gbar > i'), tx = card.querySelector('[data-gtx]');
+      if (bar) bar.style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+      if (tx) tx.textContent = c[1] ? c[0] + ' / ' + c[1] + ' 节' : '总览';
+    });
+    document.querySelectorAll('.cv-grp div[data-k]').forEach(function (row) {
+      var g = B.groups.filter(function (x) { return x.k === row.dataset.k; })[0];
+      if (!g) return;
+      var c = grpCount(g);
+      row.querySelector('i').style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+      var n = row.querySelector('[data-gn]');
+      if (n) n.textContent = c[0] + '/' + c[1];
+    });
+    // 继续上次
+    var last = load(K.l, null), cont = document.getElementById('cont');
+    if (cont) {
+      if (last && last.f) {
+        var it = null;
+        B.groups.forEach(function (g) { g.items.forEach(function (x) { if (x.f === last.f) it = x; }); });
+        if (it) { cont.href = it.f; cont.textContent = '继续上次：' + it.t; cont.style.display = ''; }
+      } else { cont.style.display = ''; cont.textContent = '从头读第一节'; }
+    }
+    var rst = document.getElementById('reset');
+    if (rst) rst.addEventListener('click', function () {
+      if (rst.dataset.arm !== '1') {
+        rst.dataset.arm = '1';
+        rst.textContent = '再点一次清空 ' + cnt() + ' 节';
+        setTimeout(function () {
+          if (rst.dataset.arm === '1') { rst.dataset.arm = ''; rst.textContent = '清空进度'; }
+        }, 3000);
+        return;
+      }
+      rst.dataset.arm = '';
+      rst.textContent = '清空进度';
+      done = {}; save(K.d, done); paintBars();
+      document.querySelectorAll('.cv-card').forEach(function (card) {
+        var g = B.groups.filter(function (x) { return x.k === card.dataset.k; })[0]; if (!g) return;
+        var c = grpCount(g);
+        card.querySelector('.gbar > i').style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+        var tx = card.querySelector('[data-gtx]'); if (tx) tx.textContent = c[1] ? c[0] + ' / ' + c[1] + ' 节' : '总览';
+      });
+      document.querySelectorAll('.cv-grp div[data-k]').forEach(function (row) {
+        var g = B.groups.filter(function (x) { return x.k === row.dataset.k; })[0]; if (!g) return;
+        var c = grpCount(g);
+        row.querySelector('i').style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+        var n = row.querySelector('[data-gn]'); if (n) n.textContent = c[0] + '/' + c[1];
+      });
+    });
+  }
+
+  /* ---------- 记住位置 ---------- */
+  if (cur) save(K.l, { f: cur, t: (document.querySelector('.doc h1') || {}).textContent || '' });
+
+  /* ---------- 键盘翻页 ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    var k = e.key;
+    if (k === 'ArrowLeft') { var p = document.querySelector('.pager a.pv'); if (p) location.href = p.href; }
+    if (k === 'ArrowRight') { var n = document.querySelector('.pager a.nx'); if (n) location.href = n.href; }
+    if (k === 'Escape') {
+      var sbx = document.getElementById('sbox');
+      if (sbx && sbx.classList.contains('on')) { sbx.classList.remove('on'); return; }
+      if (document.body.classList.contains('secOn')) {
+        var nvx = document.getElementById('secNav');
+        if (nvx) nvx.classList.remove('on');
+        document.body.classList.remove('secOn');
+        return;
+      }
+      location.href = 'index.html';
+    }
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var tp = document.getElementById('top');
+  if (tp) tp.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  paintBars();
+  renderToc();
+  paintGate();
+
+  /* ================= 交互增强 v2 ================= */
+  (function () {
+    var K2 = { z: 'xxz.z', nb: 'xxz.nb' };
+    function L(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+    function S(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function esc2(t) { return String(t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+    function rx(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+    /* 阅读进度 */
+    var rpi = document.getElementById('rpi');
+    if (rpi) {
+      var rp = function () {
+        var d = document.documentElement, h = d.scrollHeight - d.clientHeight, y = window.pageYOffset || d.scrollTop;
+        rpi.style.width = (h > 4 ? Math.min(100, y / h * 100) : 0) + '%';
+      };
+      addEventListener('scroll', rp, { passive: true }); rp();
+    }
+
+    /* 字号 */
+    var z = L(K2.z, 2), seg = document.getElementById('fsSeg');
+    function paintZ() {
+      document.body.classList.remove('z1', 'z3');
+      if (z === 1) document.body.classList.add('z1');
+      if (z === 3) document.body.classList.add('z3');
+      if (seg) [].forEach.call(seg.querySelectorAll('button'), function (b) { b.classList.toggle('on', +b.dataset.fs === z); });
+    }
+    if (seg) [].forEach.call(seg.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () { z = +b.dataset.fs; S(K2.z, z); paintZ(); });
+    });
+    paintZ();
+
+    /* 侧栏收起 / 窄屏抽屉 */
+    var nar = L(K2.nb, false);
+    function paintNb() { document.body.classList.toggle('narrow', !!nar); }
+    paintNb();
+    var hb = document.getElementById('sbHide'), sb = document.getElementById('sbShow'), msk = document.getElementById('mask');
+    if (hb) hb.addEventListener('click', function () { nar = true; S(K2.nb, true); paintNb(); });
+    if (sb) sb.addEventListener('click', function () {
+      if (window.innerWidth <= 900) { document.body.classList.toggle('sideOn'); return; }
+      nar = !nar; S(K2.nb, nar); paintNb();
+    });
+    if (msk) msk.addEventListener('click', function () { document.body.classList.remove('sideOn'); });
+
+    /* 节内目录 */
+    var secs = [].slice.call(document.querySelectorAll('.doc h3[id]'));
+    var secBtn = document.getElementById('secBtn'), secList = document.getElementById('secList');
+    if (secBtn && secList && secs.length >= 2) {
+      secBtn.style.display = '';
+      secBtn.textContent = '本节目录 ' + secs.length;
+      secList.innerHTML = secs.map(function (h, i) {
+        return '<a href="#' + h.id + '">' + (i + 1) + '. ' +
+               esc2(h.textContent.replace(/^[一二三四五六七八九十百]+、\s*/, '')) + '</a>';
+      }).join('');
+      var secNavEl = document.getElementById('secNav');
+      function setSec(on) {
+        if (!secNavEl) return;
+        secNavEl.classList.toggle('on', !!on);
+        document.body.classList.toggle('secOn', !!on);
+      }
+      secBtn.addEventListener('click', function () {
+        setSec(!secNavEl.classList.contains('on'));
+      });
+      secList.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a') : null;
+        if (!a) return;
+        setTimeout(function () { setSec(false); }, 0);
+      });
+      var sy = function () {
+        var on = -1;
+        secs.forEach(function (h, i) { if (h.getBoundingClientRect().top < 150) on = i; });
+        [].forEach.call(secList.querySelectorAll('a'), function (a, i) { a.classList.toggle('on', i === on); });
+      };
+      addEventListener('scroll', sy, { passive: true }); sy();
+    } else if (secBtn) { secBtn.style.display = 'none'; }
+
+    /* 搜索 */
+    var sbox = document.getElementById('sbox'), sInput = document.getElementById('sInput'),
+        sL = document.getElementById('sList'), sBtn = document.getElementById('sBtn'), sTip = document.getElementById('sTip');
+    var IDX = null, curI = -1, RES = [], LOADING = false, PEND = [];
+    function loadIdx(cb) {
+      if (window.SXZ_SEARCH && window.SXZ_SEARCH.length) { IDX = window.SXZ_SEARCH; return cb(); }
+      if (LOADING) { PEND.push(cb); return; }
+      LOADING = true; PEND = [cb];
+      var s = document.createElement('script');
+      s.src = 'assets/search.js';
+      function done(ok) {
+        IDX = ok ? (window.SXZ_SEARCH || []) : [];
+        LOADING = false;
+        var q = PEND.slice(); PEND = [];
+        q.forEach(function (f) { try { f(); } catch (e) {} });
+      }
+      s.onload = function () { done(true); };
+      s.onerror = function () { done(false); };
+      document.head.appendChild(s);
+    }
+    function openS() {
+      if (!sbox) return;
+      sbox.classList.add('on');
+      if (sInput) { sInput.value = ''; sInput.focus(); }
+      sL.innerHTML = '<div class="empty">输入关键词：药名、方名、穴位、病证、条文……</div>';
+      if (sTip) sTip.textContent = '全书 90 节全文检索 · Ctrl K 打开 · Esc 关闭';
+      RES = []; curI = -1;
+      loadIdx(function () { if (sInput && sInput.value.trim()) doSearch(); });
+    }
+    function closeS() { if (sbox) sbox.classList.remove('on'); }
+    if (sBtn) sBtn.addEventListener('click', openS);
+    if (sbox) sbox.addEventListener('click', function (e) { if (e.target === sbox) closeS(); });
+
+    function hl(t, ws) {
+      var o = esc2(t);
+      ws.forEach(function (w) { if (w) o = o.replace(new RegExp(rx(w), 'gi'), function (m) { return '<em>' + m + '</em>'; }); });
+      return o;
+    }
+    function doSearch() {
+      if (!IDX || !sInput) return;
+      var q = sInput.value.trim();
+      if (!q) { sL.innerHTML = '<div class="empty">输入关键词：药名、方名、穴位、病证、条文……</div>'; RES = []; return; }
+      var ws = q.toLowerCase().split(/\s+/).filter(Boolean);
+      RES = [];
+      IDX.forEach(function (p) {
+        var t = (p.t || '').toLowerCase(), x = (p.x || '').toLowerCase(), score = 0, pos = -1;
+        var kk = (p.k || '').toLowerCase();
+        var ok = ws.every(function (w) {
+          var a = t.indexOf(w), b = x.indexOf(w);
+          if (a < 0 && b < 0) return false;
+          if (a >= 0) score += 14;
+          if (kk.indexOf(w) >= 0) score += 30;
+          if (b >= 0) {
+            var c = 0, at = 0;
+            while ((at = x.indexOf(w, at)) >= 0) { c++; at += w.length; if (c > 30) break; }
+            score += Math.min(c, 30) * 1.5;
+            if (pos < 0) pos = b;
+          }
+          return true;
+        });
+        if (ok) RES.push({ p: p, s: score, pos: pos });
+      });
+      RES.sort(function (a, b) { return b.s - a.s; });
+      RES = RES.slice(0, 40);
+      curI = RES.length ? 0 : -1;
+      if (!RES.length) {
+        sL.innerHTML = '<div class="empty">没有命中。换个词试试：「黄芪」「羚角钩藤汤」「太冲」「消渴」</div>';
+        if (sTip) sTip.textContent = '无结果';
+        return;
+      }
+      sL.innerHTML = RES.map(function (r, i) {
+        var p = r.p, frag;
+        if (r.pos >= 0) {
+          var st = Math.max(0, r.pos - 26);
+          frag = (st > 0 ? '…' : '') + p.x.substr(st, 88) + (p.x.length > st + 88 ? '…' : '');
+        } else { frag = (p.x || '').substr(0, 80) + '…'; }
+        return '<a class="sres' + (i === 0 ? ' on' : '') + '" href="' + p.f + '" data-k="' + esc2(q) + '">' +
+          '<div class="h"><span class="g">' + esc2(p.g || '') + '</span>' + hl(p.t, ws) + '</div>' +
+          '<div class="m">' + hl(frag, ws) + '</div></a>';
+      }).join('');
+      if (sTip) sTip.textContent = '命中 ' + RES.length + ' 节（最多 40 条）· ↑↓ 选择 · Enter 打开';
+    }
+    if (sInput) {
+      sInput.addEventListener('input', function () {
+        if (!IDX || !IDX.length) { loadIdx(function () { doSearch(); }); } else { doSearch(); }
+      });
+      sInput.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!RES.length) return;
+          curI = (curI + (e.key === 'ArrowDown' ? 1 : RES.length - 1)) % RES.length;
+          [].forEach.call(sL.querySelectorAll('.sres'), function (a, i) {
+            a.classList.toggle('on', i === curI);
+            if (i === curI) a.scrollIntoView({ block: 'nearest' });
+          });
+          return;
+        }
+        if (e.key === 'Enter') {
+          var a = sL.querySelector('.sres.on') || sL.querySelector('.sres');
+          if (a) { try { sessionStorage.setItem('xxz.hl', a.dataset.k || ''); } catch (x) {} location.href = a.getAttribute('href'); }
+        }
+        if (e.key === 'Escape') closeS();
+      });
+    }
+    if (sL) sL.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('.sres') : null;
+      if (a) { try { sessionStorage.setItem('xxz.hl', a.dataset.k || ''); } catch (x) {} }
+    });
+
+    /* 关键词高亮（从搜索结果跳进来时） */
+    var HL = '';
+    try { HL = sessionStorage.getItem('xxz.hl') || ''; if (HL) sessionStorage.removeItem('xxz.hl'); } catch (x) {}
+    if (HL) {
+      var ws2 = HL.split(/\s+/).filter(Boolean), root = document.querySelector('.doc');
+      if (root && ws2.length) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (n) {
+            if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            var pn = n.parentNode;
+            if (!pn) return NodeFilter.FILTER_REJECT;
+            var tg = pn.nodeName;
+            if (tg === 'SCRIPT' || tg === 'STYLE' || tg === 'MARK') return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        var nodes = [], nn;
+        while ((nn = walker.nextNode())) nodes.push(nn);
+        var first = null;
+        nodes.forEach(function (tn) {
+          var v = tn.nodeValue, hit = false, h = v;
+          ws2.forEach(function (w) {
+            if (!w) return;
+            var re = new RegExp(rx(w), 'gi');
+            if (re.test(h)) { hit = true; h = h.replace(re, function (m) { return '\u0001' + m + '\u0002'; }); }
+          });
+          if (!hit) return;
+          var sp = document.createElement('span');
+          sp.innerHTML = esc2(h).replace(/\u0001/g, '<mark class="hl">').replace(/\u0002/g, '</mark>');
+          tn.parentNode.replaceChild(sp, tn);
+          if (!first) first = sp.querySelector('mark');
+        });
+        if (first) setTimeout(function () { first.scrollIntoView({ block: 'center' }); }, 80);
+      }
+    }
+
+    /* 快捷键：Ctrl/⌘+K 或 / 搜索，\ 开合节内目录 */
+    document.addEventListener('keydown', function (e) {
+      var tg = e.target.tagName;
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openS(); return; }
+      if (tg === 'INPUT' || tg === 'TEXTAREA') return;
+      if (e.key === '/') { e.preventDefault(); openS(); return; }
+      if (e.key === '\\') { var sbk = document.getElementById('secBtn'); if (sbk) sbk.click(); return; }
+    });
+
+    /* 长页辅助：吸顶小节名 + 浮动翻页条 */
+    var h3s = [].slice.call(document.querySelectorAll('.doc h3[id]'));
+    var fb = document.getElementById('floatbar');
+    var sjU = document.getElementById('sjUp'), sjD = document.getElementById('sjDown'),
+        sjN = document.getElementById('sjNum'), toTop = document.getElementById('toTop'),
+        chead = document.getElementById('curSec');
+    function secIndex() {
+      var on = -1;
+      h3s.forEach(function (h, i) { if (h.getBoundingClientRect().top < 130) on = i; });
+      return on;
+    }
+    function goSec(i) {
+      if (!h3s.length) return;
+      i = Math.max(0, Math.min(h3s.length - 1, i));
+      h3s[i].scrollIntoView({ block: 'start' });
+      setTimeout(paintFloat, 420);
+    }
+    function paintFloat() {
+      var sc = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      document.body.classList.toggle('scrolled', sc > 480);
+      var i = h3s.length ? secIndex() : -1;
+      if (chead) chead.textContent = i >= 0 ? h3s[i].textContent.replace(/^[一二三四五六七八九十百]+、\s*/, '') : '';
+      if (sjN) sjN.textContent = i < 0 ? '§' : (i + 1) + '/' + h3s.length;
+      if (sjU) sjU.disabled = i <= 0;
+      if (sjD) sjD.disabled = i < 0 || i >= h3s.length - 1;
+      if (fb && h3s.length < 2) { sjN && (sjN.style.display = 'none'); sjU && (sjU.style.display = 'none'); sjD && (sjD.style.display = 'none'); }
+    }
+    if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    if (chead) {
+      chead.style.cursor = 'pointer';
+      chead.title = '点击打开本节目录';
+      chead.addEventListener('click', function () {
+        var b = document.getElementById('secBtn');
+        if (b && getComputedStyle(b).display !== 'none') b.click();
+      });
+    }
+    if (sjU) sjU.addEventListener('click', function () { goSec(secIndex() - 1); });
+    if (sjD) sjD.addEventListener('click', function () { goSec(secIndex() + 1); });
+    addEventListener('scroll', paintFloat, { passive: true });
+    paintFloat();
+  })();
+
+})();
+
+</script>
+</body>
+</html>

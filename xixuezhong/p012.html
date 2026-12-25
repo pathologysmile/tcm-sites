@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四、清热药（20 味） · 西学中学习全书</title>
+<style>
+:root{
+--primary:#0F766E;--secondary:#16D5C6;--accent:#0EA9A5;--accent-soft:#E8F3F1;--accent-ink:#0B4E49;
+--bg:#FCFDFD;--bg-app:#F4F8F7;--surface:#FFFFFF;--surface2:#F7FBFA;--line:#E6ECEB;
+--ink:#12312F;--ink-soft:#5E837F;--warn:#B45309;--warn-bg:#FDF3E7;--danger:#B42318;
+--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+--mono:ui-monospace,Consolas,"Courier New",monospace;
+--side:272px;--read:768px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;
+-webkit-font-smoothing:antialiased}
+
+/* ================= 壳 ================= */
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+
+/* ================= 左栏 ================= */
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
+background:var(--bg-app);border-right:1px solid var(--line)}
+.brand{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+.brand b{font-size:12px;letter-spacing:.22em;color:var(--primary);display:block;font-weight:700}
+.brand span{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-top:2px;letter-spacing:.02em}
+.brand em{display:block;font-size:11.5px;color:var(--ink-soft);font-style:normal;margin-top:3px}
+
+.pbox{padding:12px 18px;border-bottom:1px solid var(--line)}
+.pbar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;
+background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .35s ease}
+.ptxt{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-soft);margin-top:6px;
+letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.ptxt b{color:var(--primary);font-weight:700}
+
+.toc{flex:1;overflow:auto;padding:10px 8px 24px}
+.toc::-webkit-scrollbar{width:6px}
+.toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.grp{margin:2px 0 6px}
+.ghead{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;cursor:pointer;
+padding:7px 8px;border-radius:5px;text-align:left;font-family:var(--sans);color:var(--ink)}
+.ghead:hover{background:var(--accent-soft)}
+.ghead .tri{width:9px;height:9px;border-right:1.6px solid var(--ink-soft);border-bottom:1.6px solid var(--ink-soft);
+transform:rotate(45deg);transition:transform .18s;flex:none;margin-top:-3px}
+.grp.closed .ghead .tri{transform:rotate(-45deg);margin-top:0}
+.ghead .gt{flex:1;font-size:12.5px;font-weight:600;line-height:1.45}
+.ghead .gn{font-size:10.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;flex:none}
+.grp.closed .glist{display:none}
+.glist{list-style:none;margin:2px 0 4px;padding:0}
+.glist a{display:flex;gap:6px;align-items:flex-start;text-decoration:none;color:var(--ink-soft);
+font-size:12.5px;line-height:1.55;padding:5px 8px 5px 24px;border-radius:5px}
+.glist a:hover{background:var(--surface);color:var(--ink)}
+.glist a.on{background:var(--surface);color:var(--accent-ink);font-weight:600;
+box-shadow:inset 2px 0 0 var(--primary)}
+.glist a .ck{flex:none;width:11px;color:var(--primary);font-size:11px;margin-top:2px;opacity:.35}
+.glist a.done .ck{opacity:1}
+.glist a.done{color:var(--ink-soft)}
+.side-foot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--bg-app)}
+.side-foot button,.side-foot a{flex:1;text-align:center;font-size:11.5px;font-family:var(--sans);
+color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);
+border-radius:5px;padding:6px 0;cursor:pointer}
+.side-foot button:hover,.side-foot a:hover{color:var(--primary);border-color:var(--primary)}
+
+/* ================= 正文区 ================= */
+.main{padding:0 0 80px;min-width:0}
+.crumb{display:flex;align-items:center;gap:8px;padding:14px 46px;font-size:11.5px;color:var(--ink-soft);
+border-bottom:1px solid var(--line);letter-spacing:.04em}
+.crumb a{color:var(--ink-soft);text-decoration:none}
+.crumb a:hover{color:var(--primary)}
+.crumb .sep{opacity:.5}
+.doc{max-width:var(--read);margin:0 auto;padding:38px 46px 10px}
+.doc h1{font-size:29px;line-height:1.35;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--primary);font-weight:600;margin-bottom:10px;
+text-transform:uppercase}
+.lead{font-size:14px;color:var(--ink-soft);line-height:1.8;margin:14px 0 0;padding:14px 16px;
+background:var(--surface2);border-left:2px solid var(--primary);border-radius:0 5px 5px 0}
+.lead p{margin:0 0 6px}
+.lead p:last-child{margin:0}
+
+/* 页内小节胶囊 */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 4px;padding:0;list-style:none}
+.pills a{display:inline-block;font-size:11.5px;color:var(--ink-soft);text-decoration:none;
+border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:3px 11px}
+.pills a:hover{color:var(--primary);border-color:var(--primary)}
+
+/* markdown 正文 */
+.doc h2{font-size:20px;margin:40px 0 12px;font-weight:700;line-height:1.45}
+.doc h3{font-size:16.5px;margin:34px 0 10px;font-weight:700;line-height:1.5;padding-left:11px;
+border-left:3px solid var(--primary)}
+.doc h4{font-size:15px;margin:22px 0 8px;font-weight:600;color:var(--accent-ink)}
+.doc p{margin:11px 0}
+.doc ul,.doc ol{margin:11px 0;padding-left:22px}
+.doc li{margin:5px 0}
+.doc li::marker{color:var(--primary)}
+.doc strong{font-weight:700;color:var(--accent-ink)}
+.doc a{color:var(--primary)}
+.doc hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.doc blockquote{margin:16px 0;padding:12px 16px;background:var(--surface2);
+border-left:2px solid var(--line);color:var(--ink-soft);font-size:14px;border-radius:0 5px 5px 0}
+.doc blockquote p{margin:0 0 6px}
+.doc blockquote p:last-child{margin:0}
+.doc code{font-family:var(--mono);font-size:12.5px;background:var(--surface2);
+border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+
+/* 表格 */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.doc table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.65}
+.doc th{background:var(--accent-soft);color:var(--accent-ink);font-weight:600;text-align:left;
+padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.doc td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc tr:last-child td{border-bottom:0}
+.doc tbody tr:nth-child(even){background:var(--surface2)}
+.doc td:first-child{color:var(--accent-ink);font-weight:600;min-width:86px}
+.doc th:first-child{min-width:86px}
+
+/* 出处 / 互见 段 */
+.doc p.src,.doc p.xsee{font-size:12.5px;color:var(--ink-soft);background:var(--surface2);
+border:1px solid var(--line);border-radius:5px;padding:8px 12px;margin:10px 0}
+.doc p.src strong,.doc p.xsee strong{color:var(--primary);font-size:11.5px;letter-spacing:.08em}
+
+/* 页脚翻页 */
+.pager{max-width:var(--read);margin:48px auto 0;padding:0 46px;display:grid;
+grid-template-columns:1fr 1fr;gap:12px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);background:var(--surface);
+border-radius:8px;padding:13px 16px;color:var(--ink)}
+.pager a:hover{border-color:var(--primary)}
+.pager .k{font-size:10.5px;letter-spacing:.16em;color:var(--ink-soft);display:block;margin-bottom:4px}
+.pager .t{font-size:13.5px;font-weight:600;line-height:1.5}
+.pager a.nx{text-align:right}
+.pager a.dis{visibility:hidden}
+
+/* 标记条 */
+.markbar{max-width:var(--read);margin:26px auto 0;padding:0 46px}
+.mark{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);
+background:var(--surface);border-radius:8px;padding:13px 16px;cursor:pointer;
+font-family:var(--sans);font-size:13.5px;color:var(--ink);text-align:left}
+.mark:hover{border-color:var(--primary)}
+.mark .box{width:19px;height:19px;border:1.5px solid var(--ink-soft);border-radius:4px;flex:none;
+display:grid;place-items:center;font-size:12px;color:transparent}
+.mark.on{border-color:var(--primary);background:var(--accent-soft)}
+.mark.on .box{background:var(--primary);border-color:var(--primary);color:#fff}
+.mark .hint{margin-left:auto;font-size:11.5px;color:var(--ink-soft)}
+
+/* ================= 封面 ================= */
+.cover{max-width:1000px;margin:0 auto;padding:56px 46px 80px}
+.cv-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);
+padding-bottom:18px}
+.cv-brand b{font-size:12px;letter-spacing:.24em;color:var(--primary);display:block}
+.cv-brand span{font-size:11.5px;color:var(--ink-soft)}
+.cv-date{font-size:11.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.cv-title{font-size:46px;line-height:1.22;font-weight:700;letter-spacing:-.02em;margin:40px 0 0}
+.cv-sub{font-size:15px;color:var(--ink-soft);margin:14px 0 0;line-height:1.9;max-width:640px}
+.cv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:1px;background:var(--line);
+border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:34px 0 0}
+.cv-stats div{background:var(--surface);padding:14px 12px}
+.cv-stats b{display:block;font-size:22px;font-weight:700;color:var(--primary);
+font-variant-numeric:tabular-nums;line-height:1.2}
+.cv-stats span{display:block;font-size:11px;color:var(--ink-soft);margin-top:3px;letter-spacing:.04em}
+
+.cv-prog{margin:26px 0 0;border:1px solid var(--line);border-radius:8px;background:var(--surface);
+padding:18px 20px}
+.cv-prog .row{display:flex;align-items:baseline;justify-content:space-between;font-size:12.5px;
+color:var(--ink-soft);margin-bottom:8px}
+.cv-prog .row b{font-size:24px;color:var(--primary);font-variant-numeric:tabular-nums}
+.cv-prog .pbar{height:7px}
+.cv-grp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;margin-top:16px}
+.cv-grp div{font-size:11.5px;color:var(--ink-soft);display:grid;grid-template-columns:1fr auto;
+gap:4px 8px;align-items:baseline}
+.cv-grp .gbar{grid-column:1/-1;height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.cv-grp .gbar i{display:block;height:100%;background:var(--primary);width:0}
+.cv-grp [data-gn]{font-variant-numeric:tabular-nums;opacity:.85}
+.cv-cta{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.cv-cta a{text-decoration:none;font-size:13px;padding:10px 20px;border-radius:6px;
+border:1px solid var(--primary);color:var(--primary)}
+.cv-cta a.pri{background:var(--primary);color:#fff}
+.cv-cta a:hover{opacity:.85}
+
+.cv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:34px 0 0}
+.cv-card{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:18px 20px;
+text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:border-color .15s}
+.cv-card:hover{border-color:var(--primary)}
+.cv-card .n{font-size:10.5px;letter-spacing:.18em;color:var(--primary);font-weight:600}
+.cv-card .h{font-size:17px;font-weight:700;margin:8px 0 6px;line-height:1.4}
+.cv-card .d{font-size:12.5px;color:var(--ink-soft);line-height:1.7;flex:1}
+.cv-card .m{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;
+align-items:center;gap:8px;font-size:11px;color:var(--ink-soft)}
+.cv-card .m .gbar{flex:1;height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.cv-card .m .gbar i{display:block;height:100%;background:var(--primary);width:0}
+
+.cv-foot{margin:44px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:11px;
+color:var(--ink-soft);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* 编门页 */
+.gate-list{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
+.gate-list li{border-bottom:1px solid var(--line)}
+.gate-list a{display:flex;gap:12px;align-items:baseline;padding:11px 2px;text-decoration:none;color:var(--ink)}
+.gate-list a:hover{color:var(--primary)}
+.gate-list .no{font-size:11.5px;color:var(--ink-soft);width:34px;flex:none;
+font-variant-numeric:tabular-nums}
+.gate-list .tt{flex:1;font-size:14px}
+.gate-list .ck{width:12px;font-size:11px;color:var(--primary);opacity:.3;flex:none}
+.gate-list a.done .ck{opacity:1}
+
+@media (max-width:900px){
+.shell{grid-template-columns:1fr}
+.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+.toc{max-height:44vh}
+.doc,.pager,.markbar{padding-left:22px;padding-right:22px}
+.crumb{padding:12px 22px}
+.cover{padding:34px 22px 60px}
+.cv-title{font-size:32px}
+.cv-stats{grid-template-columns:repeat(3,1fr)}
+.cv-grp{grid-template-columns:1fr}
+.cv-grid{grid-template-columns:1fr}
+.pager{grid-template-columns:1fr}
+}
+
+/* 教材图版 */
+.doc img{max-width:100%;height:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:20px 0 26px}
+.figs figure{margin:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px 8px 6px;text-align:center}
+.figs img{margin:0 auto;max-height:280px;width:auto}
+a.zoom{display:block;cursor:zoom-in}
+a.zoom img{border:0}
+.figs figcaption{font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.55}
+.fig-one{margin:20px 0;text-align:center}
+.fig-one img{max-width:100%;width:520px;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px}
+.fig-one figcaption{font-size:12.5px;color:var(--ink-soft);margin-top:8px}
+
+/* ================= 交互增强 v2 ================= */
+.rprog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:92;pointer-events:none}
+.rprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--secondary));transition:width .08s linear}
+
+/* 侧栏搜索入口 */
+.sfind{padding:10px 12px;border-bottom:1px solid var(--line)}
+.sfind button{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border:1px solid var(--line);
+background:var(--surface);border-radius:6px;font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);cursor:text;text-align:left}
+.sfind button:hover{border-color:var(--primary);color:var(--primary)}
+.sfind kbd{margin-left:auto;font:10.5px var(--mono);border:1px solid var(--line);border-radius:3px;
+padding:1px 4px;color:var(--ink-soft);background:var(--surface2)}
+
+/* 面包屑行工具 */
+.crumb .tools{margin-left:auto;display:flex;align-items:center;gap:6px}
+.crumb .tools button{border:1px solid var(--line);background:var(--surface);border-radius:5px;
+font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);cursor:pointer;padding:3px 8px;line-height:1.6}
+.crumb .tools button:hover{color:var(--primary);border-color:var(--primary)}
+.crumb .seg{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--surface)}
+.crumb .seg button{border:0;border-radius:0;border-left:1px solid var(--line);padding:3px 7px}
+.crumb .seg button:first-child{border-left:0}
+.crumb .seg button.on{background:var(--accent-soft);color:var(--primary);font-weight:600}
+
+/* 搜索浮层 */
+.sbox{position:fixed;inset:0;z-index:96;display:none;background:rgba(18,49,47,.30)}
+.sbox.on{display:block}
+.sbox .win{width:min(720px,92vw);margin:9vh auto 0;background:var(--surface);border:1px solid var(--line);
+border-radius:12px;box-shadow:0 24px 64px rgba(18,49,47,.22);overflow:hidden}
+.sbox input{width:100%;border:0;border-bottom:1px solid var(--line);outline:none;background:transparent;
+color:var(--ink);font-family:var(--sans);font-size:16px;padding:15px 18px}
+.sbox .list{max-height:58vh;overflow:auto}
+.sres{display:block;padding:9px 18px;border-bottom:1px solid var(--bg-app);text-decoration:none;color:inherit}
+.sres:last-child{border-bottom:0}
+.sres:hover,.sres.on{background:var(--bg-app)}
+.sres .h{font-size:13px;font-weight:600;line-height:1.5}
+.sres .m{font-size:11.5px;color:var(--ink-soft);line-height:1.65;margin-top:2px}
+.sres .g{font-size:10.5px;color:var(--primary);letter-spacing:.06em;margin-right:6px}
+.sres em,.doc mark.hl{font-style:normal;background:#FFE9A8;color:#7A4E00;border-radius:2px;padding:0 1px}
+.sbox .tip{padding:8px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft);background:var(--surface2)}
+.sbox .empty{padding:26px 18px;text-align:center;font-size:13px;color:var(--ink-soft)}
+
+/* 节内目录抽屉 */
+.secnav{position:fixed;top:0;right:0;width:266px;height:100vh;z-index:86;background:var(--surface);
+border-left:1px solid var(--line);transform:translateX(102%);transition:transform .2s ease;overflow:auto;padding:16px 12px}
+body.secOn .secnav{transform:none}
+.secnav h4{margin:0 4px 10px;font-size:11px;letter-spacing:.14em;color:var(--ink-soft)}
+.secnav a{display:block;padding:6px 9px;border-radius:5px;font-size:12.5px;line-height:1.55;
+color:var(--ink-soft);text-decoration:none}
+.secnav a:hover{background:var(--bg-app);color:var(--ink)}
+.secnav a.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+
+/* 收起侧栏 */
+body.narrow .shell{grid-template-columns:0 minmax(0,1fr)}
+body.narrow .side{display:none}
+body.narrow .rprog i{background:var(--primary)}
+.sidefloat{position:fixed;left:14px;top:10px;z-index:61;display:none;border:1px solid var(--line);
+background:var(--surface);border-radius:6px;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);
+padding:4px 9px;cursor:pointer;box-shadow:0 2px 8px rgba(18,49,47,.06)}
+.sidefloat:hover{color:var(--primary);border-color:var(--primary)}
+body.narrow .sidefloat{display:block}
+.mask{display:none;position:fixed;inset:0;background:rgba(18,49,47,.30);z-index:87}
+
+/* 字号 */
+body.z1 .doc{zoom:.93}
+body.z3 .doc{zoom:1.09}
+
+/* 窄屏 */
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;width:272px;z-index:89;transform:translateX(-102%);transition:transform .2s}
+  body.sideOn .side{transform:none}
+  body.sideOn .mask{display:block}
+  .sidefloat{display:block}
+  .doc,.crumb,.pager,.markbar{padding-left:18px;padding-right:18px}
+  .crumb{flex-wrap:wrap;row-gap:6px}
+  .doc h1{font-size:23px}
+  .secnav{width:min(280px,84vw)}
+}
+
+/* 目录勾选点按（不跳转） */
+.toc a .ck{cursor:pointer;padding:0 2px}
+.toc a .ck:hover{color:var(--primary);opacity:1}
+
+/* v2 补充：面包屑吸顶 + 锚点避让 */
+.crumb{position:sticky;top:0;z-index:40;background:rgba(252,253,253,.95);backdrop-filter:blur(8px)}
+.doc h2[id],.doc h3[id],.doc h4[id]{scroll-margin-top:58px}
+html{scroll-behavior:smooth}
+.secnav.on{transform:none!important}
+
+/* v3：抽屉改为无过渡显隐，避免过渡不推进导致抽屉不出现 */
+.secnav{display:none;transform:none;transition:none}
+.secnav.on{display:block}
+@media (max-width:900px){
+  .side{display:none;transform:none;transition:none}
+  body.sideOn .side{display:flex}
+}
+.secnav.on{display:block;background:#FFFFFF;border-left:1px solid #E6ECEB;box-shadow:-10px 0 28px rgba(18,49,47,.10)}
+.secnav{background:#FFFFFF}
+.crumb{padding-right:58px}
+.crumb .tools{gap:8px}
+@media (min-width:901px){.crumb{padding-right:58px}}
+@media (max-width:900px){.crumb{padding-right:22px!important}}
+
+/* ============ 长页辅助：吸顶小节名 + 浮动翻页条 ============ */
+.crumb .cursec{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+color:var(--ink);font-weight:600;margin-left:4px;padding-left:10px;border-left:1px solid var(--line)}
+.floatbar{position:fixed;right:22px;bottom:26px;z-index:70;display:none;flex-direction:column;
+align-items:center;gap:4px;padding:6px;border:1px solid var(--line);border-radius:9px;
+background:rgba(255,255,255,.96);box-shadow:0 6px 20px rgba(18,49,47,.12)}
+body.scrolled .floatbar{display:flex}
+.floatbar button{width:34px;height:30px;border:1px solid var(--line);background:var(--surface);
+border-radius:6px;color:var(--ink-soft);font-family:var(--sans);font-size:12px;cursor:pointer;line-height:1}
+.floatbar button:hover{color:var(--primary);border-color:var(--primary)}
+.floatbar .num{font-size:10.5px;color:var(--ink-soft);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.floatbar button:disabled{opacity:.35;cursor:default}
+@media (max-width:900px){
+  .floatbar{right:12px;bottom:14px}
+  .crumb .cursec{display:none}
+}
+.crumb .cursec:empty{display:none}
+.crumb{flex-wrap:nowrap}
+.crumb > a,.crumb > span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb .cursec{flex:0 1 auto;max-width:34%}
+.crumb .tools{flex:none}
+
+</style>
+</head>
+<body data-file="p012.html" data-group="g1" data-page="sec">
+<div class="rprog"><i id="rpi"></i></div>
+<button class="sidefloat" id="sbShow" type="button">☰ 目录</button>
+<div class="floatbar" id="floatbar">
+<button id="sjUp" type="button" title="上一小节（PageUp 段）">▲</button>
+<span class="num" id="sjNum">§</span>
+<button id="sjDown" type="button" title="下一小节">▼</button>
+<button id="toTop" type="button" title="回到顶部">↑</button>
+</div>
+<div class="mask" id="mask"></div>
+<div class="shell">
+<aside class="side">
+<div class="brand"><b>PHOENIX</b><span>西学中学习全书</span><em>五编合一 · 自学台</em></div>
+<div class="sfind"><button id="sBtn" type="button">搜索全书 · 药方穴证<kbd>Ctrl K</kbd></button></div>
+<div class="pbox"><div class="pbar"><i></i></div>
+<div class="ptxt"><span>已学</span><span><b data-cnt>0</b> / 84 节 · <span data-pct>0%</span></span></div></div>
+<nav class="toc" id="toc"></nav>
+<div class="side-foot"><a href="index.html">封面</a><button id="top" type="button">顶部</button><button id="sbHide" type="button">收起目录</button></div>
+</aside>
+<main class="main">
+<div class="crumb"><a href="index.html">全书</a><span class="sep">/</span><a href="p008.html">第一编 中药</a><span class="sep">/</span><span>四、清热药（20 味）</span><span class="cursec" id="curSec"></span>
+<div class="tools"><span class="seg" id="fsSeg">
+<button type="button" data-fs="1" title="缩小字号">A−</button><button type="button" data-fs="2" class="on" title="默认字号">A</button><button type="button" data-fs="3" title="放大字号">A+</button>
+</span><button id="secBtn" type="button" style="display:none">本节目录</button></div>
+</div>
+<article class="doc">
+<div class="kicker">第一编 中药</div>
+<h1>四、清热药（20 味）</h1>
+
+<p><a id="herb-石膏"></a></p>
+<h3 id="石膏">石膏</h3>
+<p><strong>性味归经</strong>：辛、甘，大寒。入肺、胃经。 ｜ <strong>功效</strong>：清热泻火，收敛生肌。</p>
+<p><strong>药用</strong>：本品为单斜晶系的硫酸钙矿石。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于温热病、肺胃大热、高热不退、口渴、烦燥、脉洪大等症。石膏药性大寒，善清气分实热，故适用于肺胃实热的症候，常与知母相须为用，以增强清里热的作用</li>
+<li>主用于温病高热。身发斑疹。 温病发斑，多由胃火旺而血热炽盛所致，此是气血两燔的现象。在临床上遇到此种症候，常用清热泻火较强的石膏，配合凉血解毒的药物如玄参、丹皮、赤芍、鲜生地、板蓝根等同用</li>
+<li>主用于胃火亢盛所致的头痛、齿痛、牙龈肿痛等症。石膏能清泄胃火，故胃火亢盛所引起的疾病，可配合知母、牛膝、生地等同用</li>
+<li>主用于肺热咳嗽、气喘。邪热袭肺，身发高热、咳嗽、气急鼻煽、口渴欲饮等症，可用石膏清泄肺热，佐以麻黄、杏仁等宣肺、止咳平喘等品（即麻杏石甘汤）</li>
+<li>用量用法：五钱至二两，打碎，先煎。外用适量。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：生石膏（生用，清热泻火）、熟石膏、石膏（用，收敛生肌，专作外用）</li>
+<li>规格要点：炮制原文见第 3 栏；片形色泽的量化描述需查《中药鉴定学》，本地缺。</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：除去杂质，洗净，晒干，砸成小块，除去夹石，研末备用。为增强收敛，将净石膏块，置无烟的炉火上，或砸成小块装入耐火容器内，再置无烟的炉火中，用武火煅至红透时取出，放凉，研末备用。</li>
+<li>常用名：生石膏、煅石膏。</li>
+<li>该书用量：15～60克。煅石膏外用。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 2049 行（锚点 #s51）；《中药炮制》第 6086 行（锚点 #s354）</p>
+</blockquote>
+<p><a id="herb-知母"></a></p>
+<h3 id="知母">知母</h3>
+<p><strong>性味归经</strong>：苦，寒。入肺、胃、肾经。 ｜ <strong>功效</strong>：清热泻火，滋肾润燥。</p>
+<p><strong>药用</strong>：本品为百合科植物知母的根茎。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于温热病、高热烦燥、口渴、脉洪大等肺胃实热之症及肺热喘咳、痰黄而稠。知母苦寒，上能清肺热，中能清胃火，故适用于肺胃有实热的病症。本品常和石膏同用，可以增强石膏的清热泻火作用</li>
+<li>主用于阴虚发热、虚劳咳嗽及消渴等症。知母能泻肺火而滋肾，故不仅能清实热，且可清虚热。在临床上多与黄柏同用，配入滋阴药中，如知柏地黄丸，治阴虚火旺、潮热骨蒸等症。又本品配养阴润肺药如沙参、麦冬、川贝等品，可用于肺虚燥咳；配清热生津药如天花粉、麦冬、粉葛根等品，可用治消渴</li>
+<li>用量用法：一钱至三钱，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：肥知母、知母（生用，泻火之力较强）、炒知母（炒用，泻火之力稍缓和）、盐水炒知母（滋阴退虚热较佳）</li>
+<li>规格要点：切成1～2分厚横片或直片晒干；炒至焦色；每斤药用盐15克化水1两（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：先刮去毛，春冬季用温水洗，夏秋季用冷水洗，捞入筐内，上盖湿布，次日取出，切成1～2分厚横片或直片晒干。若取其入肾，则用盐水炒。每斤药用盐15克化水1两，先将药放锅内略炒，后将盐水慢慢洒入药内，炒至焦色为度。</li>
+<li>常用名：肥知母、知母肉、穿地龙。</li>
+<li>该书用量：6～12克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 2111 行（锚点 #s53）；《中药炮制》第 2132 行（锚点 #s98）</p>
+</blockquote>
+<p><a id="herb-栀子"></a></p>
+<h3 id="栀子">栀子</h3>
+<p><strong>性味归经</strong>：苦，寒。入心、肝、肺、胃经。 ｜ <strong>功效</strong>：清热泻火，凉血解毒。</p>
+<p><strong>药用</strong>：本品为茜草科栀子树的成熟果实。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于热病发热。心烦不宁等症。 栀子善能泻火泄热而除烦。在外感热病的气分症初期，见有发热、胸闷、心烦等症，可用栀子配合豆豉，以透邪泄热、除烦解郁。如属一切实热火症而见高热烦燥、神昏谵语等症，可用本品配黄连等泻火而清邪热</li>
+<li>主用于热毒、实火引起的吐血、鼻衄、尿血、目赤肿痛和疮疡肿毒等症。山栀又有凉血止血、清热解毒的作用，用治血热妄行，常与生地、侧柏叶、丹皮等配伍；治目赤肿痛，可与菊花、石决明等配伍；治疮疡肿毒，可与黄连、银花、连翘等同用。 此外，本品又能泄热利湿，可用于湿热郁颉所致的黄疸、面目皮肤发黄、疲倦、饮食减少等症，常与黄柏、茵陈蒿等同……</li>
+<li>用量用法：一钱至三钱，煎服。外用适量。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：炒山栀、焦山栀、黑山栀（炒至外皮呈黑色，用于清热泻火，凉血止血）、生山栀（生用，清热泻火之力较强）</li>
+<li>规格要点：投入锅内炒至金黄色；用武火炒至黑褐色；以生栀子用武火炒至焦糊色（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：将原药拣净，研碎生用。有取仁、取皮，各地用法不同。为缓和其寒性，增强凉血止血的作用，则炒栀子，投入锅内炒至金黄色，取出研细即得。若取其去心胸内热，用黑栀仁。若去肌表之热用黑山栀皮，将锅烧热，投入生栀子，用武火炒至黑褐色。若取除烦止呕、止血作用，以生栀子用武火炒至焦糊色，洒入生姜汁（药1斤，生姜2两捣汁）。</li>
+<li>常用名：栀子仁、山枝子、红枝子、黑枝。</li>
+<li>该书用量：3～9克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 2140 行（锚点 #s54）；《中药炮制》第 4443 行（锚点 #s243）</p>
+</blockquote>
+<p><a id="herb-夏枯草"></a></p>
+<h3 id="夏枯草">夏枯草</h3>
+<p><strong>性味归经</strong>：辛、苦，寒。入肝、胆经。 ｜ <strong>功效</strong>：清肝火，散郁结。</p>
+<p><strong>药用</strong>：本品文唇形科植物夏枯草的花序及果穗。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于肝火上炎、目赤肿痛、目珠疼痛。头痛、晕眩等症。 夏枯草能清泄肝火，为治肝火上炎所致的目赤、头痛、头晕的要药，常配菊花、石决明等同用；如肝虚目珠疼痛，至夜尤剧，可与当归、白芍等配合应用</li>
+<li>主用于瘰历痰核。瘰历痰核，多由肝气郁结，久而化火，痰火结郁而成。夏枯草能清肝火、散郁结，为治疗瘰历结核属于痰火者一味常用药物，长期服用有一定效果，临床常配合玄参、贝母、连翘、牡蛎、昆布等同用</li>
+<li>用量用法：三钱至五钱，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：夏枯草（晒干用）</li>
+<li>规格要点：切横片3分长（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：拣去杂质，用清水洗净泥土，捞入筐内，滤干水分，去根，切横片3分长，晒干。</li>
+<li>常用名：夏枯花、夏枯球。</li>
+<li>该书用量：9～15克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 2265 行（锚点 #s59）；《中药炮制》第 3687 行（锚点 #s197）</p>
+</blockquote>
+<p><a id="herb-黄芩"></a></p>
+<h3 id="黄芩">黄芩</h3>
+<p><strong>性味归经</strong>：苦，寒。入心、肺、胆、大肠、小肠经。 ｜ <strong>功效</strong>：清热燥湿，泻火解毒，安胎。</p>
+<p><strong>药用</strong>：本品为唇形科植物黄芩的根。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于湿温发热、胸闷、口渴不欲饮。以及湿热泻痢、黄疸等症。 黄芩清热燥湿作用颇强，对湿温发热，可与滑石、白蔻仁、茯苓等配合应用；对湿热泻痢、腹痛，又常与白芍、葛根、甘草同用；对于湿热蕴结所致的黄疸，可与绵茵陈、栀子、淡竹叶等同用</li>
+<li>主用于热病高热烦渴。或肺热咳嗽，或热盛迫血外溢的吐血、衄血、便血、崩漏，以及热毒疮疡等症。 黄芩能清实热，泻肺火。治热病高热，常与黄连、山栀等配伍；治肺热咳嗽，可与知母、桑白皮等同用；治血热妄行，可与生地、丹皮、侧柏叶等同用；对热毒疮疡，可与银花、连翘等药同用。 此外，本品又有清……</li>
+<li>用量用法：一钱至三钱，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：黄芩、淡黄芩、淡芩、子芩（生用，清热泻火）、炒黄芩（炒用，减弱寒性，用于安胎）、酒炒黄芩、酒芩（酒炒用，清上焦湿热）、黄芩炭（炒治黑色，用于止血）</li>
+<li>规格要点：切半分厚横片；炒成黄色；则炒炭至微黑色；每斤药片用黄酒2两（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：拣去杂质，洗净泥沙，捞出，置蒸笼内隔水蒸至软化，不超过1小时，取出，趁热切半分厚横片，晒干或烘干。若取其清上焦之邪热，则用黄酒炒，每斤药片用黄酒2两，撒入药内稍润片刻，投入锅内，炒成黄色。若取其止血，则炒炭至微黑色。</li>
+<li>常用名：子芩、条芩、枯黄芩。</li>
+<li>该书用量：3～9克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 4035 行（锚点 #s133）；《中药炮制》第 2718 行（锚点 #s134）</p>
+</blockquote>
+<p><a id="herb-黄连"></a></p>
+<h3 id="黄连">黄连</h3>
+<p><strong>性味归经</strong>：苦，寒。入心、肝、胆、胃、大肠经。 ｜ <strong>功效</strong>：清热燥湿，泻火解毒。</p>
+<p><strong>药用</strong>：本品为毛茛科植物黄连或同属植物的根茎。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于湿热内蕴、胸中烦热痞满、舌苔黄腻。黄疸，以及肠胃湿热留恋、呕吐、泻痢、痔疮等症。 黄连清热燥湿的作用很强，配黄芩、大黄等，能治湿热内蕴之症。对湿热留恋肠胃，常配合半夏、竹茹以止呕，配木香、黄芩、葛根等以治泻痢</li>
+<li>主用于热病高热、口渴烦躁、甚至神昏谵语。心火亢盛、失眠、心烦、血热妄行、吐血衄血，以及热毒疮疡等症。 黄连为泻火解毒要药，对热病高热、心火亢盛，有良好疗效，常配合山栀、连翘等同用；对于血热妄行，可配伍黄芩、大黄等同用；对热毒疮疡，可配伍赤芍、丹皮等药同用。 此外，黄连还可用于胃火炽盛的中消证，可配合……</li>
+<li>用量用法：五分至一钱五分，煎服。研粉吞服，每次三至五分，每日服二至三次。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：川连、川雅莲、细川连、小川连（生用，清热泻火）、炒川连（炒用，减低寒性）、姜川连（姜汁拌炒，用于止呕）、酒炒川连（酒拌炒，上行，清上焦火）</li>
+<li>规格要点：每斤药则用酒3～4两；每斤药片则用生姜3两榨汁（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：拣去杂质，筛去泥土。为引药上行清上焦之火，每斤药则用酒3～4两，分几次渍润，经常翻动，润1～3天，取出刨成1厘厚直片，晾干或微火烘干。为增强和胃止呕，每斤药片则用生姜3两榨汁，撒入药片内拌匀，润1小时，投入锅内，用文火炒干。为缓和本品苦寒之性、厚肠胃，用吴茱萸煎水汁炒，炒法同上。</li>
+<li>常用名：川连、雅连、云连、鸡爪连。</li>
+<li>该书用量：1～3克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 4002 行（锚点 #s132）；《中药炮制》第 2341 行（锚点 #s111）</p>
+</blockquote>
+<p><a id="herb-黄柏"></a></p>
+<h3 id="黄柏">黄柏</h3>
+<p><strong>性味归经</strong>：苦，寒。入肾、膀胱、大肠经。 ｜ <strong>功效</strong>：清热燥湿，泻火解毒，清虚热。</p>
+<p><strong>药用</strong>：本品为云香科植物黄蘗或黄皮数除去外皮的树皮。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于湿热泻痢、湿热黄疸。以及小便淋沥涩痛、赤白带下，阴部肿痛、足膝肿痛、萎软无力等症。 黄柏清热燥湿之力，与黄芩、黄连相似，但以除下焦之湿热为佳。治泻痢合黄芩、黄连；疗黄疸合栀子、茵陈；如配苍朮、牛膝，可用于足膝肿痛、下肢萎软无力、配合知母、生地、竹叶、木通，可用于小便淋涩热痛；配合……</li>
+<li>主用于热毒疮疡。湿疹等症。 黄柏燥湿泻火解毒的功效颇好，用治湿热疮疡、湿疹之症，既可内服，又可外用；内服配黄芩、栀子等药同用，外用可配大黄、滑石等研末撒敷</li>
+<li>主用于阴虚发热。或梦遗滑精等症。 黄柏除清实热外，尚能清虚热以疗潮热骨蒸，泻肾火以疗梦遗滑精，常合知母、地黄等同用</li>
+<li>用量用法：一钱至三钱，煎服。外用适量。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：川柏、川黄柏（生用，泻实火）、盐水炒黄柏（盐水炒，清虚热，泻肾火）</li>
+<li>规格要点：切成横丝或方形片；用文火炒至深黄色；用文火炒至表面焦黑色（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：割去表面粗皮，用清水洗去内外灰土，冬季用温水，春、夏、秋用凉水洗，捞起滤干水份，焖润，润透取出切成横丝或方形片，阴干，晒则变色，生用降实火。若取其治下焦之火，则用盐水炒（药1斤，盐10克），化水3两拌入药片，候吸尽，投入锅内，用文火炒至深黄色为度。若取其升提于上焦，则用酒炒（药1斤，酒1两），拌入药内，候其吸匀，投入锅内，用文火炒至干枯为度。取其止崩带，则炒炭用，将药片投入锅内，用文火炒至表面焦黑色为度。</li>
+<li>常用名：川黄柏、川柏、黄檗。</li>
+<li>该书用量：6～12克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 4066 行（锚点 #s134）；《中药炮制》第 4879 行（锚点 #s271）</p>
+</blockquote>
+<p><a id="herb-金银花"></a></p>
+<h3 id="金银花">金银花</h3>
+<p><strong>性味归经</strong>：甘，寒。入肺、胃、心、脾经。 ｜ <strong>功效</strong>：清热解毒。</p>
+<p><strong>药用</strong>：本品为忍冬科植物忍冬的花蕾。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于外感风热或温病初起。银花甘寒，既清气分热，又能清血分热，且在清热之中又有轻微宣散之功，所以能治外感风热或温病初起的表症未解、里热又盛的病症。应用时常配合连翘、牛蒡子、薄荷等同用</li>
+<li>主用于疮痈肿毒、咽喉肿痛。金银花清热解毒作用颇强，在外科中为常用之品，一般用于有红肿热痛的疮痈肿毒，对辨证上属于“阳症”的病症，较为适合，可合蒲公英、地丁草、连翘、丹皮、赤芍等煎汤内服，或单用新鲜者捣烂外敷</li>
+<li>主用于热毒引起的泻痢便血（粪便中夹有黏液和血液）。热毒结聚肠道，入于血分，则下痢便血。银花能凉血而解热毒，故可疗血痢便血，在临床上常以银花炒炭，合黄芩、黄连、白芍、马齿苋等同用</li>
+<li>用量用法：三钱至五钱，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：金银花、双花、银花（生用，清热解毒）、银花炭（炒炭，治血痢便血）</li>
+<li>规格要点：至微黑色；至深黄色（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：生金银花中常带有碎叶片和支藤，或包装压得过紧，联结成团，应用手轻轻搓散，筛去灰尘，拣去碎叶片和杂草棒即可。若取治血痢，则炒炭，用文火拌炒，至微黑色。清炒法，用文火拌炒，至深黄色，其作用治肠风。</li>
+<li>常用名：贰花、双花、二宝花、忍冬花、蜜银花、济银花。</li>
+<li>该书用量：9～15克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 2816 行（锚点 #s82）；《中药炮制》第 3574 行（锚点 #s190）</p>
+</blockquote>
+<p><a id="herb-连翘"></a></p>
+<h3 id="连翘">连翘</h3>
+<p><strong>性味归经</strong>：苦，微寒。入心、胆经。 ｜ <strong>功效</strong>：清热解毒。</p>
+<p><strong>药用</strong>：本品为木犀科植物连翘的果实。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于外感风热或温病初起。本品作用与银花相似，故用于外感风热或温病初起，两药常配合应用</li>
+<li>主用于热病有高热、烦燥、口渴或发斑疹等症。连翘能清热解毒，无论气分热或血分热，都可应用。以上诸症，系热邪炽盛，入于营血所致，可用连翘配合黄连、赤芍、丹皮等同用</li>
+<li>主用于疮疡肿毒、瘰历、丹毒、乳痈等症。连翘功能清热解毒、消肿散结，故可治疗疮疡肿毒、瘰历等症，常和银花、象贝母、夏枯草等同用</li>
+<li>用量用法：三钱至五钱，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：连翘、连翘壳、连乔（生用，清热解毒）、朱砂拌连翘（清心安神，治热病烦燥不安）</li>
+<li>规格要点：炮制原文见第 3 栏；片形色泽的量化描述需查《中药鉴定学》，本地缺。</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：取原药用中眼筛，筛去芯及灰尘，放竹箩内在水中淘净，取出晒干。也有用朱砂拌连翘，取净药1斤，洒入清水，润10～20分钟，装入罐内，缓缓撒上飞朱砂12克盖紧，两手将罐摇动3分钟后，略停1～2分钟取出晾开。</li>
+<li>常用名：连翘衣、连翘壳、元翘、元召。</li>
+<li>该书用量：3～9克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 2853 行（锚点 #s83）；《中药炮制》第 3826 行（锚点 #s206）</p>
+</blockquote>
+<p><a id="herb-大青叶"></a></p>
+<h3 id="大青叶">大青叶</h3>
+<p><strong>性味归经</strong>：苦，大寒。入心、胃经。 ｜ <strong>功效</strong>：清热解毒，凉血。</p>
+<p><strong>药用</strong>：本品为十字花科植物菘蓝的根。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于时行热病、热入血分、高热神昏及热毒发斑等症。热入营血，则神昏、发斑。大青叶清热凉血解毒，故临床多用为要药，常与黄连、栀子、赤芍、丹皮、升麻等同用</li>
+<li>主用于丹毒。咽喉肿痛，口疮，肿毒等症。 心、胃实火上炎，则咽喉肿痛、口舌生疮。热毒发散于肌肤，则成丹毒、疮痈热疖。大青叶能泻心胃热毒，常合玄参、石膏、黄连、栀子、板蓝根等用于上述诸症</li>
+<li>用量用法：三钱至五钱，大剂量可用一两。煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：大青叶（洗净，晒干，切碎用）</li>
+<li>规格要点：饮片性状（片形、色泽、气味）已按《中国药典》2020 年版一部饮片条文补入第 3 栏；显微与理化鉴别仍缺《中药鉴定学》。</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制（《中国药典》2020 年版一部·大青叶·饮片）：「除去杂质，抢水洗，切碎，干燥。」</li>
+<li>饮片性状（同上·药典）：「本品为不规则的碎段。叶片暗灰绿色，叶上表面有的可见色较深稍突起的小点；叶柄碎片淡棕黄色。质脆。气微，味微酸、苦、涩。」——此条正补第 2 栏"本地缺《中药鉴定学》"一层。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 2712 行（锚点 #s78）</p>
+</blockquote>
+<p><a id="herb-蒲公英"></a></p>
+<h3 id="蒲公英">蒲公英</h3>
+<p><strong>性味归经</strong>：苦、甘，寒。入肝、胃经。 ｜ <strong>功效</strong>：清热解毒。</p>
+<p><strong>药用</strong>：本品为菊科植物蒲公英或其它同属植物的全草。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>功效：清热解毒。；临床应用字段本教材未单列，主用于见《中药学》原条。</li>
+<li>用量用法：三钱至一两，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：蒲公英、黄花地丁（洗净，晒干，切碎用）</li>
+<li>规格要点：炮制原文见第 3 栏；片形色泽的量化描述需查《中药鉴定学》，本地缺。</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>《中药炮制》未收此药；取《雷公炮制药性解》条：味苦甘，性寒无毒，入脾胃二经。化热毒，消恶疮结核，解食毒，散滞气。细锉，同忍冬藤取汁入酒，以治乳痈，服罢欲睡，是其功也，睡觉，病已安矣。 按∶丹溪云∶蒲公英花黄属土，宜入太阴阳明经。有一种花叶茎相类而高硕者，非也。 其真者短小塌地，质轻脆，断之有白汁，其花干如葱管空者是也。四时常花，花罢结实，絮中有子，落处则生，则其禀天地中和之性可见矣，故治诸毒。又为黄花地丁者，以治疔毒者名也。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 2890 行（锚点 #s84）；《雷公炮制药性解》第 1968 行（锚点 #s210）</p>
+</blockquote>
+<p><a id="herb-鱼腥草"></a></p>
+<h3 id="鱼腥草">鱼腥草</h3>
+<p><strong>性味归经</strong>：辛，微寒。入肺经。 ｜ <strong>功效</strong>：清热解毒，消痈肿。</p>
+<p><strong>药用</strong>：本品为三白草科植物蕺菜的根及全草。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于肺痈。痰热壅滞，咳吐脓血，以及百日咳等病症。 鱼腥草清热解毒的作用颇佳，常与桔梗、鲜芦根、瓜蒌皮、冬瓜子、生苡仁、桃仁、象贝等用同用，治肺痈胸痛、咳吐脓血等症；与百部、鹅儿不食草、麦冬、蜂蜜等药配伍，可用于百日咳</li>
+<li>主用于各种实热性的痈毒肿痛等症。本品清热解毒而消痈肿，故可适用于热毒痈肿，可单味煎汤内服，也可用鲜草捣烂外敷</li>
+<li>用量用法：三钱至一两，煎服。因本品含有挥发油，故不宜久煎。外用适量。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：鱼腥草（洗净，晒干，切碎用）</li>
+<li>规格要点：饮片性状（片形、色泽、气味）已按《中国药典》2020 年版一部饮片条文补入第 3 栏；显微与理化鉴别仍缺《中药鉴定学》。</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制（《中国药典》2020 年版一部·鱼腥草·饮片）：「鲜鱼腥草 除去杂质。干鱼腥草 除去杂质，迅速洗净，切段，干燥。」</li>
+<li>饮片性状（同上·药典）：「本品为不规则的段。茎呈扁圆柱形，表面淡红棕色至黄棕色，有纵棱。叶片多破碎，黄棕色至暗棕色。穗状花序黄棕色。搓碎具鱼腥气，味涩。」</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 3072 行（锚点 #s92）</p>
+</blockquote>
+<p><a id="herb-射干"></a></p>
+<h3 id="射干">射干</h3>
+<p><strong>性味归经</strong>：苦，寒。入肺、肝经。 ｜ <strong>功效</strong>：清热解毒，利咽喉，消痰涎。</p>
+<p><strong>药用</strong>：本品为鸢尾科植物射干的根茎。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于感受风热。或痰热壅盛所致的咽喉肿痛等症。 射干为治咽喉肿痛常用的药品，能清热毒、消肿痛，常和牛蒡子、桔梗、甘草等配合应用</li>
+<li>主用于痰涎壅盛。咳嗽气喘等症。 射干清肺热而消痰涎，用治咳嗽痰喘，常与麻黄、紫菀、款冬等配合应用</li>
+<li>用量用法：一钱至三钱，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：射干、嫩射干（洗净，晒干，切片用）</li>
+<li>规格要点：切成二分厚直片晒干（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：去杂质，洗净，冬春季用热水浸2～3小时，夏秋季用冷水浸2～3小时，取出滤干水份，投入缸内加盖湿布，润透取出去芦，切成二分厚直片晒干。</li>
+<li>常用名：寸干、乌扇。</li>
+<li>该书用量：3～6克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 3322 行（锚点 #s102）；《中药炮制》第 1165 行（锚点 #s37）</p>
+</blockquote>
+<p><a id="herb-白头翁"></a></p>
+<h3 id="白头翁">白头翁</h3>
+<p><strong>性味归经</strong>：苦，寒。入胃、大肠经。 ｜ <strong>功效</strong>：清热解毒，凉血治痢。</p>
+<p><strong>药用</strong>：本品为毛艮科植物白头翁的根。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>功效：清热解毒，凉血治痢。；临床应用字段本教材未单列，主用于见《中药学》原条。</li>
+<li>用量用法：三钱至五钱，大剂量可用一两，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：白头翁（洗净，晒干，切碎用）</li>
+<li>规格要点：切成半分厚横片晒干（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：拣去杂质，春冬季用温水抢洗，夏季用冷水抢洗，捞入筐内，复盖湿布，次日取出，切成半分厚横片晒干。</li>
+<li>该书用量：9～15克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 3560 行（锚点 #s112）；《中药炮制》第 2083 行（锚点 #s95）</p>
+</blockquote>
+<p><a id="herb-生地黄"></a></p>
+<h3 id="生地黄">生地黄</h3>
+<blockquote>
+<p>《中药学》教材未单列生地黄，功效与主治改据《本草备要·生地黄》条。</p>
+</blockquote>
+<p><strong>古籍原文（《本草备要》摘录）</strong>：大泻火 甘苦大寒，入心肾。泻丙火（小肠为丙火，心与小肠相表里，导赤散与木通同用），清燥金（胃、大肠火），消瘀通经，平诸血逆。治吐衄崩中（唾血者，血随唾出；咯血者，随痰咯出，或带血丝，出肾经及肺经。自两胁逆上吐出者，属肝经。衄血者，血溢于脑，从鼻而出；咳血者，咳出痰内有血，并属肺经。吐出呕出成盆成碗者，属胃经。经漏不止曰崩，血热则妄行，宜以此凉之。虚人忌用，用于干地黄可也），伤寒阳强，痘症大热（痘症用之甚多，本草未载）。多服损胃。 生掘鲜者，捣汁饮之，或用酒制，则不伤胃。生则寒，干则凉，热则温（故分为三条，以便施用）。</p>
+<p><strong>要点</strong>：甘、苦，大寒，入心、肾；泻心与小肠之火，清胃与大肠燥热，消瘀通经，平诸血逆；治吐衄崩中、伤寒阳强、痘证大热；生用寒、干用凉、熟用温，多服损胃。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>见上条原文。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名：教材本条未列处方用名。</li>
+<li>规格要点：切1分厚横片（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：冬春季用温水浸半小时，夏秋季用冷水浸20分钟，揉洗去泥沙，捞放筐内，复盖湿布，次日取出切1分厚横片，晒干或烘干</li>
+<li>常用名：鲜生地、干地黄、生地、毛元、熟地等。</li>
+<li>该书用量：15～30克。</li>
+</ul>
+<blockquote>
+<p>出处：《本草备要》 第 1406 行（锚点 #s75）；《中药炮制》第 1148 行（锚点 #s36）</p>
+</blockquote>
+<p><a id="herb-玄参"></a></p>
+<h3 id="玄参">玄参</h3>
+<p><strong>性味归经</strong>：苦、咸，寒。入脾、胃、肾经。 ｜ <strong>功效</strong>：清热滋阴，泻火解毒。</p>
+<p><strong>药用</strong>：本品为玄参科植物玄参的根。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于温热病热入营血、口渴舌绛、烦燥、夜寐不安、神识不清或身发斑疹等至症。温邪入于营血，伤阴劫液则口渴舌绛，内陷心包则烦燥神昏。玄参能清热凉血，并有养阴生津作用，常合鲜生地、麦冬、黄连、连翘、银花、竹叶卷心等同用于以上诸症</li>
+<li>主用于咽喉肿痛、目赤、瘰历结核等症。咽喉肿痛有外感风热所致者，有阴虚、虚火上炎所引起者，这两类咽喉肿痛，玄参皆可治疗。如感受风热者须配辛凉解表药如薄荷、牛蒡子等品；虚火上炎者配合养阴药如鲜生地、麦冬等品同用，故玄参为喉科常用之品，尤以治虚火上炎者为佳。至于目赤而有阴虚火旺的症候，可用本品配合生地……</li>
+<li>用量用法：三钱至五钱，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：元参、玄参、乌元参、黑玄参（洗净，晒干，切片用）</li>
+<li>规格要点：切成2厘厚横片或直片（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：去杂质洗净。冬季用热水浸半小时，春季用温水浸20分钟，夏秋季用冷水浸片刻，捞入缸内，上盖湿布润透，取出去芦，切成2厘厚横片或直片，晒干或烘干。</li>
+<li>常用名：元参、黑玄参、黑参。</li>
+<li>该书用量：9～18克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 2747 行（锚点 #s79）；《中药炮制》第 978 行（锚点 #s26）</p>
+</blockquote>
+<p><a id="herb-牡丹皮"></a></p>
+<h3 id="牡丹皮">牡丹皮</h3>
+<p><strong>性味归经</strong>：辛、苦，微寒。入心、肝、肾经。 ｜ <strong>功效</strong>：清热凉血，活血散瘀。</p>
+<p><strong>药用</strong>：本品为毛茛科植物牡丹的根皮。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于温热病、热入营血、高热、舌绛、身发斑疹。血热妄行、吐血、衄血、尿血，以及阴虚发热等症。 牡丹皮清营血之实热，同时还能治阴虚发热。清血分实热，常与鲜生地、赤芍等同用；疗虚热，常与大生地、知母、青蒿、鳖甲等药相配伍；治血热妄行，常与鲜茅根、侧柏叶、山栀等同用</li>
+<li>主用于经闭、跌扑损伤。疮痈肿毒、肠痈等症。 经闭、损伤，皆有气血瘀滞，由于络道瘀阻，常发生疼痛。丹皮能活血散瘀，使瘀滞散而气血流畅，疼痛得解，常和当归、赤芍、桃仁、红花等同用。 3.对于疮痈肿毒、肠痈等症，本品也是常用的药物。疗疮痈可配合清热解毒药如银花、连翘、地丁草之类；治肠痈初……</li>
+<li>用量用法：一钱至三钱，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：粉丹皮、丹皮（生用，用于清实热、泻虚火，活血败瘀）、炒丹皮、丹皮炭（炒至黑色用，用于凉血止血）</li>
+<li>规格要点：切横片1分厚（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：将原药洗去泥土，冬春用温水洗，夏秋用凉水洗，捞起滤干水份，上盖湿布润1夜，取出切横片1分厚，晒干即得。各地制法不同，根据处方需要，有用盐水炒，有清炒，有炒炭用等。</li>
+<li>常用名：粉丹皮、丹皮、丹通。</li>
+<li>该书用量：3～9克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 2652 行（锚点 #s76）；《中药炮制》第 4913 行（锚点 #s273）</p>
+</blockquote>
+<p><a id="herb-赤芍"></a></p>
+<h3 id="赤芍">赤芍</h3>
+<p><strong>性味归经</strong>：苦，微寒。入肝经。 ｜ <strong>功效</strong>：清热凉血，活血散瘀。</p>
+<p><strong>药用</strong>：本品为毛茛科植物芍药、草芍药及川赤芍的根。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于温热病。热入营血、发热、舌绛、身发斑疹，以及血热妄行、吐血、衄血等症。 赤芍功能凉血散瘀，配鲜生地、牡丹皮等，可清热凉血，用于热入营血及血热妄行等症</li>
+<li>主用于经闭。跌扑损伤，疮痈肿毒等气血瘀滞之症。 赤芍活血散瘀之功颇佳，配川芎、当归、桃仁、红花等，可用于经闭及跌扑损伤；配当归、金银花、甘草等，可用于疮痈肿毒</li>
+<li>用量用法：一钱至三钱，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：赤芍、京赤芍（洗净，晒干，切片用） 炒赤芍（炒用，清热凉血之性稍减）</li>
+<li>规格要点：切横片1厘厚；拌炒至微焦黑色（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：去杂质洗净，春冬季用温水浸30分钟，夏秋季用冷水稍浸片刻，捞入筐内，加盖湿布，次日取出切横片1厘厚，晒干（不宜曝晒）。也有用炒赤芍，以增强活血散瘀，将锅烧热，投入药片，拌炒至微焦黑色。</li>
+<li>常用名：赤芍药、汉赤芍、土赤芍。</li>
+<li>该书用量：6～12克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 2683 行（锚点 #s77）；《中药炮制》第 1955 行（锚点 #s87）</p>
+</blockquote>
+<p><a id="herb-青蒿"></a></p>
+<h3 id="青蒿">青蒿</h3>
+<p><strong>性味归经</strong>：苦，寒。入肝、胆经。 ｜ <strong>功效</strong>：清热解暑，退虚热。</p>
+<p><strong>药用</strong>：本品为菊科植物青蒿或牡蒿或其它同属植物的地上部份。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于暑热外感、发热、无汗。或温热病、发热、恶寒、寒清热重，以及疟疾等症。 本品气味芳香，虽属苦寒而不伤脾胃，有清解暑邪、宣化湿热的作用，常与藿香、佩兰、滑石等用于外感暑热；和黄芩、半夏、竹茹等用于温热病寒热往来及疟疾等症</li>
+<li>主用于阴虚发热、盗汗等症。本品又能退虚热，可用于阴虚发热或原因不明的低热，常和秦艽、鳖甲、地骨皮等同用</li>
+<li>用量用法：一钱至三钱，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：青蒿、香青蒿（洗净，晒干，切碎用）</li>
+<li>规格要点：切片2分长晒干（原文见第 3 栏）</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：拣去杂质，摘去粗枝，作青蒿梗用，用水抢洗净，捞入筐内，滤干水份，当时切片2分长晒干。鲜品不用水洗。</li>
+<li>该书用量：3～9克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 4281 行（锚点 #s143）；《中药炮制》第 3020 行（锚点 #s154）</p>
+</blockquote>
+<p><a id="herb-地骨皮"></a></p>
+<h3 id="地骨皮">地骨皮</h3>
+<p><strong>性味归经</strong>：甘、淡，寒。入肺、肾经。 ｜ <strong>功效</strong>：清热凉血，退虚热。</p>
+<p><strong>药用</strong>：本品为茄科植物宁夏枸杞及枸杞的根皮。</p>
+<p><strong>1 功效与应用</strong></p>
+<ul>
+<li>主用于肺热咳嗽、气喘。或痰中夹血等症。 邪热袭肺，肺失肃降，则上逆而为喘咳；热伤肺络，络损则血溢，夹于痰中，则为痰中有血丝。地骨皮能清泄肺热，肺热除则肺气清肃，喘咳等症自可减除，常与桑白皮等同用</li>
+<li>主用于血热妄行、吐血、衄血、尿血等症。地骨皮入血分而凉血，故亦可用于吐血、衄血等症，可与白茅根、侧柏叶等配用</li>
+<li>主用于阴虚发热等症。地骨皮善于退虚热，对阴虚发热、低热不退等症，尤为适宜，常与青蒿、鳖甲、白薇等药配用</li>
+<li>用量用法：三钱至五钱，煎服。</li>
+</ul>
+<p><strong>2 饮片辨识</strong></p>
+<ul>
+<li>处方用名／饮片名：地骨皮（洗净，晒干，切碎用）</li>
+<li>规格要点：炮制原文见第 3 栏；片形色泽的量化描述需查《中药鉴定学》，本地缺。</li>
+</ul>
+<p><strong>3 炮制技术</strong></p>
+<ul>
+<li>炮制方法（《中药炮制》原文）：除去杂质及残留的木心、洗净，晒干。</li>
+<li>该书用量：9～15克。</li>
+</ul>
+<blockquote>
+<p>出处：《中药学》 第 4246 行（锚点 #s142）；《中药炮制》第 4960 行（锚点 #s276）</p>
+</blockquote>
+</article>
+<div class="markbar"><button class="mark" type="button" data-id="g1-04"><span class="box"></span><span class="lb">标记本节已学</span><span class="hint">← → 翻节 · / 搜索 · Esc 回封面</span></button></div>
+<footer class="pager">
+<a class="pv" href="p011.html"><span class="k">上一节</span><span class="t">三、解表药（14 味）</span></a>
+<a class="nx" href="p013.html"><span class="k">下一节</span><span class="t">五、泻下药（2 味）</span></a>
+</footer>
+</main>
+</div>
+<nav class="secnav" id="secNav"><h4>本节目录</h4><div id="secList"></div></nav>
+<div class="sbox" id="sbox"><div class="win">
+<input id="sInput" placeholder="搜药名、方名、穴位、病证、条文……" autocomplete="off" spellcheck="false">
+<div class="list" id="sList"></div><div class="tip" id="sTip">全书 90 节全文检索 · Ctrl K 打开 · Esc 关闭</div>
+</div></div>
+<script>window.BOOK={"title": "西学中学习全书：中药 · 方剂 · 经方温病 · 临床各科 · 针灸推拿", "total": 84, "groups": [{"k": "g0", "name": "卷首 怎么用这一本", "items": [{"f": "index.html", "t": "封面 · 全书导览", "id": "", "n": ""}, {"f": "p002.html", "t": "这一本的结构", "id": "g0-01", "n": ""}, {"f": "p003.html", "t": "六周走完的顺序（自学压缩版）", "id": "g0-02", "n": ""}, {"f": "p004.html", "t": "三遍读法（同一本，三种用法）", "id": "g0-03", "n": ""}, {"f": "p005.html", "t": "交叉索引：药—方—证—穴四层怎么串", "id": "g0-04", "n": ""}, {"f": "p006.html", "t": "15 个自测问（答不出就按括号回查）", "id": "g0-05", "n": ""}, {"f": "p007.html", "t": "口径与红线", "id": "g0-06", "n": ""}]}, {"k": "g1", "name": "第一编 中药", "items": [{"f": "p008.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p009.html", "t": "怎么读这份表", "id": "g1-01", "n": "一"}, {"f": "p010.html", "t": "药名总览（18 类 128 味）", "id": "g1-02", "n": "二"}, {"f": "p011.html", "t": "解表药（14 味）", "id": "g1-03", "n": "三"}, {"f": "p012.html", "t": "清热药（20 味）", "id": "g1-04", "n": "四"}, {"f": "p013.html", "t": "泻下药（2 味）", "id": "g1-05", "n": "五"}, {"f": "p014.html", "t": "祛风湿药（7 味）", "id": "g1-06", "n": "六"}, {"f": "p015.html", "t": "化湿药（3 味）", "id": "g1-07", "n": "七"}, {"f": "p016.html", "t": "利水渗湿药（6 味）", "id": "g1-08", "n": "八"}, {"f": "p017.html", "t": "温里药（4 味）", "id": "g1-09", "n": "九"}, {"f": "p018.html", "t": "理气药（4 味）", "id": "g1-10", "n": "十"}, {"f": "p019.html", "t": "消食药（5 味）", "id": "g1-11", "n": "十一"}, {"f": "p020.html", "t": "驱虫药（1 味）", "id": "g1-12", "n": "十二"}, {"f": "p021.html", "t": "止血药（6 味）", "id": "g1-13", "n": "十三"}, {"f": "p022.html", "t": "活血化瘀药（9 味）", "id": "g1-14", "n": "十四"}, {"f": "p023.html", "t": "化痰止咳平喘药（11 味）", "id": "g1-15", "n": "十五"}, {"f": "p024.html", "t": "安神药（4 味）", "id": "g1-16", "n": "十六"}, {"f": "p025.html", "t": "平肝息风药（7 味）", "id": "g1-17", "n": "十七"}, {"f": "p026.html", "t": "开窍药（2 味）", "id": "g1-18", "n": "十八"}, {"f": "p027.html", "t": "补虚药（19 味）", "id": "g1-19", "n": "十九"}, {"f": "p028.html", "t": "收涩药（4 味）", "id": "g1-20", "n": "二十"}, {"f": "p029.html", "t": "缺项与替代（如实列出）", "id": "g1-21", "n": "二十一"}, {"f": "p030.html", "t": "这份表的用法与红线", "id": "g1-22", "n": "二十二"}]}, {"k": "g2", "name": "第二编 方剂", "items": [{"f": "p031.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p032.html", "t": "口径与结论", "id": "g2-01", "n": "二十三"}, {"f": "p033.html", "t": "逐类对方（17 类 82 首）", "id": "g2-02", "n": "二十四"}, {"f": "p034.html", "t": "解表剂（9 首）", "id": "g2-03", "n": "二十五"}, {"f": "p035.html", "t": "泻下剂（5 首）", "id": "g2-04", "n": "二十六"}, {"f": "p036.html", "t": "和解剂（含表里双解剂）（5 首）", "id": "g2-05", "n": "二十七"}, {"f": "p037.html", "t": "清热剂（10 首）", "id": "g2-06", "n": "二十八"}, {"f": "p038.html", "t": "温里剂（5 首）", "id": "g2-07", "n": "二十九"}, {"f": "p039.html", "t": "补益剂（12 首）", "id": "g2-08", "n": "三十"}, {"f": "p040.html", "t": "固涩剂（2 首）", "id": "g2-09", "n": "三十一"}, {"f": "p041.html", "t": "安神剂（2 首）", "id": "g2-10", "n": "三十二"}, {"f": "p042.html", "t": "开窍剂（1 首）", "id": "g2-11", "n": "三十三"}, {"f": "p043.html", "t": "理气剂（5 首）", "id": "g2-12", "n": "三十四"}, {"f": "p044.html", "t": "理血剂（4 首）", "id": "g2-13", "n": "三十五"}, {"f": "p045.html", "t": "治风剂（2 首）", "id": "g2-14", "n": "三十六"}, {"f": "p046.html", "t": "治燥剂（2 首）", "id": "g2-15", "n": "三十七"}, {"f": "p047.html", "t": "祛湿剂（10 首）", "id": "g2-16", "n": "三十八"}, {"f": "p048.html", "t": "祛痰剂（4 首）", "id": "g2-17", "n": "三十九"}, {"f": "p049.html", "t": "消食剂（1 首）", "id": "g2-18", "n": "四十"}, {"f": "p050.html", "t": "驱虫剂（1 首）", "id": "g2-19", "n": "四十一"}, {"f": "p051.html", "t": "缺项与替补方案", "id": "g2-20", "n": "四十二"}, {"f": "p052.html", "t": "边界声明与用法", "id": "g2-21", "n": "四十三"}]}, {"k": "g3", "name": "第三编 经方温病临床", "items": [{"f": "p053.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p054.html", "t": "口径与三条结论", "id": "g3-01", "n": "四十四"}, {"f": "p055.html", "t": "经方·伤寒类（37 首，原表照录）", "id": "g3-02", "n": "四十五"}, {"f": "p056.html", "t": "经方·金匮类（40 首，原表照录）", "id": "g3-03", "n": "四十六"}, {"f": "p057.html", "t": "温病辨证与常用诊法（卫气营血 / 三焦 / 十法）", "id": "g3-04", "n": "四十七"}, {"f": "p058.html", "t": "呼吸系统（11 条）", "id": "g3-05", "n": "四十八"}, {"f": "p059.html", "t": "心血管系统（11 条）", "id": "g3-06", "n": "四十九"}, {"f": "p060.html", "t": "消化系统（13 条）", "id": "g3-07", "n": "五十"}, {"f": "p061.html", "t": "风湿免疫病（7 条）", "id": "g3-08", "n": "五十一"}, {"f": "p062.html", "t": "神经系统疾病（11 条）", "id": "g3-09", "n": "五十二"}, {"f": "p063.html", "t": "内分泌疾病（8 条）", "id": "g3-10", "n": "五十三"}, {"f": "p064.html", "t": "血液系统疾病（6 条）", "id": "g3-11", "n": "五十四"}, {"f": "p065.html", "t": "泌尿系统疾病（9 条）", "id": "g3-12", "n": "五十五"}, {"f": "p066.html", "t": "缺口、边界与补齐路径", "id": "g3-13", "n": "五十六"}]}, {"k": "g4", "name": "第四编 针灸推拿", "items": [{"f": "p067.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p068.html", "t": "本编口径（四条）", "id": "g4-01", "n": "五十七"}, {"f": "p069.html", "t": "经络基本知识", "id": "g4-02", "n": "五十八"}, {"f": "p070.html", "t": "126 个重点腧穴：定位与主治（按十二经）", "id": "g4-03", "n": "五十九"}, {"f": "p071.html", "t": "奇穴 40 穴：定位、主治与操作", "id": "g4-04", "n": "六十"}, {"f": "p072.html", "t": "针灸推拿基本操作", "id": "g4-05", "n": "六十一"}, {"f": "p073.html", "t": "耳穴 70 穴：分部、定位与主治", "id": "g4-06", "n": "六十二"}, {"f": "p074.html", "t": "头针 13 个刺激区：定位与主治", "id": "g4-07", "n": "六十三"}, {"f": "p075.html", "t": "临床运用：常见病证针灸治疗（教材示例 10 病）", "id": "g4-08", "n": "六十四"}, {"f": "p076.html", "t": "缺口与边界", "id": "g4-09", "n": "六十五"}]}, {"k": "g5", "name": "附录 A 教材核对", "items": [{"f": "p077.html", "t": "编首 · 本编目录", "id": "", "n": ""}, {"f": "p078.html", "t": "结论（五条）", "id": "g5-01", "n": "六十六"}, {"f": "p079.html", "t": "核对口径", "id": "g5-02", "n": "六十七"}, {"f": "p080.html", "t": "逐门对照表（27 门）", "id": "g5-03", "n": "六十八"}, {"f": "p081.html", "t": "覆盖度（两个口径）", "id": "g5-04", "n": "六十九"}, {"f": "p082.html", "t": "五个能直接开课的强项", "id": "g5-05", "n": "七十"}, {"f": "p083.html", "t": "缺口清单（按补齐成本排序）", "id": "g5-06", "n": "七十一"}, {"f": "p084.html", "t": "版本风险（必须写在方案首页的那一条）", "id": "g5-07", "n": "七十二"}, {"f": "p085.html", "t": "版权与使用边界", "id": "g5-08", "n": "七十三"}, {"f": "p086.html", "t": "补齐路线（三步，都不需要额外开发）", "id": "g5-09", "n": "七十四"}, {"f": "p087.html", "t": "世界已有 / 你已有", "id": "g5-10", "n": "七十五"}, {"f": "p088.html", "t": "不可替代性", "id": "g5-11", "n": "七十六"}, {"f": "p089.html", "t": "如果这条路是错的", "id": "g5-12", "n": "七十七"}]}, {"k": "g6", "name": "附录 B 缺口表", "items": [{"f": "p090.html", "t": "全库缺口与补齐路线", "id": "g6-01", "n": ""}]}]};</script>
+<script>
+(function () {
+  var B = window.BOOK || { total: 0, groups: [] };
+  var K = { d: 'xxz.done', o: 'xxz.open', l: 'xxz.last' };
+  function load(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  var done = load(K.d, {}) || {};
+  var body = document.body;
+  var cur = body.dataset.file || '';
+  var curG = body.dataset.group || '';
+
+  /* ---------- 计数 ---------- */
+  function total() { return B.total || 0; }
+  function cnt() { var n = 0; for (var k in done) if (done[k]) n++; return n; }
+  function grpCount(g) { var t = 0, d = 0; g.items.forEach(function (i) { if (i.id) { t++; if (done[i.id]) d++; } }); return [d, t]; }
+
+  function paintBars() {
+    var n = cnt(), t = total() || 1, pct = Math.round(n / t * 100);
+    document.querySelectorAll('.pbar > i').forEach(function (el) { el.style.width = pct + '%'; });
+    document.querySelectorAll('[data-cnt]').forEach(function (el) { el.textContent = n; });
+    document.querySelectorAll('[data-pct]').forEach(function (el) { el.textContent = pct + '%'; });
+  }
+
+  /* ---------- 侧栏目录 ---------- */
+  var toc = document.getElementById('toc');
+  function renderToc() {
+    if (!toc) return;
+    var st = load(K.o, null);
+    var h = '';
+    B.groups.forEach(function (g) {
+      var c = grpCount(g);
+      var isCur = g.k === curG;
+      var open = isCur || ((st === null) ? false : !!st[g.k]);
+      h += '<div class="grp' + (open ? '' : ' closed') + '" data-k="' + g.k + '">';
+      h += '<button class="ghead" type="button"><span class="tri"></span><span class="gt">' + esc(g.name) +
+           '</span><span class="gn">' + (c[1] ? c[0] + '/' + c[1] : '') + '</span></button><ul class="glist">';
+      g.items.forEach(function (it) {
+        var cls = [];
+        if (it.f === cur) cls.push('on');
+        if (it.id && done[it.id]) cls.push('done');
+        h += '<li><a class="' + cls.join(' ') + '" href="' + it.f + '" data-f="' + it.f + '"' +
+             (it.id ? ' data-id="' + it.id + '"' : '') + '>' +
+             '<span class="ck">' + (it.id ? (done[it.id] ? '✓' : '○') : '') + '</span><span>' + esc(it.t) + '</span></a></li>';
+      });
+      h += '</ul></div>';
+    });
+    toc.innerHTML = h;
+    var keep = toc.scrollTop;
+    toc.querySelectorAll('.ghead').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var grp = b.parentNode;
+        var closed = grp.classList.toggle('closed');
+        var s2 = load(K.o, {}) || {};
+        s2[grp.dataset.k] = !closed;
+        save(K.o, s2);
+      });
+    });
+    var on = toc.querySelector('a.on');
+    if (on) {
+      var r = on.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+      if (r.top < tr.top + 8 || r.bottom > tr.bottom - 8) on.scrollIntoView({ block: 'center' });
+    } else { toc.scrollTop = keep; }
+    /* 点 ○ 只切已学，不跳转 */
+    toc.querySelectorAll('a[data-id] .ck').forEach(function (ck) {
+      ck.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var id = ck.parentNode.dataset.id;
+        if (!id) return;
+        if (done[id]) delete done[id]; else done[id] = 1;
+        save(K.d, done);
+        paintBars();
+        paintGate();
+        var mk2 = document.querySelector('.mark');
+        if (mk2 && mk2.dataset.id === id) {
+          var on2 = !!done[id];
+          mk2.classList.toggle('on', on2);
+          mk2.querySelector('.box').textContent = on2 ? '✓' : '';
+          var lb = mk2.querySelector('.lb');
+          if (lb) lb.textContent = on2 ? '已学 · 点击取消' : '标记本节已学';
+        }
+        renderToc();
+      });
+    });
+  }
+
+  /* ---------- 编门页勾选同步 ---------- */
+  function paintGate() {
+    document.querySelectorAll('.gate-list a[data-id]').forEach(function (a) {
+      var on = !!done[a.dataset.id];
+      a.classList.toggle('done', on);
+      var ck = a.querySelector('.ck'); if (ck) ck.textContent = on ? '✓' : '○';
+    });
+  }
+
+  /* ---------- 标记已学 ---------- */
+  var mk = document.querySelector('.mark');
+  if (mk) {
+    var id = mk.dataset.id;
+    var label = mk.querySelector('.lb');
+    function paintMark() {
+      var on = !!done[id];
+      mk.classList.toggle('on', on);
+      mk.querySelector('.box').textContent = on ? '✓' : '';
+      if (label) label.textContent = on ? '已学 · 点击取消' : '标记本节已学';
+    }
+    paintMark();
+    mk.addEventListener('click', function () {
+      if (done[id]) delete done[id]; else done[id] = 1;
+      save(K.d, done);
+      paintMark(); paintBars(); renderToc(); paintGate();
+    });
+  }
+
+  /* ---------- 页内小节胶囊 ---------- */
+  var art = document.querySelector('.doc');
+  if (art) {
+    var hs = art.querySelectorAll('h3[id]');
+    if (hs.length >= 3) {
+      var ul = document.createElement('ul');
+      ul.className = 'pills';
+      hs.forEach(function (h3) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + h3.id;
+        a.textContent = h3.textContent.replace(/^[一二三四五六七八九十百]+、\s*/, '');
+        li.appendChild(a); ul.appendChild(li);
+      });
+      hs[0].parentNode.insertBefore(ul, hs[0]);
+    }
+  }
+
+  /* ---------- 封面 ---------- */
+  if (body.dataset.page === 'cover') {
+    document.querySelectorAll('.cv-card').forEach(function (card) {
+      var g = B.groups.filter(function (x) { return x.k === card.dataset.k; })[0];
+      if (!g) return;
+      var c = grpCount(g), bar = card.querySelector('.gbar > i'), tx = card.querySelector('[data-gtx]');
+      if (bar) bar.style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+      if (tx) tx.textContent = c[1] ? c[0] + ' / ' + c[1] + ' 节' : '总览';
+    });
+    document.querySelectorAll('.cv-grp div[data-k]').forEach(function (row) {
+      var g = B.groups.filter(function (x) { return x.k === row.dataset.k; })[0];
+      if (!g) return;
+      var c = grpCount(g);
+      row.querySelector('i').style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+      var n = row.querySelector('[data-gn]');
+      if (n) n.textContent = c[0] + '/' + c[1];
+    });
+    // 继续上次
+    var last = load(K.l, null), cont = document.getElementById('cont');
+    if (cont) {
+      if (last && last.f) {
+        var it = null;
+        B.groups.forEach(function (g) { g.items.forEach(function (x) { if (x.f === last.f) it = x; }); });
+        if (it) { cont.href = it.f; cont.textContent = '继续上次：' + it.t; cont.style.display = ''; }
+      } else { cont.style.display = ''; cont.textContent = '从头读第一节'; }
+    }
+    var rst = document.getElementById('reset');
+    if (rst) rst.addEventListener('click', function () {
+      if (rst.dataset.arm !== '1') {
+        rst.dataset.arm = '1';
+        rst.textContent = '再点一次清空 ' + cnt() + ' 节';
+        setTimeout(function () {
+          if (rst.dataset.arm === '1') { rst.dataset.arm = ''; rst.textContent = '清空进度'; }
+        }, 3000);
+        return;
+      }
+      rst.dataset.arm = '';
+      rst.textContent = '清空进度';
+      done = {}; save(K.d, done); paintBars();
+      document.querySelectorAll('.cv-card').forEach(function (card) {
+        var g = B.groups.filter(function (x) { return x.k === card.dataset.k; })[0]; if (!g) return;
+        var c = grpCount(g);
+        card.querySelector('.gbar > i').style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+        var tx = card.querySelector('[data-gtx]'); if (tx) tx.textContent = c[1] ? c[0] + ' / ' + c[1] + ' 节' : '总览';
+      });
+      document.querySelectorAll('.cv-grp div[data-k]').forEach(function (row) {
+        var g = B.groups.filter(function (x) { return x.k === row.dataset.k; })[0]; if (!g) return;
+        var c = grpCount(g);
+        row.querySelector('i').style.width = (c[1] ? Math.round(c[0] / c[1] * 100) : 0) + '%';
+        var n = row.querySelector('[data-gn]'); if (n) n.textContent = c[0] + '/' + c[1];
+      });
+    });
+  }
+
+  /* ---------- 记住位置 ---------- */
+  if (cur) save(K.l, { f: cur, t: (document.querySelector('.doc h1') || {}).textContent || '' });
+
+  /* ---------- 键盘翻页 ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    var k = e.key;
+    if (k === 'ArrowLeft') { var p = document.querySelector('.pager a.pv'); if (p) location.href = p.href; }
+    if (k === 'ArrowRight') { var n = document.querySelector('.pager a.nx'); if (n) location.href = n.href; }
+    if (k === 'Escape') {
+      var sbx = document.getElementById('sbox');
+      if (sbx && sbx.classList.contains('on')) { sbx.classList.remove('on'); return; }
+      if (document.body.classList.contains('secOn')) {
+        var nvx = document.getElementById('secNav');
+        if (nvx) nvx.classList.remove('on');
+        document.body.classList.remove('secOn');
+        return;
+      }
+      location.href = 'index.html';
+    }
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var tp = document.getElementById('top');
+  if (tp) tp.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  paintBars();
+  renderToc();
+  paintGate();
+
+  /* ================= 交互增强 v2 ================= */
+  (function () {
+    var K2 = { z: 'xxz.z', nb: 'xxz.nb' };
+    function L(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+    function S(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function esc2(t) { return String(t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+    function rx(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+    /* 阅读进度 */
+    var rpi = document.getElementById('rpi');
+    if (rpi) {
+      var rp = function () {
+        var d = document.documentElement, h = d.scrollHeight - d.clientHeight, y = window.pageYOffset || d.scrollTop;
+        rpi.style.width = (h > 4 ? Math.min(100, y / h * 100) : 0) + '%';
+      };
+      addEventListener('scroll', rp, { passive: true }); rp();
+    }
+
+    /* 字号 */
+    var z = L(K2.z, 2), seg = document.getElementById('fsSeg');
+    function paintZ() {
+      document.body.classList.remove('z1', 'z3');
+      if (z === 1) document.body.classList.add('z1');
+      if (z === 3) document.body.classList.add('z3');
+      if (seg) [].forEach.call(seg.querySelectorAll('button'), function (b) { b.classList.toggle('on', +b.dataset.fs === z); });
+    }
+    if (seg) [].forEach.call(seg.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () { z = +b.dataset.fs; S(K2.z, z); paintZ(); });
+    });
+    paintZ();
+
+    /* 侧栏收起 / 窄屏抽屉 */
+    var nar = L(K2.nb, false);
+    function paintNb() { document.body.classList.toggle('narrow', !!nar); }
+    paintNb();
+    var hb = document.getElementById('sbHide'), sb = document.getElementById('sbShow'), msk = document.getElementById('mask');
+    if (hb) hb.addEventListener('click', function () { nar = true; S(K2.nb, true); paintNb(); });
+    if (sb) sb.addEventListener('click', function () {
+      if (window.innerWidth <= 900) { document.body.classList.toggle('sideOn'); return; }
+      nar = !nar; S(K2.nb, nar); paintNb();
+    });
+    if (msk) msk.addEventListener('click', function () { document.body.classList.remove('sideOn'); });
+
+    /* 节内目录 */
+    var secs = [].slice.call(document.querySelectorAll('.doc h3[id]'));
+    var secBtn = document.getElementById('secBtn'), secList = document.getElementById('secList');
+    if (secBtn && secList && secs.length >= 2) {
+      secBtn.style.display = '';
+      secBtn.textContent = '本节目录 ' + secs.length;
+      secList.innerHTML = secs.map(function (h, i) {
+        return '<a href="#' + h.id + '">' + (i + 1) + '. ' +
+               esc2(h.textContent.replace(/^[一二三四五六七八九十百]+、\s*/, '')) + '</a>';
+      }).join('');
+      var secNavEl = document.getElementById('secNav');
+      function setSec(on) {
+        if (!secNavEl) return;
+        secNavEl.classList.toggle('on', !!on);
+        document.body.classList.toggle('secOn', !!on);
+      }
+      secBtn.addEventListener('click', function () {
+        setSec(!secNavEl.classList.contains('on'));
+      });
+      secList.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a') : null;
+        if (!a) return;
+        setTimeout(function () { setSec(false); }, 0);
+      });
+      var sy = function () {
+        var on = -1;
+        secs.forEach(function (h, i) { if (h.getBoundingClientRect().top < 150) on = i; });
+        [].forEach.call(secList.querySelectorAll('a'), function (a, i) { a.classList.toggle('on', i === on); });
+      };
+      addEventListener('scroll', sy, { passive: true }); sy();
+    } else if (secBtn) { secBtn.style.display = 'none'; }
+
+    /* 搜索 */
+    var sbox = document.getElementById('sbox'), sInput = document.getElementById('sInput'),
+        sL = document.getElementById('sList'), sBtn = document.getElementById('sBtn'), sTip = document.getElementById('sTip');
+    var IDX = null, curI = -1, RES = [], LOADING = false, PEND = [];
+    function loadIdx(cb) {
+      if (window.SXZ_SEARCH && window.SXZ_SEARCH.length) { IDX = window.SXZ_SEARCH; return cb(); }
+      if (LOADING) { PEND.push(cb); return; }
+      LOADING = true; PEND = [cb];
+      var s = document.createElement('script');
+      s.src = 'assets/search.js';
+      function done(ok) {
+        IDX = ok ? (window.SXZ_SEARCH || []) : [];
+        LOADING = false;
+        var q = PEND.slice(); PEND = [];
+        q.forEach(function (f) { try { f(); } catch (e) {} });
+      }
+      s.onload = function () { done(true); };
+      s.onerror = function () { done(false); };
+      document.head.appendChild(s);
+    }
+    function openS() {
+      if (!sbox) return;
+      sbox.classList.add('on');
+      if (sInput) { sInput.value = ''; sInput.focus(); }
+      sL.innerHTML = '<div class="empty">输入关键词：药名、方名、穴位、病证、条文……</div>';
+      if (sTip) sTip.textContent = '全书 90 节全文检索 · Ctrl K 打开 · Esc 关闭';
+      RES = []; curI = -1;
+      loadIdx(function () { if (sInput && sInput.value.trim()) doSearch(); });
+    }
+    function closeS() { if (sbox) sbox.classList.remove('on'); }
+    if (sBtn) sBtn.addEventListener('click', openS);
+    if (sbox) sbox.addEventListener('click', function (e) { if (e.target === sbox) closeS(); });
+
+    function hl(t, ws) {
+      var o = esc2(t);
+      ws.forEach(function (w) { if (w) o = o.replace(new RegExp(rx(w), 'gi'), function (m) { return '<em>' + m + '</em>'; }); });
+      return o;
+    }
+    function doSearch() {
+      if (!IDX || !sInput) return;
+      var q = sInput.value.trim();
+      if (!q) { sL.innerHTML = '<div class="empty">输入关键词：药名、方名、穴位、病证、条文……</div>'; RES = []; return; }
+      var ws = q.toLowerCase().split(/\s+/).filter(Boolean);
+      RES = [];
+      IDX.forEach(function (p) {
+        var t = (p.t || '').toLowerCase(), x = (p.x || '').toLowerCase(), score = 0, pos = -1;
+        var kk = (p.k || '').toLowerCase();
+        var ok = ws.every(function (w) {
+          var a = t.indexOf(w), b = x.indexOf(w);
+          if (a < 0 && b < 0) return false;
+          if (a >= 0) score += 14;
+          if (kk.indexOf(w) >= 0) score += 30;
+          if (b >= 0) {
+            var c = 0, at = 0;
+            while ((at = x.indexOf(w, at)) >= 0) { c++; at += w.length; if (c > 30) break; }
+            score += Math.min(c, 30) * 1.5;
+            if (pos < 0) pos = b;
+          }
+          return true;
+        });
+        if (ok) RES.push({ p: p, s: score, pos: pos });
+      });
+      RES.sort(function (a, b) { return b.s - a.s; });
+      RES = RES.slice(0, 40);
+      curI = RES.length ? 0 : -1;
+      if (!RES.length) {
+        sL.innerHTML = '<div class="empty">没有命中。换个词试试：「黄芪」「羚角钩藤汤」「太冲」「消渴」</div>';
+        if (sTip) sTip.textContent = '无结果';
+        return;
+      }
+      sL.innerHTML = RES.map(function (r, i) {
+        var p = r.p, frag;
+        if (r.pos >= 0) {
+          var st = Math.max(0, r.pos - 26);
+          frag = (st > 0 ? '…' : '') + p.x.substr(st, 88) + (p.x.length > st + 88 ? '…' : '');
+        } else { frag = (p.x || '').substr(0, 80) + '…'; }
+        return '<a class="sres' + (i === 0 ? ' on' : '') + '" href="' + p.f + '" data-k="' + esc2(q) + '">' +
+          '<div class="h"><span class="g">' + esc2(p.g || '') + '</span>' + hl(p.t, ws) + '</div>' +
+          '<div class="m">' + hl(frag, ws) + '</div></a>';
+      }).join('');
+      if (sTip) sTip.textContent = '命中 ' + RES.length + ' 节（最多 40 条）· ↑↓ 选择 · Enter 打开';
+    }
+    if (sInput) {
+      sInput.addEventListener('input', function () {
+        if (!IDX || !IDX.length) { loadIdx(function () { doSearch(); }); } else { doSearch(); }
+      });
+      sInput.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!RES.length) return;
+          curI = (curI + (e.key === 'ArrowDown' ? 1 : RES.length - 1)) % RES.length;
+          [].forEach.call(sL.querySelectorAll('.sres'), function (a, i) {
+            a.classList.toggle('on', i === curI);
+            if (i === curI) a.scrollIntoView({ block: 'nearest' });
+          });
+          return;
+        }
+        if (e.key === 'Enter') {
+          var a = sL.querySelector('.sres.on') || sL.querySelector('.sres');
+          if (a) { try { sessionStorage.setItem('xxz.hl', a.dataset.k || ''); } catch (x) {} location.href = a.getAttribute('href'); }
+        }
+        if (e.key === 'Escape') closeS();
+      });
+    }
+    if (sL) sL.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('.sres') : null;
+      if (a) { try { sessionStorage.setItem('xxz.hl', a.dataset.k || ''); } catch (x) {} }
+    });
+
+    /* 关键词高亮（从搜索结果跳进来时） */
+    var HL = '';
+    try { HL = sessionStorage.getItem('xxz.hl') || ''; if (HL) sessionStorage.removeItem('xxz.hl'); } catch (x) {}
+    if (HL) {
+      var ws2 = HL.split(/\s+/).filter(Boolean), root = document.querySelector('.doc');
+      if (root && ws2.length) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (n) {
+            if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            var pn = n.parentNode;
+            if (!pn) return NodeFilter.FILTER_REJECT;
+            var tg = pn.nodeName;
+            if (tg === 'SCRIPT' || tg === 'STYLE' || tg === 'MARK') return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        var nodes = [], nn;
+        while ((nn = walker.nextNode())) nodes.push(nn);
+        var first = null;
+        nodes.forEach(function (tn) {
+          var v = tn.nodeValue, hit = false, h = v;
+          ws2.forEach(function (w) {
+            if (!w) return;
+            var re = new RegExp(rx(w), 'gi');
+            if (re.test(h)) { hit = true; h = h.replace(re, function (m) { return '\u0001' + m + '\u0002'; }); }
+          });
+          if (!hit) return;
+          var sp = document.createElement('span');
+          sp.innerHTML = esc2(h).replace(/\u0001/g, '<mark class="hl">').replace(/\u0002/g, '</mark>');
+          tn.parentNode.replaceChild(sp, tn);
+          if (!first) first = sp.querySelector('mark');
+        });
+        if (first) setTimeout(function () { first.scrollIntoView({ block: 'center' }); }, 80);
+      }
+    }
+
+    /* 快捷键：Ctrl/⌘+K 或 / 搜索，\ 开合节内目录 */
+    document.addEventListener('keydown', function (e) {
+      var tg = e.target.tagName;
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openS(); return; }
+      if (tg === 'INPUT' || tg === 'TEXTAREA') return;
+      if (e.key === '/') { e.preventDefault(); openS(); return; }
+      if (e.key === '\\') { var sbk = document.getElementById('secBtn'); if (sbk) sbk.click(); return; }
+    });
+
+    /* 长页辅助：吸顶小节名 + 浮动翻页条 */
+    var h3s = [].slice.call(document.querySelectorAll('.doc h3[id]'));
+    var fb = document.getElementById('floatbar');
+    var sjU = document.getElementById('sjUp'), sjD = document.getElementById('sjDown'),
+        sjN = document.getElementById('sjNum'), toTop = document.getElementById('toTop'),
+        chead = document.getElementById('curSec');
+    function secIndex() {
+      var on = -1;
+      h3s.forEach(function (h, i) { if (h.getBoundingClientRect().top < 130) on = i; });
+      return on;
+    }
+    function goSec(i) {
+      if (!h3s.length) return;
+      i = Math.max(0, Math.min(h3s.length - 1, i));
+      h3s[i].scrollIntoView({ block: 'start' });
+      setTimeout(paintFloat, 420);
+    }
+    function paintFloat() {
+      var sc = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      document.body.classList.toggle('scrolled', sc > 480);
+      var i = h3s.length ? secIndex() : -1;
+      if (chead) chead.textContent = i >= 0 ? h3s[i].textContent.replace(/^[一二三四五六七八九十百]+、\s*/, '') : '';
+      if (sjN) sjN.textContent = i < 0 ? '§' : (i + 1) + '/' + h3s.length;
+      if (sjU) sjU.disabled = i <= 0;
+      if (sjD) sjD.disabled = i < 0 || i >= h3s.length - 1;
+      if (fb && h3s.length < 2) { sjN && (sjN.style.display = 'none'); sjU && (sjU.style.display = 'none'); sjD && (sjD.style.display = 'none'); }
+    }
+    if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    if (chead) {
+      chead.style.cursor = 'pointer';
+      chead.title = '点击打开本节目录';
+      chead.addEventListener('click', function () {
+        var b = document.getElementById('secBtn');
+        if (b && getComputedStyle(b).display !== 'none') b.click();
+      });
+    }
+    if (sjU) sjU.addEventListener('click', function () { goSec(secIndex() - 1); });
+    if (sjD) sjD.addEventListener('click', function () { goSec(secIndex() + 1); });
+    addEventListener('scroll', paintFloat, { passive: true });
+    paintFloat();
+  })();
+
+})();
+
+</script>
+</body>
+</html>

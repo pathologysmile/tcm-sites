@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中医学习站 · 三站（内科 · 西学中 · 诊断）</title>
+<meta name="description" content="三套按节拆页的中医自学站：中医内科学、西学中学习全书、中医诊断学。纯静态，可逐节勾进度，Ctrl+K 全书检索。">
+<style>
+:root{
+  --primary:#12695C; --primary-ink:#0B4E45; --accent:#C39A4E; --accent-soft:#F6EEDC;
+  --bg:#FDFCF9; --surface:#FFFFFF; --surface2:#F6F4EE; --line:#E6E1D6;
+  --ink:#20302E; --ink-soft:#5C6B68; --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--primary);text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);background:rgba(253,252,249,.92);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:var(--sans);font-weight:700;letter-spacing:.34em;font-size:13px;color:var(--primary)}
+.hd nav{display:flex;gap:22px;font-size:13.5px;color:var(--ink-soft)}
+.hd nav a:hover{color:var(--primary)}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.hero .k{font-size:11.5px;letter-spacing:.24em;color:var(--accent);margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:40px;line-height:1.3;margin:0 0 16px;letter-spacing:.02em}
+.hero p{margin:0;max-width:660px;color:var(--ink-soft);font-size:15.5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:44px 0 20px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px 22px 20px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 10px 26px rgba(18,49,47,.07)}
+.card .no{font-size:11px;letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
+.card h2{font-family:var(--serif);font-size:22px;margin:0 0 10px;color:var(--primary-ink)}
+.card p{margin:0 0 16px;font-size:14px;color:var(--ink-soft);flex:1}
+.card .stat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.card .stat span{font-size:11.5px;color:var(--primary-ink);background:var(--surface2);border-radius:99px;padding:3px 10px}
+.card .go{font-size:13.5px;font-weight:600;color:var(--primary);border-top:1px solid var(--line);padding-top:13px}
+.card .go:after{content:" →"}
+section.note{padding:30px 0 10px;border-top:1px solid var(--line);margin-top:26px}
+section.note h3{font-family:var(--serif);font-size:17px;margin:0 0 12px;color:var(--primary-ink)}
+section.note ul{margin:0;padding-left:20px;color:var(--ink-soft);font-size:14px}
+section.note li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:22px 0 40px;font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){
+  .cards{grid-template-columns:1fr;gap:16px}
+  .hero{padding:40px 0 26px}
+  .hero h1{font-size:29px}
+  .hd nav{display:none}
+  .wrap{padding:0 18px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <div class="brand">PHOENIX</div>
+  <nav>
+    <a href="neike/index.html">内科学</a>
+    <a href="xixuezhong/index.html">西学中</a>
+    <a href="zhenduan/index.html">诊断学</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="k">三套自学站 · 纯静态 · 离线可读</div>
+    <h1>中医学习站</h1>
+    <p>同一套站形做的三门：按节拆页、逐节可勾进度、Ctrl+K 全书检索、字号三档。每页先给要求与定位，再给原文或结论；对不上的地方在页内直接标出，不调和。三站互不依赖，各自独立打开即可。</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="neike/index.html">
+      <div class="no">01 · 病证为纲</div>
+      <h2>中医内科学</h2>
+      <p>按病证走：概念、病因病机、诊断、辨证论治、鉴别一条线，逐病给方药与鉴别要点。</p>
+      <div class="stat"><span>26 页</span><span>23 可勾节</span><span>112 学时</span><span>61 病证</span><span>30 自测</span></div>
+      <div class="go">进入内科学站</div>
+    </a>
+
+    <a class="card" href="xixuezhong/index.html">
+      <div class="no">02 · 四编串线</div>
+      <h2>西学中学习全书</h2>
+      <p>中药、方剂、经方温病与临床各科、针灸推拿四编串成一条线，附教材核对与缺口表。</p>
+      <div class="stat"><span>90 页</span><span>84 可勾节</span><span>128 味药</span><span>82 首方</span><span>126 腧穴</span></div>
+      <div class="go">进入西学中站</div>
+    </a>
+
+    <a class="card" href="zhenduan/index.html">
+      <div class="no">03 · 两层对照</div>
+      <h2>中医诊断学</h2>
+      <p>每节两层：上层大纲要求（学时、权重、掌握熟悉了解、重点难点），下层教材原文照录，标「第X章·X节」定位。</p>
+      <div class="stat"><span>84 页</span><span>83 可勾节</span><span>72 学时</span><span>原文 10.2 万字</span><span>30 自测</span></div>
+      <div class="go">进入诊断学站</div>
+    </a>
+  </div>
+
+  <section class="note">
+    <h3>怎么用</h3>
+    <ul>
+      <li>直接点卡片进入；每站左上角是折叠目录，点圆圈即勾一节，进度存在本机浏览器里。</li>
+      <li><b>Ctrl+K</b>（或 <b>/</b>）全书检索，命中高亮；<b>A− / A / A+</b> 三档字号；左右方向键翻页。</li>
+      <li>手机可用：窄屏自动折叠目录，正文不出横向滚动条。</li>
+    </ul>
+  </section>
+
+  <section class="note">
+    <h3>依据与边界</h3>
+    <ul>
+      <li>各站页内标注来源：教学大纲、教材版本（书名、主编、出版社、版次、ISBN）与页码线索；原文讹字照录并标注，不代改。</li>
+      <li>站内只做学习辅助与备课素材，不替代教材、药典与临床规范；剂量、配伍禁忌与临床决策以现行规范与执业要求为准。</li>
+      <li>不提供诊断结论或处方建议；涉及具体病人一律回到教材与带教老师。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>PHOENIX · 中医学习站（内科 / 西学中 / 诊断）</div>
+    <div>静态站点 · 无需登录 · 无第三方统计</div>
+  </footer>
+</div>
+</body>
+</html>
