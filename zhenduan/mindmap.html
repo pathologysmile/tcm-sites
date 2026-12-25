@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中医诊断学 · 思维导图</title>
+<style>
+:root{
+  --primary:#0F766E;--accent:#0EA9A5;--accent-soft:#E8F3F1;--accent-ink:#0B4E49;
+  --bg:#FCFDFD;--surface:#FFFFFF;--line:#E6ECEB;--ink:#12312F;--ink-soft:#5E837F;
+  --wire:#CCDAD7;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px;-webkit-font-smoothing:antialiased}
+
+/* 顶栏 */
+.top{height:54px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--surface);
+  border-bottom:1px solid var(--line);position:relative;z-index:20}
+.brand{display:flex;align-items:center;gap:9px;padding-right:12px;border-right:1px solid var(--line);flex:none}
+.brand b{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--primary)}
+.brand span{font-size:14.5px;font-weight:700;white-space:nowrap}
+.brand i{font-style:normal;font-size:11.5px;color:var(--ink-soft);border:1px solid var(--line);
+  border-radius:3px;padding:1px 5px}
+.sp{flex:1}
+#q{width:190px;height:30px;border:1px solid var(--line);border-radius:6px;padding:0 10px;font:inherit;
+  font-size:12.5px;color:var(--ink);background:var(--bg);outline:none}
+#q:focus{border-color:var(--accent);background:#fff}
+.btn{height:30px;padding:0 11px;border:1px solid var(--line);border-radius:6px;background:#fff;
+  color:var(--ink-soft);font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--primary)}
+.tbtn{height:30px;display:inline-flex;align-items:center;padding:0 11px;border:1px solid var(--line);
+  border-radius:6px;color:var(--ink-soft);text-decoration:none;font-size:12.5px;white-space:nowrap}
+.tbtn:hover{border-color:var(--accent);color:var(--primary)}
+
+/* 画布 */
+.stage{position:absolute;inset:54px 0 34px 0;overflow:hidden;cursor:grab;
+  background:
+    radial-gradient(circle at 1px 1px, #E9F0EE 1px, transparent 0) 0 0/22px 22px, var(--bg)}
+.stage.drag{cursor:grabbing}
+#canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#links path{fill:none;stroke:var(--wire);stroke-width:1.2}
+
+.root{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:152px;height:74px;border-radius:10px;background:var(--primary);color:#fff;
+  font-size:14.5px;font-weight:700;line-height:1.35;letter-spacing:.02em;text-align:center;
+  box-shadow:0 2px 10px rgba(15,118,110,.22)}
+.root em{display:block;font-style:normal;font-size:10px;letter-spacing:.22em;opacity:.72;margin-top:4px;
+  font-family:var(--mono)}
+
+.gnode{position:absolute;display:flex;align-items:center;gap:8px;width:auto;min-width:150px;max-width:208px;height:36px;
+  padding:0 9px 0 11px;border-radius:6px;border:1px solid #CBE3DE;background:#EEF7F5;
+  color:var(--accent-ink);font-size:12.5px;font-weight:700;cursor:pointer;user-select:none;
+  transition:background .12s,border-color .12s,box-shadow .12s;overflow:hidden}
+.gnode:hover{border-color:var(--accent);box-shadow:0 1px 6px rgba(15,118,110,.13)}
+.gnode .gt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gnode .gc{flex:none;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:400;
+  color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:9px;padding:1px 6px}
+.gnode.open{background:var(--primary);border-color:var(--primary);color:#fff}
+.gnode.open .gc{color:var(--primary);border-color:transparent}
+
+.pnode{position:absolute;display:block;width:auto;min-width:112px;max-width:236px;height:22px;line-height:20px;padding:0 10px;
+  border:1px solid var(--line);border-radius:5px;background:#fff;color:#24413F;font-size:12px;
+  text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:border-color .12s,color .12s,box-shadow .12s}
+.pnode:hover{border-color:var(--accent);color:var(--primary);box-shadow:0 1px 6px rgba(15,118,110,.14)}
+.pnode.hit{border-color:#B45309;background:#FFF8EC;color:#8A4408;font-weight:700}
+.pnode.hit::after{content:"";}
+
+/* 左半侧镜像：文字朝根对齐 */
+.pnode.l{text-align:right;padding:0 10px 0 12px}
+.gnode.l{flex-direction:row-reverse;padding:0 11px 0 9px}
+.gnode.l .gt{text-align:right}
+
+/* 脚注 */
+.foot{position:absolute;left:0;right:0;bottom:0;height:34px;display:flex;align-items:center;gap:14px;
+  padding:0 14px;background:var(--surface);border-top:1px solid var(--line);font-size:11px;
+  color:var(--ink-soft);z-index:20}
+.foot b{font-family:var(--mono);letter-spacing:.16em;color:var(--primary);font-weight:700}
+.foot .k{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:#9AB3AF}
+.hint{position:absolute;right:14px;bottom:42px;font-size:11px;color:#9AB3AF;z-index:10;pointer-events:none}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand"><b>PHOENIX</b><span>思维导图 · 全书结构</span><i>9 编 84 页</i></div>
+  <input id="q" placeholder="搜索页标题，回车定位" autocomplete="off">
+  <button class="btn" data-act="expand">全部展开</button>
+  <button class="btn" data-act="collapse">只留编</button>
+  <button class="btn" data-act="fit">适配窗口</button>
+  <div class="sp"></div>
+  <a class="tbtn" href="graph.html">知识图谱</a>
+  <a class="tbtn" href="index.html">← 回全书</a>
+</div>
+
+<div class="stage" id="stage">
+  <div id="canvas">
+    <svg id="links"></svg>
+    <div class="root" id="root"><span>中医诊断学<br>学习站</span><em>MIND MAP</em></div>
+  </div>
+</div>
+
+<div class="hint">滚轮缩放 · 拖拽平移 · 点「编」展开页</div>
+<div class="foot">
+  <b>PHOENIX</b>
+  <span>节点标题与页码逐条取自全书目录（index.html · window.BOOK），只画层级，不含正文</span>
+  <span class="k">9 编 84 页</span>
+</div>
+
+<script>
+const D = {"groups":[{"k":"g0","name":"卷首","pages":[{"f":"index.html","t":"封面 · 全书导览"},{"f":"p002.html","t":"用法与结构"},{"f":"p003.html","t":"72 学时怎么分"},{"f":"p004.html","t":"走读路径"},{"f":"p005.html","t":"口径与边界"},{"f":"p006.html","t":"教材目录（原书序次）"}]},{"k":"g1","name":"绪论","pages":[{"f":"p007.html","t":"绪论 · 中医诊断学的地基"},{"f":"p008.html","t":"中医诊断学发展简史"},{"f":"p009.html","t":"诊断学原理"},{"f":"p010.html","t":"诊断学原则"},{"f":"p011.html","t":"中医诊断学的主要内容"}]},{"k":"g2","name":"四诊","pages":[{"f":"p012.html","t":"四诊 · 望闻问切"},{"f":"p013.html","t":"整体望诊 · 望神–常色"},{"f":"p014.html","t":"整体望诊 · 病色–望姿态"},{"f":"p015.html","t":"局部望诊 · 望头面部–望五官"},{"f":"p016.html","t":"局部望诊 · 望躯体–形态"},{"f":"p017.html","t":"望舌 · 舌与脏腑经络的关系–望舌质"},{"f":"p018.html","t":"望舌 · 望舌苔–望舌方法与注意事项"},{"f":"p019.html","t":"望排出物"},{"f":"p020.html","t":"望小儿指纹"},{"f":"p021.html","t":"听声音"},{"f":"p022.html","t":"嗅气味"},{"f":"p023.html","t":"问诊方法与一般项目"},{"f":"p024.html","t":"问主诉和病史"},{"f":"p025.html","t":"问现在症状 · 问寒热–无汗"},{"f":"p026.html","t":"问现在症状 · 问疼痛"},{"f":"p027.html","t":"问现在症状（三）"},{"f":"p028.html","t":"问现在症状 · 有汗–问口渴与饮水"},{"f":"p029.html","t":"问现在症状 · 问食欲与食量–问小便"},{"f":"p030.html","t":"问现在症状 · 问睡眠–问小儿"},{"f":"p031.html","t":"脉诊（一）"},{"f":"p032.html","t":"脉诊（二）"},{"f":"p033.html","t":"脉诊 · 脉象分类与主病"},{"f":"p034.html","t":"脉诊 · 虚脉类–相兼脉与主病"},{"f":"p035.html","t":"按诊 · 方法–按手足"},{"f":"p036.html","t":"按诊 · 按胸腹–按腧穴"}]},{"k":"g3","name":"八纲","pages":[{"f":"p037.html","t":"八纲 · 定位定性的总纲"},{"f":"p038.html","t":"表里辨证：表证、里证与半表半里"},{"f":"p039.html","t":"寒证与热证"},{"f":"p040.html","t":"寒热的关系：错杂、真假与转化"},{"f":"p041.html","t":"寒热与表里的关系"},{"f":"p042.html","t":"虚证与实证"},{"f":"p043.html","t":"虚实的关系"},{"f":"p044.html","t":"虚实与表里寒热的关系"},{"f":"p045.html","t":"阴证与阳证、真阴真阳不足"},{"f":"p046.html","t":"亡阴与亡阳"}]},{"k":"g4","name":"辨证","pages":[{"f":"p047.html","t":"辨证 · 病性与病位"},{"f":"p048.html","t":"六淫与疫疠证候"},{"f":"p049.html","t":"七情、饮食劳逸与外伤证候"},{"f":"p050.html","t":"气病辨证"},{"f":"p051.html","t":"血病辨证"},{"f":"p052.html","t":"气血同病辨证"},{"f":"p053.html","t":"津液病辨证"},{"f":"p054.html","t":"肝与胆病辨证 · 肝气郁结证–肝风内动证"},{"f":"p055.html","t":"肝与胆病辨证 · 小结与鉴别–胆郁痰扰证"},{"f":"p056.html","t":"心与小肠病辨证"},{"f":"p057.html","t":"脾与胃病辨证 · 脾气虚证–胃热证"},{"f":"p058.html","t":"脾与胃病辨证 · 小结与鉴别"},{"f":"p059.html","t":"肺与大肠病辨证"},{"f":"p060.html","t":"肾与膀胱病辨证"},{"f":"p061.html","t":"脏腑兼病辨证 · 心肾不交证–肝胃不和证"},{"f":"p062.html","t":"脏腑兼病辨证 · 肝肾阴虚证–肺肾阴虚证"},{"f":"p063.html","t":"十二经脉病证 · 手太阴肺经病证–足太阳膀胱经病证"},{"f":"p064.html","t":"十二经脉病证 · 足少阴肾经病证–足厥阴肝经病证"},{"f":"p065.html","t":"奇经八脉病证"},{"f":"p066.html","t":"六经病证的分类 · 太阳病证–太阴病证"},{"f":"p067.html","t":"六经病证的分类 · 少阴病证–厥阴病证"},{"f":"p068.html","t":"六经病的传变"},{"f":"p069.html","t":"卫气营血辨证"},{"f":"p070.html","t":"三焦辨证"}]},{"k":"g5","name":"诊断与病案","pages":[{"f":"p071.html","t":"诊断与病案 · 从证到案"},{"f":"p072.html","t":"证候诊断"},{"f":"p073.html","t":"疾病诊断与辨病辨证的关系"},{"f":"p074.html","t":"病案：沿革、内容要求与书写格式"}]},{"k":"g6","name":"大纲台账","pages":[{"f":"p075.html","t":"学时分配总表与三条自洽"},{"f":"p076.html","t":"实训 28 学时怎么排"},{"f":"p077.html","t":"考核 30／70 与五种题型"},{"f":"p078.html","t":"国家大纲条目映射与中基分工"},{"f":"p079.html","t":"版本书目与待核参数"}]},{"k":"g7","name":"对照与缺口","pages":[{"f":"p080.html","t":"大纲↔教材结构对照"},{"f":"p081.html","t":"大纲↔教材九处不一致"},{"f":"p082.html","t":"覆盖缺口与待核参数"}]},{"k":"g8","name":"自测","pages":[{"f":"p083.html","t":"30 个自测问"},{"f":"p084.html","t":"易混点索引"}]}]};
+const canvas = document.getElementById('canvas');
+const svg    = document.getElementById('links');
+const stage  = document.getElementById('stage');
+const rootEl = document.getElementById('root');
+
+const ROOT_W = 152, ROOT_H = 74, GH = 36, GW = 208, PH = 22, PW = 236;
+const X_ROOT = 66;      // 根到编的横向距离
+const X_PAGE = 56;      // 编到页的横向距离
+const GAP = 18;         // 页行距
+const GSEP = 20;        // 编间额外间隔
+
+const G = D.groups.map((g, i) => ({ i, k: g.k, name: g.name, pages: g.pages }));
+const total = G.reduce((a, g) => a + g.pages.length, 0);
+let acc = 0, split = G.length;
+for (let i = 0; i < G.length; i++) { acc += G[i].pages.length; if (acc >= total / 2) { split = i + 1; break; } }
+const sideGroups = { left: G.slice(0, split), right: G.slice(split) };
+
+const open = new Set();     // 已展开的编 index
+const dom = {};             // gi -> {g, pages:[]}
+
+function mk(tag, cls, txt) {
+  const d = document.createElement(tag);
+  if (cls) d.className = cls;
+  if (txt != null) d.textContent = txt;
+  return d;
+}
+
+G.forEach(g => {
+  const gn = mk('div', 'gnode');
+  gn.appendChild(mk('span', 'gt', g.name));
+  gn.appendChild(mk('i', 'gc', g.pages.length));
+  gn.title = g.name + ' · ' + g.pages.length + ' 页（点击展开，其它编自动收起）';
+  gn.addEventListener('click', () => {
+    if (open.has(g.i)) open.delete(g.i);
+    else { open.clear(); open.add(g.i); }
+    layout(); fitWidth();
+  });
+  canvas.appendChild(gn);
+
+  const pages = g.pages.map(p => {
+    const a = mk('a', 'pnode', p.t);
+    a.href = p.f;
+    a.title = p.t + '  →  ' + p.f;
+    canvas.appendChild(a);
+    return a;
+  });
+  dom[g.i] = { g: gn, pages };
+});
+
+let W = 0, H = 0;
+
+function layout() {
+  const rows = { left: [], right: [] };
+  const sideH = { left: 0, right: 0 };
+
+  ['left', 'right'].forEach(side => {
+    let y = 0;
+    sideGroups[side].forEach(g => {
+      const isOpen = open.has(g.i);
+      const ys = [];
+      if (isOpen) {
+        g.pages.forEach((p, pi) => {
+          rows[side].push({ kind: 'page', gi: g.i, pi, y });
+          ys.push(y + PH / 2);
+          y += PH + GAP;
+        });
+      }
+      const gy = isOpen && ys.length ? (ys[0] + ys[ys.length - 1]) / 2 - GH / 2 : y;
+      rows[side].push({ kind: 'group', gi: g.i, y: gy });
+      if (!isOpen) y += GH + GAP + GSEP;
+      else y += GSEP;
+    });
+    sideH[side] = y - GAP;
+  });
+
+  const innerH = Math.max(sideH.left, sideH.right);
+  W = 2 * (ROOT_W / 2 + X_ROOT + GW + X_PAGE + PW) + 96;
+  H = innerH + 96;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  const cx = W / 2;
+  const top = (H - innerH) / 2;
+
+  // 根
+  rootEl.style.left = (cx - ROOT_W / 2) + 'px';
+  rootEl.style.top = (top + innerH / 2 - ROOT_H / 2) + 'px';
+
+  // 节点位置
+  const pos = {};
+  ['left', 'right'].forEach(side => {
+    const off = (H - sideH[side]) / 2;
+    const sign = side === 'left' ? -1 : 1;
+    const gx = side === 'left'
+      ? cx - ROOT_W / 2 - X_ROOT - GW
+      : cx + ROOT_W / 2 + X_ROOT;
+    const px = side === 'left' ? gx - X_PAGE - PW : gx + GW + X_PAGE;
+
+    rows[side].forEach(r => {
+      const d = dom[r.gi];
+      const y = off + r.y;
+      if (r.kind === 'group') {
+        if (side === 'left') { d.g.style.left = 'auto'; d.g.style.right = (W - (gx + GW)) + 'px'; }
+        else { d.g.style.right = 'auto'; d.g.style.left = gx + 'px'; }
+        d.g.style.top = y + 'px';
+        d.g.style.display = '';
+        d.g.classList.toggle('open', open.has(r.gi));
+        d.g.classList.toggle('l', side === 'left');
+        pos['g' + r.gi] = { x: gx, y, sign };
+      } else {
+        const a = d.pages[r.pi];
+        if (side === 'left') { a.style.left = 'auto'; a.style.right = (W - (px + PW)) + 'px'; }
+        else { a.style.right = 'auto'; a.style.left = px + 'px'; }
+        a.style.top = y + 'px';
+        a.style.display = '';
+        a.classList.toggle('l', side === 'left');
+        pos['p' + r.gi + '_' + r.pi] = { x: px, y, sign };
+      }
+    });
+    // 隐藏未展开的页
+    sideGroups[side].forEach(g => {
+      if (!open.has(g.i)) g.pages.forEach((p, pi) => { dom[g.i].pages[pi].style.display = 'none'; });
+    });
+  });
+
+  // 连线
+  const out = [];
+  const rx = cx - ROOT_W / 2, ry = top + innerH / 2;
+
+  function curve(x1, y1, x2, y2) {
+    const s = x2 > x1 ? 1 : -1;
+    const d = Math.max(26, Math.abs(x2 - x1) * 0.5);
+    out.push(`M ${x1} ${y1} C ${x1 + s * d} ${y1}, ${x2 - s * d} ${y2}, ${x2} ${y2}`);
+  }
+
+  ['left', 'right'].forEach(side => {
+    sideGroups[side].forEach(g => {
+      const gp = pos['g' + g.i];
+      if (!gp) return;
+      // 根 → 编
+      if (side === 'right') curve(rx + ROOT_W, ry, gp.x, gp.y + GH / 2);
+      else curve(rx, ry, gp.x + GW, gp.y + GH / 2);
+
+      if (!open.has(g.i)) return;
+      // 编 → 页
+      const ex = side === 'right' ? gp.x + GW : gp.x;
+      g.pages.forEach((p, pi) => {
+        const pp = pos['p' + g.i + '_' + pi];
+        if (!pp) return;
+        const px2 = side === 'right' ? pp.x : pp.x + PW;
+        curve(ex, gp.y + GH / 2, px2, pp.y + PH / 2);
+      });
+    });
+  });
+  svg.innerHTML = out.map(d => `<path d="${d}"/>`).join('');
+
+  applyTransform();
+  report();
+}
+
+/* ---------- 视图变换 ---------- */
+let scale = 1, tx = 0, ty = 0;
+
+function applyTransform() {
+  canvas.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`;
+}
+
+function fit(pad = 40) {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  scale = Math.min(1.05, (w - pad * 2) / W, (h - pad * 2) / H);
+  scale = Math.max(0.3, scale);
+  tx = (w - W * scale) / 2;
+  ty = (h - H * scale) / 2;
+  applyTransform(); report();
+}
+
+/* 智能适配：宽度优先；若按高度能整篇看清（≥0.55）就整篇收进；否则保持可读并居中 */
+function fitWidth(pad = 40) {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  const sw = (w - pad * 2) / W, sh = (h - pad * 2) / H;
+  let s = Math.min(1, sw);
+  if (sh < s && sh >= 0.55) s = sh;
+  scale = Math.max(0.34, s);
+  tx = (w - W * scale) / 2;
+  if (H * scale <= h) {
+    ty = (h - H * scale) / 2;
+  } else if (open.size === 1) {
+    const gi = [...open][0];
+    const yc = parseFloat(dom[gi].g.style.top) + GH / 2;
+    ty = h / 2 - yc * scale;
+    ty = Math.min(ty, (h - H * scale) / 2);
+    ty = Math.max(ty, (h - H * scale) / 2);
+  } else {
+    ty = (h - H * scale) / 2;
+  }
+  applyTransform(); report();
+}
+
+function zoomAt(f, cx, cy) {
+  const ns = Math.min(2, Math.max(0.25, scale * f));
+  const k = ns / scale;
+  tx = cx - (cx - tx) * k;
+  ty = cy - (cy - ty) * k;
+  scale = ns;
+  applyTransform(); report();
+}
+
+stage.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r = stage.getBoundingClientRect();
+  zoomAt(Math.exp(-e.deltaY * 0.0016), e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+
+let drag = null;
+stage.addEventListener('mousedown', e => {
+  if (e.target.closest('.gnode') || e.target.closest('.pnode')) return;
+  drag = { x: e.clientX, y: e.clientY, tx, ty };
+  stage.classList.add('drag');
+});
+window.addEventListener('mousemove', e => {
+  if (!drag) return;
+  tx = drag.tx + (e.clientX - drag.x);
+  ty = drag.ty + (e.clientY - drag.y);
+  applyTransform();
+});
+window.addEventListener('mouseup', () => { drag = null; stage.classList.remove('drag'); });
+
+/* ---------- 控件 ---------- */
+document.querySelectorAll('.btn').forEach(b => {
+  b.addEventListener('click', () => {
+    const act = b.dataset.act;
+    if (act === 'expand') { G.forEach(g => open.add(g.i)); layout(); fitWidth(); return; }
+    if (act === 'collapse') { open.clear(); layout(); fit(); return; }
+    if (act === 'fit') { fit(); return; }
+  });
+});
+
+const q = document.getElementById('q');
+function search() {
+  const kw = q.value.trim();
+  document.querySelectorAll('.pnode.hit').forEach(a => a.classList.remove('hit'));
+  if (!kw) return;
+  let first = null;
+  G.forEach(g => {
+    let hit = false;
+    g.pages.forEach((p, pi) => {
+      const el = dom[g.i].pages[pi];
+      const ok = p.t.includes(kw) || p.f.replace('.html', '').includes(kw.toLowerCase());
+      if (ok) { el.classList.add('hit'); hit = true; if (!first) first = { g, pi }; }
+    });
+    if (hit) open.add(g.i);
+  });
+  layout();
+  if (first) {
+    const el = dom[first.g.i].pages[first.pi];
+    const cr = canvas.getBoundingClientRect(), er = el.getBoundingClientRect();
+    const x = (er.left + er.width / 2 - cr.left) / scale;
+    const y = (er.top + er.height / 2 - cr.top) / scale;
+    tx = stage.clientWidth / 2 - x * scale;
+    ty = stage.clientHeight / 2 - y * scale;
+    applyTransform();
+  }
+  report();
+}
+q.addEventListener('input', () => { if (!q.value.trim()) search(); });
+q.addEventListener('keydown', e => {
+  if (e.key === 'Enter') search();
+  if (e.key === 'Escape') { q.value = ''; search(); }
+});
+
+window.addEventListener('resize', () => fit());
+
+/* ---------- 自检口径 ---------- */
+function report() {
+  const shown = document.querySelectorAll('.pnode:not([style*="none"])').length;
+  document.querySelector('.foot .k').textContent =
+    `${total} 页 · ${G.length} 编 · 已展开 ${open.size} 编 / 可见 ${shown} 页`;
+  window.__MM = { total, groups: G.length, open: open.size, shown, W, H, scale };
+}
+
+layout();
+fit();
+</script>
+</body>
+</html>

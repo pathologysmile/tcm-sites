@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中医内科学 · 知识图谱</title>
+<style>
+:root{
+--primary:#0F766E;--secondary:#16D5C6;--accent:#0EA9A5;--accent-soft:#E8F3F1;--accent-ink:#0B4E49;
+--bg:#FCFDFD;--bg-app:#F4F8F7;--surface:#FFFFFF;--surface2:#F7FBFA;--line:#E6ECEB;
+--ink:#12312F;--ink-soft:#5E837F;--warn:#B45309;--warn-bg:#FDF3E7;--red:#A63B2A;
+--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.top{height:58px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:8px;flex:none;padding-right:12px;border-right:1px solid var(--line)}
+.brand b{font-size:11px;letter-spacing:.2em;color:var(--primary)}
+.brand span{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+.views{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.views::-webkit-scrollbar{display:none}
+.vbtn{border:1px solid var(--line);background:var(--surface2);color:var(--ink-soft);border-radius:6px;
+padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--sans)}
+.vbtn:hover{border-color:var(--primary);color:var(--primary)}
+.vbtn.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.schemes{display:flex;gap:0;flex:none;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--surface2)}
+.scheme{border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink-soft);
+padding:0 10px;height:32px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--sans)}
+.scheme:last-child{border-right:0}
+.scheme:hover{color:var(--primary)}
+.scheme.on{background:var(--accent-ink);color:#fff}
+.tools{display:flex;align-items:center;gap:6px;flex:none}
+.search{width:158px;height:32px;border:1px solid var(--line);border-radius:6px;padding:0 10px;font-size:12px;
+font-family:var(--sans);color:var(--ink);background:var(--surface2);outline:none}
+.search:focus{border-color:var(--primary);background:#fff}
+.tbtn{height:32px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;
+padding:0 10px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;font-family:var(--sans);white-space:nowrap}
+.tbtn:hover{border-color:var(--primary);color:var(--primary)}
+.layout{display:grid;grid-template-columns:206px minmax(0,1fr) 286px;height:calc(100% - 58px - 28px)}
+.side{background:var(--bg-app);border-right:1px solid var(--line);overflow:auto;padding:12px 12px 20px}
+.side h4{margin:4px 0 8px;font-size:11px;letter-spacing:.12em;color:var(--ink-soft);font-weight:700}
+.legend{display:flex;flex-direction:column;gap:3px}
+.lg{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:5px;cursor:pointer;user-select:none;border:1px solid transparent}
+.lg:hover{background:var(--surface)}
+.lg.off{opacity:.36}
+.lg i{width:10px;height:10px;border-radius:50%;flex:none}
+.lg span{flex:1;font-size:12px}
+.lg b{font-size:11px;color:var(--ink-soft);font-weight:600;font-variant-numeric:tabular-nums}
+.note{margin-top:14px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:6px;font-size:11.5px;color:var(--ink-soft);line-height:1.65}
+.note b{color:var(--primary)}
+.smodes{margin-top:12px;display:flex;flex-direction:column;gap:5px}
+.smode{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 9px;cursor:pointer;font-family:var(--sans)}
+.smode:hover{border-color:var(--primary)}
+.smode.on{border-color:var(--primary);background:var(--accent-soft)}
+.smode b{display:block;font-size:12px;color:var(--ink)}
+.smode small{display:block;font-size:10.5px;color:var(--ink-soft);margin-top:2px;line-height:1.5}
+.stage{position:relative;background:var(--bg);overflow:hidden}
+canvas{display:block;width:100%;height:100%;cursor:grab;position:absolute;inset:0}
+canvas.drag{cursor:grabbing}
+canvas.hide{display:none}
+.hud{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border:1px solid var(--line);
+border-radius:6px;padding:7px 11px;font-size:11.5px;color:var(--ink-soft);display:flex;gap:14px;box-shadow:0 2px 10px rgba(15,118,110,.06);z-index:4}
+.hud b{color:var(--primary);font-variant-numeric:tabular-nums}
+.hint{position:absolute;left:14px;top:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);
+border-radius:6px;padding:6px 10px;font-size:11px;color:var(--ink-soft);pointer-events:none;z-index:4}
+.tip{position:absolute;display:none;pointer-events:none;background:#12312F;color:#fff;padding:6px 10px;border-radius:5px;
+font-size:12px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:9}
+/* 方案三：卡片矩阵 */
+.cards{display:none;position:absolute;inset:0;overflow:auto;padding:14px 16px 40px;background:
+radial-gradient(circle at 12% 0%,rgba(15,118,110,.045),transparent 38%),var(--bg)}
+.cards.on{display:block}
+.cbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:7px}
+.cbar span{font-size:11.5px;color:var(--ink-soft);font-weight:600}
+.chip{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:99px;padding:3px 10px;font-size:11px;cursor:pointer;font-family:var(--sans)}
+.chip:hover{border-color:var(--primary)}
+.chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.cgrp{margin-bottom:22px}
+.cgrp h3{margin:0 0 9px;font-size:13px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.cgrp h3 i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.cgrp h3 em{font-style:normal;font-size:11px;color:var(--ink-soft);font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}
+.card{border:1px solid var(--line);border-top:3px solid var(--primary);border-radius:7px;background:var(--surface);
+padding:10px 11px 9px;cursor:pointer;transition:border-color .15s,box-shadow .15s;min-width:0}
+.card:hover{border-color:var(--primary);box-shadow:0 3px 12px rgba(15,118,110,.09)}
+.card.sel{border-color:var(--primary);background:var(--accent-soft);box-shadow:0 0 0 2px rgba(15,118,110,.16)}
+.card b{display:block;font-size:13px;color:var(--ink);line-height:1.4;margin-bottom:5px;word-break:break-word}
+.card p{margin:0 0 6px;font-size:11px;color:var(--ink-soft);line-height:1.55;word-break:break-word}
+.card p strong{color:var(--accent-ink);font-weight:600}
+.card .cfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-top:6px;font-size:10.5px;color:var(--ink-soft)}
+.card .cfoot a{color:var(--primary);text-decoration:none;font-weight:600}
+.card .cfoot a:hover{text-decoration:underline}
+.panel{background:var(--surface);border-left:1px solid var(--line);overflow:auto;padding:16px 15px 24px}
+.panel .empty{color:var(--ink-soft);font-size:12.5px;padding:24px 4px;line-height:1.8}
+.ptype{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:99px;color:#fff;margin-bottom:8px}
+.panel h2{font-size:19px;line-height:1.4;margin:0 0 10px;color:var(--ink)}
+.plink{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--primary);color:var(--primary);
+border-radius:5px;text-decoration:none;font-size:12px;font-weight:600;margin-bottom:12px}
+.plink:hover{background:var(--primary);color:#fff}
+.pmeta{margin:0 0 14px;border-top:1px solid var(--line)}
+.pmeta div{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.pmeta dt{color:var(--ink-soft);font-weight:600}
+.pmeta dd{margin:0;color:var(--ink);word-break:break-word;line-height:1.6}
+.panel h3{font-size:12px;color:var(--primary);margin:14px 0 7px;letter-spacing:.06em}
+.rel-list{display:flex;flex-direction:column;gap:4px}
+.rel{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:5px;
+cursor:pointer;background:var(--surface2);font-size:11.5px}
+.rel:hover{border-color:var(--primary);background:var(--accent-soft)}
+.rel em{font-style:normal;color:var(--ink-soft);font-size:10.5px;flex:none}
+.rel span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.foot{height:28px;background:var(--bg-app);border-top:1px solid var(--line);display:flex;align-items:center;
+justify-content:space-between;padding:0 16px;font-size:11px;color:var(--ink-soft)}
+.foot .sign{color:var(--red);font-weight:700;letter-spacing:.18em}
+@media(max-width:1240px){.layout{grid-template-columns:180px minmax(0,1fr) 250px}.search{width:126px}.brand span{display:none}}
+@media(max-width:980px){.schemes{display:none}}
+@media(max-width:860px){
+.layout{grid-template-columns:minmax(0,1fr);height:calc(100% - 58px - 28px - 116px)}
+.side{display:none}.panel{height:116px;border-left:0;border-top:1px solid var(--line);padding:10px 12px}
+.hint{display:none}.top{padding:0 8px;gap:6px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>PHOENIX</b><span>知识图谱</span></div>
+  <nav class="views" id="views"></nav>
+  <div class="schemes" id="schemes"></div>
+  <div class="tools">
+    <input class="search" id="search" placeholder="搜病证、鉴别、系统、自测问…" autocomplete="off" spellcheck="false">
+    <button class="tbtn" id="fit" title="重置视图">复位</button>
+    <a class="tbtn" href="mindmap.html" title="全书结构思维导图">思维导图</a>
+    <a class="tbtn" href="index.html" title="返回全书封面">← 回全书</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side">
+    <h4>实体类型（点击显隐）</h4>
+    <div class="legend" id="legend"></div>
+    <h4 style="margin-top:16px">显示方案</h4>
+    <div class="smodes" id="smodes"></div>
+    <div class="note"><b>数据来源</b><br>全部节点与关系从本站 26 页正文、表格与回查链接结构化提取；点节点可回查原页。<br><br><b>口径说明</b><br>「八系统贯通」与「覆盖缺口」取自 p022／p023 国家大纲 76 病种段对照；「病证体系」与「层级要求」取自各章病证清单；「类证鉴别」取自 p026 的 24 组一分判据；「自测与实训」中的 30 问为自检清单，不构成题库。</div>
+  </aside>
+  <main class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <canvas id="fcv" class="hide"></canvas>
+    <div class="cards" id="cards"></div>
+    <div class="hint" id="hint">拖拽节点 · 滚轮缩放 · 拖动空白平移 · 点击节点查看出处与关联</div>
+    <div class="hud" id="hud"></div>
+    <div class="tip" id="tip"></div>
+  </main>
+  <aside class="panel" id="panel"><div class="empty">点击图中任意节点，查看出处、原文要点与关联实体；也可在上方搜索框按名称定位。<br><br>默认展示「八系统贯通」视图：国家大纲 8 个西医系统与教材章节的覆盖对位。</div></aside>
+</div>
+<footer class="foot">
+  <span>中医内科学 · 离线自包含知识图谱 · 关系均标注原页出处</span>
+  <span class="sign">PHOENIX</span>
+  <span>内容仅供学习，不作为诊疗依据</span>
+</footer>
+<script>
+const DATA = {"stats":{"nodes":227,"edges":332,"views":{"nav":{"nodes":32,"edges":46},"main":{"nodes":16,"edges":15},"mapping":{"nodes":65,"edges":55},"level":{"nodes":56,"edges":53},"disease":{"nodes":73,"edges":61},"diff":{"nodes":71,"edges":52},"qa":{"nodes":58,"edges":65}},"pages":26},"nodes":[{"id":"ch:下篇 各论：八系 61 病证全景","label":"下篇 各论：八系 61 病证全景","type":"chapter","src":"p010.html","meta":{"出处页":"编首 · 下篇 各论"}},{"id":"ch:第一章 导言","label":"第一章 导言","type":"chapter","src":"p007.html","meta":{"出处页":"第一章 导言","学时":"2","笔试权重":"2%","类别":"自测章节"}},{"id":"ch:第七章 脾胃系病证","label":"第七章 脾胃系病证","type":"chapter","src":"p022.html","meta":{"来源":"国家大纲 76 病种段对照","出处页":"第七章 脾胃系病证","学时":"14","笔试权重":"13%","类别":"自测章节"}},{"id":"ch:第三章 中医内科疾病辨证论治概要","label":"第三章 中医内科疾病辨证论治概要","type":"chapter","src":"p009.html","meta":{"出处页":"第三章 中医内科疾病辨证论治概要","学时":"6","笔试权重":"5%","类别":"自测章节"}},{"id":"ch:第九章 肾系病证","label":"第九章 肾系病证","type":"chapter","src":"p022.html","meta":{"来源":"国家大纲 76 病种段对照","出处页":"第九章 肾系病证","学时":"10","笔试权重":"9%","类别":"自测章节"}},{"id":"ch:第二章 中医内科疾病辨证论治思路与原则","label":"第二章 中医内科疾病辨证论治思路与原则","type":"chapter","src":"p008.html","meta":{"出处页":"第二章 中医内科疾病辨证论治思路与原则","学时":"4","笔试权重":"4%","类别":"自测章节"}},{"id":"ch:第五章 心系病证","label":"第五章 心系病证","type":"chapter","src":"p022.html","meta":{"来源":"国家大纲 76 病种段对照","出处页":"第五章 心系病证","学时":"10","笔试权重":"9%","类别":"自测章节"}},{"id":"ch:第八章 肝胆系病证","label":"第八章 肝胆系病证","type":"chapter","src":"p022.html","meta":{"来源":"国家大纲 76 病种段对照","出处页":"第八章 肝胆系病证","学时":"10","笔试权重":"9%","类别":"自测章节"}},{"id":"ch:第六章 脑系病证","label":"第六章 脑系病证","type":"chapter","src":"p022.html","meta":{"来源":"国家大纲 76 病种段对照","出处页":"第六章 脑系病证","学时":"12","笔试权重":"11%","类别":"自测章节"}},{"id":"ch:第十一章 肢体经络病证","label":"第十一章 肢体经络病证","type":"chapter","src":"p022.html","meta":{"来源":"国家大纲 76 病种段对照","出处页":"第十一章 肢体经络病证","学时":"14","笔试权重":"12%","类别":"自测章节"}},{"id":"ch:第十章 气血津液病证","label":"第十章 气血津液病证","type":"chapter","src":"p022.html","meta":{"来源":"国家大纲 76 病种段对照","出处页":"第十章 气血津液病证","学时":"16","笔试权重":"14%","类别":"自测章节"}},{"id":"ch:第四章 肺系病证","label":"第四章 肺系病证","type":"chapter","src":"p022.html","meta":{"来源":"国家大纲 76 病种段对照","出处页":"第四章 肺系病证","学时":"14","笔试权重":"12%","类别":"自测章节"}},{"id":"d:一般虚证","label":"一般虚证","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:不寐","label":"不寐","type":"disease","src":"p012.html","meta":{"所属章节":"第五章 心系病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:中经络","label":"中经络","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:中脏腑","label":"中脏腑","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:中风","label":"中风","type":"disease","src":"p013.html","meta":{"所属章节":"第六章 脑系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:便秘","label":"便秘","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:关格","label":"关格","type":"disease","src":"p016.html","meta":{"所属章节":"第九章 肾系病证","层级":"附病","大纲落点":"熟悉条目（附病）"}},{"id":"d:内伤发热","label":"内伤发热","type":"disease","src":"p017.html","meta":{"所属章节":"第十章 气血津液病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:内伤咳嗽","label":"内伤咳嗽","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:内伤头痛","label":"内伤头痛","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:厥证","label":"厥证","type":"disease","src":"p017.html","meta":{"所属章节":"第十章 气血津液病证","层级":"熟悉","大纲落点":"熟悉条目","类别":"鉴别涉及病证"}},{"id":"d:反胃","label":"反胃","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"附病","大纲落点":"熟悉条目（附病）","类别":"鉴别涉及病证"}},{"id":"d:吐酸","label":"吐酸","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"附病","大纲落点":"熟悉条目（附病）"}},{"id":"d:呃逆","label":"呃逆","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"熟悉","大纲落点":"熟悉条目","类别":"鉴别涉及病证"}},{"id":"d:呕吐","label":"呕吐","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:咳嗽","label":"咳嗽","type":"disease","src":"p011.html","meta":{"所属章节":"第四章 肺系病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:哮病","label":"哮病","type":"disease","src":"p011.html","meta":{"所属章节":"第四章 肺系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:喘证","label":"喘证","type":"disease","src":"p011.html","meta":{"所属章节":"第四章 肺系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:嘈杂","label":"嘈杂","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"附病","大纲落点":"熟悉条目（附病）"}},{"id":"d:噎膈","label":"噎膈","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"熟悉","大纲落点":"熟悉条目","类别":"鉴别涉及病证"}},{"id":"d:外感发热","label":"外感发热","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:外感咳嗽","label":"外感咳嗽","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:外感头痛","label":"外感头痛","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:多寐","label":"多寐","type":"disease","src":"p012.html","meta":{"所属章节":"第五章 心系病证","层级":"附病","大纲落点":"熟悉条目（附病）"}},{"id":"d:头痛","label":"头痛","type":"disease","src":"p013.html","meta":{"所属章节":"第六章 脑系病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:妇科腰痛","label":"妇科腰痛","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:尿浊","label":"尿浊","type":"disease","src":"p016.html","meta":{"所属章节":"第九章 肾系病证","层级":"附病","大纲落点":"熟悉条目（附病）","类别":"鉴别涉及病证"}},{"id":"d:心悸","label":"心悸","type":"disease","src":"p012.html","meta":{"所属章节":"第五章 心系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:心衰","label":"心衰","type":"disease","src":"p012.html","meta":{"所属章节":"第五章 心系病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:感冒","label":"感冒","type":"disease","src":"p011.html","meta":{"所属章节":"第四章 肺系病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:早泄","label":"早泄","type":"disease","src":"p016.html","meta":{"所属章节":"第九章 肾系病证","层级":"附病","大纲落点":"熟悉条目（附病）"}},{"id":"d:水肿","label":"水肿","type":"disease","src":"p016.html","meta":{"所属章节":"第九章 肾系病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:汗证","label":"汗证","type":"disease","src":"p017.html","meta":{"所属章节":"第十章 气血津液病证","层级":"熟悉","大纲落点":"熟悉条目"}},{"id":"d:泄泻","label":"泄泻","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:消渴","label":"消渴","type":"disease","src":"p017.html","meta":{"所属章节":"第十章 气血津液病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:淋证","label":"淋证","type":"disease","src":"p016.html","meta":{"所属章节":"第九章 肾系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:疟疾","label":"疟疾","type":"disease","src":"p015.html","meta":{"所属章节":"第八章 肝胆系病证","层级":"了解","大纲落点":"了解条目"}},{"id":"d:痉证","label":"痉证","type":"disease","src":"p018.html","meta":{"所属章节":"第十一章 肢体经络病证","层级":"熟悉","大纲落点":"熟悉条目","类别":"鉴别涉及病证"}},{"id":"d:痢疾","label":"痢疾","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:痫证","label":"痫证","type":"disease","src":"p013.html","meta":{"所属章节":"第六章 脑系病证","层级":"熟悉","大纲落点":"熟悉条目","类别":"鉴别涉及病证"}},{"id":"d:痰饮","label":"痰饮","type":"disease","src":"p017.html","meta":{"所属章节":"第十章 气血津液病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:痴呆","label":"痴呆","type":"disease","src":"p013.html","meta":{"所属章节":"第六章 脑系病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:痹证","label":"痹证","type":"disease","src":"p018.html","meta":{"所属章节":"第十一章 肢体经络病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:痿证","label":"痿证","type":"disease","src":"p018.html","meta":{"所属章节":"第十一章 肢体经络病证","层级":"熟悉","大纲落点":"熟悉条目","类别":"鉴别涉及病证"}},{"id":"d:瘿病","label":"瘿病","type":"disease","src":"p015.html","meta":{"所属章节":"第八章 肝胆系病证","层级":"熟悉","大纲落点":"熟悉条目"}},{"id":"d:癃闭","label":"癃闭","type":"disease","src":"p016.html","meta":{"所属章节":"第九章 肾系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:癌病","label":"癌病","type":"disease","src":"p017.html","meta":{"所属章节":"第十章 气血津液病证","层级":"熟悉","大纲落点":"熟悉条目"}},{"id":"d:癫狂","label":"癫狂","type":"disease","src":"p013.html","meta":{"所属章节":"第六章 脑系病证","层级":"熟悉","大纲落点":"熟悉条目"}},{"id":"d:真心痛","label":"真心痛","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:眩晕","label":"眩晕","type":"disease","src":"p013.html","meta":{"所属章节":"第六章 脑系病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:积聚","label":"积聚","type":"disease","src":"p015.html","meta":{"所属章节":"第八章 肝胆系病证","层级":"熟悉","大纲落点":"熟悉条目","类别":"鉴别涉及病证"}},{"id":"d:肥胖","label":"肥胖","type":"disease","src":"p017.html","meta":{"所属章节":"第十章 气血津液病证","层级":"熟悉","大纲落点":"熟悉条目"}},{"id":"d:肺痈","label":"肺痈","type":"disease","src":"p011.html","meta":{"所属章节":"第四章 肺系病证","层级":"熟悉","大纲落点":"熟悉条目"}},{"id":"d:肺痨","label":"肺痨","type":"disease","src":"p011.html","meta":{"所属章节":"第四章 肺系病证","层级":"熟悉","大纲落点":"熟悉条目","类别":"鉴别涉及病证"}},{"id":"d:肺痿","label":"肺痿","type":"disease","src":"p011.html","meta":{"所属章节":"第四章 肺系病证","层级":"了解","大纲落点":"了解条目"}},{"id":"d:肺胀","label":"肺胀","type":"disease","src":"p011.html","meta":{"所属章节":"第四章 肺系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:肾虚","label":"肾虚","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:胁痛","label":"胁痛","type":"disease","src":"p015.html","meta":{"所属章节":"第八章 肝胆系病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:胃痛","label":"胃痛","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:胃痞","label":"胃痞","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:胸痹","label":"胸痹","type":"disease","src":"p012.html","meta":{"所属章节":"第五章 心系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:脱证","label":"脱证","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:腰痛","label":"腰痛","type":"disease","src":"p018.html","meta":{"所属章节":"第十一章 肢体经络病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:腹痛","label":"腹痛","type":"disease","src":"p014.html","meta":{"所属章节":"第七章 脾胃系病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:萎黄","label":"萎黄","type":"disease","src":"p015.html","meta":{"所属章节":"第八章 肝胆系病证","层级":"附病","大纲落点":"熟悉条目（附病）","类别":"鉴别涉及病证"}},{"id":"d:虚劳","label":"虚劳","type":"disease","src":"p017.html","meta":{"所属章节":"第十章 气血津液病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:血证","label":"血证","type":"disease","src":"p017.html","meta":{"所属章节":"第十章 气血津液病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:遗精","label":"遗精","type":"disease","src":"p016.html","meta":{"所属章节":"第九章 肾系病证","层级":"熟悉","大纲落点":"熟悉条目"}},{"id":"d:郁证","label":"郁证","type":"disease","src":"p017.html","meta":{"所属章节":"第十章 气血津液病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:闭证","label":"闭证","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:阳水","label":"阳水","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:阳痿","label":"阳痿","type":"disease","src":"p016.html","meta":{"所属章节":"第九章 肾系病证","层级":"熟悉","大纲落点":"熟悉条目"}},{"id":"d:阳黄","label":"阳黄","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:阴水","label":"阴水","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:阴黄","label":"阴黄","type":"disease","src":"p026.html","meta":{"类别":"鉴别涉及病证"}},{"id":"d:颤证","label":"颤证","type":"disease","src":"p018.html","meta":{"所属章节":"第十一章 肢体经络病证","层级":"掌握","大纲落点":"掌握条目"}},{"id":"d:黄疸","label":"黄疸","type":"disease","src":"p015.html","meta":{"所属章节":"第八章 肝胆系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"d:鼓胀","label":"鼓胀","type":"disease","src":"p015.html","meta":{"所属章节":"第八章 肝胆系病证","层级":"掌握","大纲落点":"掌握条目","类别":"鉴别涉及病证"}},{"id":"df:中经络 ／ 中脏腑","label":"中经络 ／ 中脏腑","type":"diff","src":"p026.html","meta":{"一分判据":"有无神志障碍：无神志改变为中经络，有神志昏蒙为中脏腑。","大纲依据":"第六章【掌握】中经络／中脏腑判别","等级":"■"}},{"id":"df:呃逆 ／ 呕吐","label":"呃逆 ／ 呕吐","type":"diff","src":"p026.html","meta":{"一分判据":"气逆上冲、声短频作出于喉间为呃逆；胃内容物上涌吐出为呕吐。","大纲依据":"第七章【掌握】呃逆与呕吐的鉴别要点","等级":"■"}},{"id":"df:哮病 ／ 喘证","label":"哮病 ／ 喘证","type":"diff","src":"p026.html","meta":{"一分判据":"哮以声响言——喉中哮鸣有声，宿痰伏肺；喘以气息言——呼吸气促困难，气机升降失司。哮必兼喘，喘未必兼哮。","大纲依据":"第四章【难点】","等级":"■"}},{"id":"df:噎膈 ／ 反胃","label":"噎膈 ／ 反胃","type":"diff","src":"p026.html","meta":{"一分判据":"噎膈食入即吐、吞咽困难进行性加重、预后差；反胃朝食暮吐、暮食朝吐，食尚可下。","大纲依据":"第七章【难点】噎膈与反胃的预后判断","等级":"■"}},{"id":"df:外感发热 ／ 内伤发热","label":"外感发热 ／ 内伤发热","type":"diff","src":"p026.html","meta":{"一分判据":"起病与病程、有无恶寒表证、热势高低与起伏：外感多起病急、伴表证、热势高；内伤多低热缠绵、反复发作、伴脏腑虚损或气郁血瘀。","大纲依据":"第十章【掌握】外感发热与内伤发热的鉴别","等级":"■"}},{"id":"df:外感咳嗽 ／ 内伤咳嗽","label":"外感咳嗽 ／ 内伤咳嗽","type":"diff","src":"p026.html","meta":{"一分判据":"看起病与病程、有无表证、痰的性状与诱因：新起、伴表证、病程短属外感；反复发作、病程长、脏气受损属内伤。","大纲依据":"第四章【掌握】外感与内伤咳嗽的辨证区分","等级":"■"}},{"id":"df:外感头痛 ／ 内伤头痛","label":"外感头痛 ／ 内伤头痛","type":"diff","src":"p026.html","meta":{"一分判据":"看起病缓急、病程长短、有无表证与诱因；外感多兼风寒湿热之象，内伤多伴脏腑气血亏虚或痰瘀。","大纲依据":"第六章【掌握】外感头痛与内伤头痛的鉴别","等级":"■"}},{"id":"df:泄泻 ／ 痢疾","label":"泄泻 ／ 痢疾","type":"diff","src":"p026.html","meta":{"一分判据":"泄泻大便稀溏或水样、无脓血、无里急后重；痢疾便下脓血、腹痛、里急后重。","大纲依据":"第七章【掌握】泄泻与痢疾的鉴别要点","等级":"■"}},{"id":"df:淋证 ／ 尿浊","label":"淋证 ／ 尿浊","type":"diff","src":"p026.html","meta":{"一分判据":"尿浊小便混浊如米泔，而尿道无涩痛。","大纲依据":"第九章【掌握】淋证与尿浊的鉴别","等级":"■"}},{"id":"df:淋证 ／ 癃闭","label":"淋证 ／ 癃闭","type":"diff","src":"p026.html","meta":{"一分判据":"淋证小便频数涩痛、量少而通；癃闭小便点滴不出或闭塞不通，尿道不痛。","大纲依据":"第九章【掌握】淋证与癃闭的鉴别要点","等级":"■"}},{"id":"df:痉证 ／ 痫证／厥证／中风","label":"痉证 ／ 痫证／厥证／中风","type":"diff","src":"p026.html","meta":{"一分判据":"痉以项背强急、四肢抽搐、甚至角弓反张为主症；痫反复发作、发时口中怪叫、移时自醒；厥为突然昏倒、不省人事、移时苏醒；中风见半身不遂、口舌歪斜。","大纲依据":"第十一章【重点】痉证与痫证／厥证／中风的鉴别","等级":"■"}},{"id":"df:痹证 ／ 痿证","label":"痹证 ／ 痿证","type":"diff","src":"p026.html","meta":{"一分判据":"痹以疼痛、重着、屈伸不利为主，肢体尚能活动；痿以软弱无力、肌肉萎缩为主，肢体不痛。","大纲依据":"第十一章【掌握】痹证与痿证的鉴别","等级":"■"}},{"id":"df:积聚 ／ 鼓胀","label":"积聚 ／ 鼓胀","type":"diff","src":"p026.html","meta":{"一分判据":"积聚是腹内结块，积属脏、聚属腑，块物为主；鼓胀是腹胀大如鼓、青筋暴露、皮色苍黄，胀水为主。","大纲依据":"第八章【重点】积聚与鼓胀的鉴别","等级":"■"}},{"id":"df:肺痨 ／ 虚劳","label":"肺痨 ／ 虚劳","type":"diff","src":"p026.html","meta":{"一分判据":"肺痨病位在肺、有痨虫传染之因，见咳嗽、咯血、潮热、盗汗；虚劳是多种虚损的总称，不以肺系主症为纲。","大纲依据":"第四章【熟悉】肺痨与虚劳的鉴别","等级":"▲"}},{"id":"df:肺胀 ／ 喘证","label":"肺胀 ／ 喘证","type":"diff","src":"p026.html","meta":{"一分判据":"肺胀是喘咳日久、胸中胀满、本虚标实；喘证以气息困难为主，不必有胸膺胀满。","大纲依据":"第四章【掌握】肺胀与喘证的鉴别要点","等级":"■"}},{"id":"df:胃痛 ／ 胃痞","label":"胃痛 ／ 胃痞","type":"diff","src":"p026.html","meta":{"一分判据":"以疼痛为主还是以痞塞胀满、触之无形、按之柔软为主。","大纲依据":"第七章【掌握】胃痛与胃痞的鉴别要点","等级":"■"}},{"id":"df:胸痹 ／ 心悸","label":"胸痹 ／ 心悸","type":"diff","src":"p026.html","meta":{"一分判据":"主症落在胸膺疼痛，还是心中悸动不安、不能自主。","大纲依据":"第五章【掌握】胸痹与心悸的鉴别","等级":"■"}},{"id":"df:胸痹 ／ 真心痛","label":"胸痹 ／ 真心痛","type":"diff","src":"p026.html","meta":{"一分判据":"胸痹闷痛为主、可缓解；真心痛剧痛持续不解、伴汗出肢冷，属危候，须即刻急救与转诊。","大纲依据":"第五章【掌握】胸痹危象（真心痛）识别与急救转诊原则","等级":"■"}},{"id":"df:腰痛 ／ 肾虚／淋证／妇科腰痛","label":"腰痛 ／ 肾虚／淋证／妇科腰痛","type":"diff","src":"p026.html","meta":{"一分判据":"看伴随症：腰膝酸软、劳则加重属肾虚；尿频尿急涩痛属淋证；伴经带异常属妇科。","大纲依据":"第十一章【掌握】腰痛与肾虚／淋证／妇科病所致腰痛的鉴别","等级":"■"}},{"id":"df:虚劳 ／ 一般虚证","label":"虚劳 ／ 一般虚证","type":"diff","src":"p026.html","meta":{"一分判据":"虚劳是多个脏腑气血阴阳久虚成损、病程长、病情重；一般虚证病程短、损及单一脏腑。","大纲依据":"第十章【掌握】虚劳与一般虚证的鉴别","等级":"▲"}},{"id":"df:闭证 ／ 脱证","label":"闭证 ／ 脱证","type":"diff","src":"p026.html","meta":{"一分判据":"闭证牙关紧闭、两手握固、二便闭塞、面赤气粗；脱证目合口开、手撒肢冷、二便自遗、脉微欲绝。","大纲依据":"第六章【掌握】闭证与脱证的判别及转诊原则","等级":"■"}},{"id":"df:阳水 ／ 阴水","label":"阳水 ／ 阴水","type":"diff","src":"p026.html","meta":{"一分判据":"阳水起病急、属表属实、多从眼睑头面上半身起；阴水起病缓、属里属虚、多从下肢起、反复难愈。","大纲依据":"第九章【掌握】阳水与阴水的鉴别要点","等级":"■"}},{"id":"df:阳黄 ／ 阴黄","label":"阳黄 ／ 阴黄","type":"diff","src":"p026.html","meta":{"一分判据":"黄色鲜明如橘、伴湿热之象为阳黄；黄色晦暗如烟熏、伴寒湿之象为阴黄；发病急骤、黄色如金、神昏出血者为急黄。","大纲依据":"第八章【掌握】阳黄与阴黄、急黄与阴黄的鉴别","等级":"■"}},{"id":"df:黄疸 ／ 萎黄","label":"黄疸 ／ 萎黄","type":"diff","src":"p026.html","meta":{"一分判据":"黄疸目睛发黄、小便黄；萎黄两目不黄，为气血不足之面色萎黄。","大纲依据":"第八章【掌握】黄疸与萎黄的鉴别","等级":"■"}},{"id":"g:g0","label":"卷首 · 怎么用这一站","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g1","label":"上篇 总论（第一至三章）","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g2","label":"下篇 各论（第四至十一章）","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g3","label":"学时 · 实践 · 考核","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g4","label":"对照 · 缺口 · 版本","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g5","label":"自测与鉴别","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"gap:Graves 病","label":"Graves 病","type":"gap","src":"p023.html","meta":{"标注要求":"同上；甲状腺炎、甲减按瘿病辨证延伸","类别":"延伸西医病种"}},{"id":"gap:IgA 肾病","label":"IgA 肾病","type":"gap","src":"p023.html","meta":{"补足方式":"肾专科 ＋ 现代检验指标"}},{"id":"gap:中草药相关肾损伤","label":"中草药相关肾损伤","type":"gap","src":"p023.html","meta":{"补足方式":"肾专科 ＋ 现代检验指标"}},{"id":"gap:代谢综合征","label":"代谢综合征","type":"gap","src":"p023.html","meta":{"标注要求":"同上","类别":"延伸西医病种"}},{"id":"gap:克罗恩病","label":"克罗恩病","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 跟师"}},{"id":"gap:冠状动脉微血管病","label":"冠状动脉微血管病","type":"gap","src":"p023.html","meta":{"标注要求":"讲义与命题须标“非教材独立病证”","类别":"延伸西医病种"}},{"id":"gap:外周动脉硬化","label":"外周动脉硬化","type":"gap","src":"p023.html","meta":{"标注要求":"讲义与命题须标“非教材独立病证”","类别":"延伸西医病种"}},{"id":"gap:失眠","label":"失眠","type":"gap","src":"p023.html","meta":{"标注要求":"同上","类别":"延伸西医病种"}},{"id":"gap:帕金森病（参照颤证）","label":"帕金森病（参照颤证）","type":"gap","src":"p023.html","meta":{"补足方式":"专科补足 ＋ 跟师"}},{"id":"gap:干燥综合征","label":"干燥综合征","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 临床带教（跨学科难点）"}},{"id":"gap:心脏瓣膜病","label":"心脏瓣膜病","type":"gap","src":"p023.html","meta":{"标注要求":"讲义与命题须标“非教材独立病证”","类别":"延伸西医病种"}},{"id":"gap:慢加急性肝衰竭","label":"慢加急性肝衰竭","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 跟师"}},{"id":"gap:抑郁","label":"抑郁","type":"gap","src":"p023.html","meta":{"标注要求":"同上","类别":"延伸西医病种"}},{"id":"gap:抗磷脂综合征","label":"抗磷脂综合征","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 临床带教（跨学科难点）"}},{"id":"gap:支气管扩张症","label":"支气管扩张症","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 跟师"}},{"id":"gap:新型冠状病毒感染重型／危重型","label":"新型冠状病毒感染重型／危重型","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 跟师"}},{"id":"gap:焦虑","label":"焦虑","type":"gap","src":"p023.html","meta":{"标注要求":"同上","类别":"延伸西医病种"}},{"id":"gap:甲亢","label":"甲亢","type":"gap","src":"p023.html","meta":{"标注要求":"同上；甲状腺炎、甲减按瘿病辨证延伸","类别":"延伸西医病种"}},{"id":"gap:甲状腺结节","label":"甲状腺结节","type":"gap","src":"p023.html","meta":{"标注要求":"同上；甲状腺炎、甲减按瘿病辨证延伸","类别":"延伸西医病种"}},{"id":"gap:白血病","label":"白血病","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 跟师带教"}},{"id":"gap:系统性红斑狼疮","label":"系统性红斑狼疮","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 临床带教（跨学科难点）"}},{"id":"gap:肝豆状核变性","label":"肝豆状核变性","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 跟师"}},{"id":"gap:肥胖症","label":"肥胖症","type":"gap","src":"p023.html","meta":{"标注要求":"同上","类别":"延伸西医病种"}},{"id":"gap:胆石症","label":"胆石症","type":"gap","src":"p023.html","meta":{"标注要求":"同上","类别":"延伸西医病种"}},{"id":"gap:膜性肾病","label":"膜性肾病","type":"gap","src":"p023.html","meta":{"补足方式":"肾专科 ＋ 现代检验指标"}},{"id":"gap:重症肌无力（参照痿证）","label":"重症肌无力（参照痿证）","type":"gap","src":"p023.html","meta":{"补足方式":"专科补足 ＋ 跟师"}},{"id":"gap:间质性肺疾病","label":"间质性肺疾病","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 跟师"}},{"id":"gap:骨髓增生异常综合征","label":"骨髓增生异常综合征","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 跟师带教"}},{"id":"gap:骨髓移植并发症","label":"骨髓移植并发症","type":"gap","src":"p023.html","meta":{"补足方式":"专科讲义 ＋ 跟师带教"}},{"id":"lv:了解","label":"了解","type":"level","src":"index.html","meta":{"类别":"大纲掌握层级"}},{"id":"lv:掌握","label":"掌握","type":"level","src":"index.html","meta":{"类别":"大纲掌握层级"}},{"id":"lv:熟悉","label":"熟悉","type":"level","src":"index.html","meta":{"类别":"大纲掌握层级"}},{"id":"p:index.html","label":"封面 · 全书导览","type":"page","src":"index.html","meta":{"分组":"卷首 · 怎么用这一站"}},{"id":"p:p002.html","label":"这一站的结构与读法","type":"page","src":"p002.html","meta":{"分组":"卷首 · 怎么用这一站"}},{"id":"p:p003.html","label":"学时地图：112 学时怎么分","type":"page","src":"p003.html","meta":{"分组":"卷首 · 怎么用这一站"}},{"id":"p:p004.html","label":"六周走读：建议排布","type":"page","src":"p004.html","meta":{"分组":"卷首 · 怎么用这一站"}},{"id":"p:p005.html","label":"口径与红线","type":"page","src":"p005.html","meta":{"分组":"卷首 · 怎么用这一站"}},{"id":"p:p006.html","label":"编首 · 上篇 总论","type":"page","src":"p006.html","meta":{"分组":"上篇 总论（第一至三章）"}},{"id":"p:p007.html","label":"第一章 导言","type":"page","src":"p007.html","meta":{"分组":"上篇 总论（第一至三章）"}},{"id":"p:p008.html","label":"第二章 中医内科疾病辨证论治思路与原则","type":"page","src":"p008.html","meta":{"分组":"上篇 总论（第一至三章）"}},{"id":"p:p009.html","label":"第三章 中医内科疾病辨证论治概要","type":"page","src":"p009.html","meta":{"分组":"上篇 总论（第一至三章）"}},{"id":"p:p010.html","label":"编首 · 下篇 各论","type":"page","src":"p010.html","meta":{"分组":"下篇 各论（第四至十一章）"}},{"id":"p:p011.html","label":"第四章 肺系病证","type":"page","src":"p011.html","meta":{"分组":"下篇 各论（第四至十一章）"}},{"id":"p:p012.html","label":"第五章 心系病证","type":"page","src":"p012.html","meta":{"分组":"下篇 各论（第四至十一章）"}},{"id":"p:p013.html","label":"第六章 脑系病证","type":"page","src":"p013.html","meta":{"分组":"下篇 各论（第四至十一章）"}},{"id":"p:p014.html","label":"第七章 脾胃系病证","type":"page","src":"p014.html","meta":{"分组":"下篇 各论（第四至十一章）"}},{"id":"p:p015.html","label":"第八章 肝胆系病证","type":"page","src":"p015.html","meta":{"分组":"下篇 各论（第四至十一章）"}},{"id":"p:p016.html","label":"第九章 肾系病证","type":"page","src":"p016.html","meta":{"分组":"下篇 各论（第四至十一章）"}},{"id":"p:p017.html","label":"第十章 气血津液病证","type":"page","src":"p017.html","meta":{"分组":"下篇 各论（第四至十一章）"}},{"id":"p:p018.html","label":"第十一章 肢体经络病证","type":"page","src":"p018.html","meta":{"分组":"下篇 各论（第四至十一章）"}},{"id":"p:p019.html","label":"学时分配总表（原表）","type":"page","src":"p019.html","meta":{"分组":"学时 · 实践 · 考核"}},{"id":"p:p020.html","label":"实践（实训）教学大纲","type":"page","src":"p020.html","meta":{"分组":"学时 · 实践 · 考核"}},{"id":"p:p021.html","label":"考核方式与题型","type":"page","src":"p021.html","meta":{"分组":"学时 · 实践 · 考核"}},{"id":"p:p022.html","label":"国家大纲 76 病种段对照","type":"page","src":"p022.html","meta":{"分组":"对照 · 缺口 · 版本"}},{"id":"p:p023.html","label":"覆盖缺口与补足路径","type":"page","src":"p023.html","meta":{"分组":"对照 · 缺口 · 版本"}},{"id":"p:p024.html","label":"版本边界与参考书目","type":"page","src":"p024.html","meta":{"分组":"对照 · 缺口 · 版本"}},{"id":"p:p025.html","label":"30 个自测问（按章）","type":"page","src":"p025.html","meta":{"分组":"自测与鉴别"}},{"id":"p:p026.html","label":"类证鉴别一览（24 组）","type":"page","src":"p026.html","meta":{"分组":"自测与鉴别"}},{"id":"pr:1","label":"中医内科四诊与病历书写","type":"practice","src":"p020.html","meta":{"内容提要":"以真实或规范化模拟病案完成四诊采集、中医诊断、证候分析与病历书写","学时":"8"}},{"id":"pr:2","label":"肺系与心脑系病案讨论","type":"practice","src":"p020.html","meta":{"内容提要":"感冒、咳嗽、哮病、喘证、心悸、胸痹、中风等病案的辨证与类证鉴别","学时":"10"}},{"id":"pr:3","label":"脾胃、肝胆、肾系病案讨论","type":"practice","src":"p020.html","meta":{"内容提要":"胃痛、泄泻、痢疾、黄疸、水肿、淋证等病案的辨证与治法方药拟议","学时":"10"}},{"id":"pr:4","label":"气血津液与肢体经络综合讨论","type":"practice","src":"p020.html","meta":{"内容提要":"血证、消渴、虚劳、痹证、腰痛等病案及常用中成药辨证选用、禁忌辨析","学时":"8"}},{"id":"pr:合计","label":"—","type":"practice","src":"p020.html","meta":{"内容提要":"—","学时":"36"}},{"id":"q:q1","label":"Q1 · 中医内科学为什么被称作“基础理论联系临床各科的桥梁”？它的范围按哪三","type":"qa","src":"p025.html#q1","meta":{"问题":"中医内科学为什么被称作“基础理论联系临床各科的桥梁”？它的范围按哪三条线分类？","所属章节":"第一章 导言"}},{"id":"q:q10","label":"Q10 · 胸痹“本虚标实”具体指什么？真心痛的识别线与转诊界线在哪？","type":"qa","src":"p025.html#q10","meta":{"问题":"胸痹“本虚标实”具体指什么？真心痛的识别线与转诊界线在哪？","所属章节":"第五章 心系病证"}},{"id":"q:q11","label":"Q11 · 心悸与不寐为何常并见？辨证上如何分主次？","type":"qa","src":"p025.html#q11","meta":{"问题":"心悸与不寐为何常并见？辨证上如何分主次？","所属章节":"第五章 心系病证"}},{"id":"q:q12","label":"Q12 · 心衰的水湿潴留与呼吸困难到什么程度，已不属于门诊处理范围？","type":"qa","src":"p025.html#q12","meta":{"问题":"心衰的水湿潴留与呼吸困难到什么程度，已不属于门诊处理范围？","所属章节":"第五章 心系病证"}},{"id":"q:q13","label":"Q13 · 中经络与中脏腑、闭证与脱证，各按什么判？","type":"qa","src":"p025.html#q13","meta":{"问题":"中经络与中脏腑、闭证与脱证，各按什么判？","所属章节":"第六章 脑系病证"}},{"id":"q:q14","label":"Q14 · 外感头痛与内伤头痛的辨治分界？","type":"qa","src":"p025.html#q14","meta":{"问题":"外感头痛与内伤头痛的辨治分界？","所属章节":"第六章 脑系病证"}},{"id":"q:q15","label":"Q15 · 痫证、癫狂、痴呆三者的鉴别要点各是什么？","type":"qa","src":"p025.html#q15","meta":{"问题":"痫证、癫狂、痴呆三者的鉴别要点各是什么？","所属章节":"第六章 脑系病证"}},{"id":"q:q16","label":"Q16 · 胃痛与胃痞都以胃脘不适为主诉，靠什么分开？","type":"qa","src":"p025.html#q16","meta":{"问题":"胃痛与胃痞都以胃脘不适为主诉，靠什么分开？","所属章节":"第七章 脾胃系病证"}},{"id":"q:q17","label":"Q17 · 泄泻与痢疾在病位、病性、主症上各差在哪？","type":"qa","src":"p025.html#q17","meta":{"问题":"泄泻与痢疾在病位、病性、主症上各差在哪？","所属章节":"第七章 脾胃系病证"}},{"id":"q:q18","label":"Q18 · 噎膈与反胃的预后判断依据是什么？","type":"qa","src":"p025.html#q18","meta":{"问题":"噎膈与反胃的预后判断依据是什么？","所属章节":"第七章 脾胃系病证"}},{"id":"q:q19","label":"Q19 · 阳黄、阴黄、急黄如何分？黄疸与萎黄怎么鉴别？","type":"qa","src":"p025.html#q19","meta":{"问题":"阳黄、阴黄、急黄如何分？黄疸与萎黄怎么鉴别？","所属章节":"第八章 肝胆系病证"}},{"id":"q:q2","label":"Q2 · “病、证、症”三者各指什么？为什么强调“审证求机”而不是“对病套方”","type":"qa","src":"p025.html#q2","meta":{"问题":"“病、证、症”三者各指什么？为什么强调“审证求机”而不是“对病套方”？","所属章节":"第二章 中医内科疾病辨证论治思路与原则"}},{"id":"q:q20","label":"Q20 · 积聚与鼓胀同见腹中块物，界线在哪？","type":"qa","src":"p025.html#q20","meta":{"问题":"积聚与鼓胀同见腹中块物，界线在哪？","所属章节":"第八章 肝胆系病证"}},{"id":"q:q21","label":"Q21 · 鼓胀“气滞、血瘀、水停”并见时，治则如何排序？依据是什么？","type":"qa","src":"p025.html#q21","meta":{"问题":"鼓胀“气滞、血瘀、水停”并见时，治则如何排序？依据是什么？","所属章节":"第八章 肝胆系病证"}},{"id":"q:q22","label":"Q22 · “其本在肾、其标在肺、其制在脾”如何指导水肿辨治？阳水阴水怎么分？","type":"qa","src":"p025.html#q22","meta":{"问题":"“其本在肾、其标在肺、其制在脾”如何指导水肿辨治？阳水阴水怎么分？","所属章节":"第九章 肾系病证"}},{"id":"q:q23","label":"Q23 · 淋证诸淋（热、血、石、膏、气、劳）各自的辨证眼目是什么？","type":"qa","src":"p025.html#q23","meta":{"问题":"淋证诸淋（热、血、石、膏、气、劳）各自的辨证眼目是什么？","所属章节":"第九章 肾系病证"}},{"id":"q:q24","label":"Q24 · 淋证与癃闭、淋证与尿浊分别靠什么鉴别？","type":"qa","src":"p025.html#q24","meta":{"问题":"淋证与癃闭、淋证与尿浊分别靠什么鉴别？","所属章节":"第九章 肾系病证"}},{"id":"q:q25","label":"Q25 · 外感发热与内伤发热的鉴别要点？","type":"qa","src":"p025.html#q25","meta":{"问题":"外感发热与内伤发热的鉴别要点？","所属章节":"第十章 气血津液病证"}},{"id":"q:q26","label":"Q26 · 血证辨证为什么必须先辨部位、再辨寒热虚实？","type":"qa","src":"p025.html#q26","meta":{"问题":"血证辨证为什么必须先辨部位、再辨寒热虚实？","所属章节":"第十章 气血津液病证"}},{"id":"q:q27","label":"Q27 · 消渴上、中、下三消各对应哪些脏腑？治法主线是什么？","type":"qa","src":"p025.html#q27","meta":{"问题":"消渴上、中、下三消各对应哪些脏腑？治法主线是什么？","所属章节":"第十章 气血津液病证"}},{"id":"q:q28","label":"Q28 · 痹证与痿证的关键差别（痛与不痛、能不能用）是什么？","type":"qa","src":"p025.html#q28","meta":{"问题":"痹证与痿证的关键差别（痛与不痛、能不能用）是什么？","所属章节":"第十一章 肢体经络病证"}},{"id":"q:q29","label":"Q29 · “治痿独取阳明”的临床含义与适用边界？","type":"qa","src":"p025.html#q29","meta":{"问题":"“治痿独取阳明”的临床含义与适用边界？","所属章节":"第十一章 肢体经络病证"}},{"id":"q:q3","label":"Q3 · 各举三个“同病异治”、两个“异病同治”的内科例子，并说明判据落在哪一","type":"qa","src":"p025.html#q3","meta":{"问题":"各举三个“同病异治”、两个“异病同治”的内科例子，并说明判据落在哪一步。","所属章节":"第二章 中医内科疾病辨证论治思路与原则"}},{"id":"q:q30","label":"Q30 · 颤证与痹证、痉证在“动”的形态上如何区分？","type":"qa","src":"p025.html#q30","meta":{"问题":"颤证与痹证、痉证在“动”的形态上如何区分？","所属章节":"第十一章 肢体经络病证"}},{"id":"q:q4","label":"Q4 · 风、寒、暑、湿、燥、火六淫致病的病机特征各是什么？风与湿在病理上的关","type":"qa","src":"p025.html#q4","meta":{"问题":"风、寒、暑、湿、燥、火六淫致病的病机特征各是什么？风与湿在病理上的关键差别在哪？","所属章节":"第三章 中医内科疾病辨证论治概要"}},{"id":"q:q5","label":"Q5 · 六经、卫气营血、三焦辨证各自解决什么问题？为什么说它们不能替代脏腑辨","type":"qa","src":"p025.html#q5","meta":{"问题":"六经、卫气营血、三焦辨证各自解决什么问题？为什么说它们不能替代脏腑辨证？","所属章节":"第三章 中医内科疾病辨证论治概要"}},{"id":"q:q6","label":"Q6 · 哮病“宿痰伏肺”与喘证“气机升降失司”，在辨证上靠什么分开？","type":"qa","src":"p025.html#q6","meta":{"问题":"哮病“宿痰伏肺”与喘证“气机升降失司”，在辨证上靠什么分开？","所属章节":"第四章 肺系病证"}},{"id":"q:q7","label":"Q7 · 外感咳嗽与内伤咳嗽的分界在哪里？治法为何不同？","type":"qa","src":"p025.html#q7","meta":{"问题":"外感咳嗽与内伤咳嗽的分界在哪里？治法为何不同？","所属章节":"第四章 肺系病证"}},{"id":"q:q8","label":"Q8 · 肺胀“本虚标实”里的“本”与“标”各指什么？急性加重期先治哪一头？","type":"qa","src":"p025.html#q8","meta":{"问题":"肺胀“本虚标实”里的“本”与“标”各指什么？急性加重期先治哪一头？","所属章节":"第四章 肺系病证"}},{"id":"q:q9","label":"Q9 · 肺痈与肺痨同见咳嗽，靠哪三条线索分开？","type":"qa","src":"p025.html#q9","meta":{"问题":"肺痈与肺痨同见咳嗽，靠哪三条线索分开？","所属章节":"第四章 肺系病证"}},{"id":"sys:内分泌疾病（8）","label":"内分泌疾病（8）","type":"system","src":"p022.html","meta":{"覆盖判断":"主体覆盖","补足路径":"甲状腺炎、甲减、代谢综合征须按瘿病／消渴／肥胖辨证延伸"}},{"id":"sys:呼吸系统","label":"呼吸系统","type":"system","src":"p023.html","meta":{}},{"id":"sys:呼吸系统疾病（11）","label":"呼吸系统疾病（11）","type":"system","src":"p022.html","meta":{"覆盖判断":"主体覆盖","补足路径":"间质性肺疾病、支气管扩张症、重型／危重型新冠感染须另配专科讲义与跟师补足"}},{"id":"sys:心血管系统疾病（11）","label":"心血管系统疾病（11）","type":"system","src":"p022.html","meta":{"覆盖判断":"主体覆盖","补足路径":"瓣膜病、外周动脉硬化、冠脉微血管病按心悸／胸痹辨证思路延伸， 须标明非教材独立病证"}},{"id":"sys:泌尿系统","label":"泌尿系统","type":"system","src":"p023.html","meta":{}},{"id":"sys:泌尿系统疾病（9）","label":"泌尿系统疾病（9）","type":"system","src":"p022.html","meta":{"覆盖判断":"主体覆盖","补足路径":"IgA 肾病、膜性肾病、中草药相关肾损伤须结合肾专科与现代检验指标补足"}},{"id":"sys:消化系统","label":"消化系统","type":"system","src":"p023.html","meta":{}},{"id":"sys:消化系统疾病（13）","label":"消化系统疾病（13）","type":"system","src":"p022.html","meta":{"覆盖判断":"主体覆盖","补足路径":"克罗恩病、肝豆状核变性、慢加急性肝衰竭须结合专科内容补足"}},{"id":"sys:神经系统","label":"神经系统","type":"system","src":"p023.html","meta":{}},{"id":"sys:神经系统疾病（11）","label":"神经系统疾病（11）","type":"system","src":"p022.html","meta":{"覆盖判断":"主体覆盖","补足路径":"重症肌无力、帕金森病分别参照痿证、颤证辨证，须专科补足"}},{"id":"sys:血液系统","label":"血液系统","type":"system","src":"p023.html","meta":{}},{"id":"sys:血液系统疾病（6）","label":"血液系统疾病（6）","type":"system","src":"p022.html","meta":{"覆盖判断":"部分覆盖","补足路径":"骨髓移植并发症、骨髓增生异常综合征、白血病须专科与跟师带教补足"}},{"id":"sys:风湿免疫病（7）","label":"风湿免疫病（7）","type":"system","src":"p022.html","meta":{"覆盖判断":"部分覆盖","补足路径":"系统性红斑狼疮、抗磷脂综合征、干燥综合征属跨学科难点，须另配专科讲义与临床带教"}},{"id":"sys:风湿免疫系统","label":"风湿免疫系统","type":"system","src":"p023.html","meta":{}}],"edges":[{"s":"g:g0","t":"p:index.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g0","t":"p:p002.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"p:index.html","t":"p:p002.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g0","t":"p:p003.html","rel":"包含页","src":"p002.html","views":["nav"]},{"s":"p:p002.html","t":"p:p003.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g0","t":"p:p004.html","rel":"包含页","src":"p003.html","views":["nav"]},{"s":"p:p003.html","t":"p:p004.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g0","t":"p:p005.html","rel":"包含页","src":"p004.html","views":["nav"]},{"s":"p:p004.html","t":"p:p005.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g1","t":"p:p006.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g1","t":"p:p007.html","rel":"包含页","src":"p006.html","views":["nav"]},{"s":"p:p006.html","t":"p:p007.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g1","t":"p:p008.html","rel":"包含页","src":"p007.html","views":["nav"]},{"s":"p:p007.html","t":"p:p008.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g1","t":"p:p009.html","rel":"包含页","src":"p008.html","views":["nav"]},{"s":"p:p008.html","t":"p:p009.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p010.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p011.html","rel":"包含页","src":"p010.html","views":["nav"]},{"s":"p:p010.html","t":"p:p011.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p012.html","rel":"包含页","src":"p011.html","views":["nav"]},{"s":"p:p011.html","t":"p:p012.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p013.html","rel":"包含页","src":"p012.html","views":["nav"]},{"s":"p:p012.html","t":"p:p013.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p014.html","rel":"包含页","src":"p013.html","views":["nav"]},{"s":"p:p013.html","t":"p:p014.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p015.html","rel":"包含页","src":"p014.html","views":["nav"]},{"s":"p:p014.html","t":"p:p015.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p016.html","rel":"包含页","src":"p015.html","views":["nav"]},{"s":"p:p015.html","t":"p:p016.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p017.html","rel":"包含页","src":"p016.html","views":["nav"]},{"s":"p:p016.html","t":"p:p017.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p018.html","rel":"包含页","src":"p017.html","views":["nav"]},{"s":"p:p017.html","t":"p:p018.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p019.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p020.html","rel":"包含页","src":"p019.html","views":["nav"]},{"s":"p:p019.html","t":"p:p020.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p021.html","rel":"包含页","src":"p020.html","views":["nav"]},{"s":"p:p020.html","t":"p:p021.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p022.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p023.html","rel":"包含页","src":"p022.html","views":["nav"]},{"s":"p:p022.html","t":"p:p023.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p024.html","rel":"包含页","src":"p023.html","views":["nav"]},{"s":"p:p023.html","t":"p:p024.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g5","t":"p:p025.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g5","t":"p:p026.html","rel":"包含页","src":"p025.html","views":["nav"]},{"s":"p:p025.html","t":"p:p026.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"sys:呼吸系统疾病（11）","t":"ch:第四章 肺系病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:心血管系统疾病（11）","t":"ch:第五章 心系病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:消化系统疾病（13）","t":"ch:第七章 脾胃系病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:消化系统疾病（13）","t":"ch:第八章 肝胆系病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:风湿免疫病（7）","t":"ch:第十一章 肢体经络病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:风湿免疫病（7）","t":"ch:第十章 气血津液病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:神经系统疾病（11）","t":"ch:第六章 脑系病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:神经系统疾病（11）","t":"ch:第五章 心系病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:神经系统疾病（11）","t":"ch:第十章 气血津液病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:神经系统疾病（11）","t":"ch:第十一章 肢体经络病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:内分泌疾病（8）","t":"ch:第十章 气血津液病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:内分泌疾病（8）","t":"ch:第八章 肝胆系病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:血液系统疾病（6）","t":"ch:第十章 气血津液病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:泌尿系统疾病（9）","t":"ch:第九章 肾系病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"sys:泌尿系统疾病（9）","t":"ch:第十章 气血津液病证","rel":"系统对应章节","src":"p022.html","views":["main","mapping"]},{"s":"ch:第四章 肺系病证","t":"d:感冒","rel":"所属章节","src":"p011.html","views":["disease"]},{"s":"lv:掌握","t":"d:感冒","rel":"层级要求","src":"p011.html","views":["level"]},{"s":"ch:第四章 肺系病证","t":"d:咳嗽","rel":"所属章节","src":"p011.html","views":["disease"]},{"s":"lv:掌握","t":"d:咳嗽","rel":"层级要求","src":"p011.html","views":["level"]},{"s":"ch:第四章 肺系病证","t":"d:哮病","rel":"所属章节","src":"p011.html","views":["disease"]},{"s":"lv:掌握","t":"d:哮病","rel":"层级要求","src":"p011.html","views":["level"]},{"s":"ch:第四章 肺系病证","t":"d:喘证","rel":"所属章节","src":"p011.html","views":["disease"]},{"s":"lv:掌握","t":"d:喘证","rel":"层级要求","src":"p011.html","views":["level"]},{"s":"ch:第四章 肺系病证","t":"d:肺胀","rel":"所属章节","src":"p011.html","views":["disease"]},{"s":"lv:掌握","t":"d:肺胀","rel":"层级要求","src":"p011.html","views":["level"]},{"s":"ch:第四章 肺系病证","t":"d:肺痈","rel":"所属章节","src":"p011.html","views":["disease"]},{"s":"lv:熟悉","t":"d:肺痈","rel":"层级要求","src":"p011.html","views":["level"]},{"s":"ch:第四章 肺系病证","t":"d:肺痨","rel":"所属章节","src":"p011.html","views":["disease"]},{"s":"lv:熟悉","t":"d:肺痨","rel":"层级要求","src":"p011.html","views":["level"]},{"s":"ch:第四章 肺系病证","t":"d:肺痿","rel":"所属章节","src":"p011.html","views":["disease"]},{"s":"lv:了解","t":"d:肺痿","rel":"层级要求","src":"p011.html","views":["level"]},{"s":"ch:第五章 心系病证","t":"d:心悸","rel":"所属章节","src":"p012.html","views":["disease"]},{"s":"lv:掌握","t":"d:心悸","rel":"层级要求","src":"p012.html","views":["level"]},{"s":"ch:第五章 心系病证","t":"d:胸痹","rel":"所属章节","src":"p012.html","views":["disease"]},{"s":"lv:掌握","t":"d:胸痹","rel":"层级要求","src":"p012.html","views":["level"]},{"s":"ch:第五章 心系病证","t":"d:心衰","rel":"所属章节","src":"p012.html","views":["disease"]},{"s":"lv:掌握","t":"d:心衰","rel":"层级要求","src":"p012.html","views":["level"]},{"s":"ch:第五章 心系病证","t":"d:不寐","rel":"所属章节","src":"p012.html","views":["disease"]},{"s":"lv:掌握","t":"d:不寐","rel":"层级要求","src":"p012.html","views":["level"]},{"s":"ch:第五章 心系病证","t":"d:多寐","rel":"所属章节","src":"p012.html","views":["disease"]},{"s":"ch:第六章 脑系病证","t":"d:头痛","rel":"所属章节","src":"p013.html","views":["disease"]},{"s":"lv:掌握","t":"d:头痛","rel":"层级要求","src":"p013.html","views":["level"]},{"s":"ch:第六章 脑系病证","t":"d:眩晕","rel":"所属章节","src":"p013.html","views":["disease"]},{"s":"lv:掌握","t":"d:眩晕","rel":"层级要求","src":"p013.html","views":["level"]},{"s":"ch:第六章 脑系病证","t":"d:中风","rel":"所属章节","src":"p013.html","views":["disease"]},{"s":"lv:掌握","t":"d:中风","rel":"层级要求","src":"p013.html","views":["level"]},{"s":"ch:第六章 脑系病证","t":"d:痴呆","rel":"所属章节","src":"p013.html","views":["disease"]},{"s":"lv:掌握","t":"d:痴呆","rel":"层级要求","src":"p013.html","views":["level"]},{"s":"ch:第六章 脑系病证","t":"d:癫狂","rel":"所属章节","src":"p013.html","views":["disease"]},{"s":"lv:熟悉","t":"d:癫狂","rel":"层级要求","src":"p013.html","views":["level"]},{"s":"ch:第六章 脑系病证","t":"d:痫证","rel":"所属章节","src":"p013.html","views":["disease"]},{"s":"lv:熟悉","t":"d:痫证","rel":"层级要求","src":"p013.html","views":["level"]},{"s":"ch:第七章 脾胃系病证","t":"d:胃痛","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"lv:掌握","t":"d:胃痛","rel":"层级要求","src":"p014.html","views":["level"]},{"s":"ch:第七章 脾胃系病证","t":"d:胃痞","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"lv:掌握","t":"d:胃痞","rel":"层级要求","src":"p014.html","views":["level"]},{"s":"ch:第七章 脾胃系病证","t":"d:呕吐","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"lv:掌握","t":"d:呕吐","rel":"层级要求","src":"p014.html","views":["level"]},{"s":"ch:第七章 脾胃系病证","t":"d:腹痛","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"lv:掌握","t":"d:腹痛","rel":"层级要求","src":"p014.html","views":["level"]},{"s":"ch:第七章 脾胃系病证","t":"d:泄泻","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"lv:掌握","t":"d:泄泻","rel":"层级要求","src":"p014.html","views":["level"]},{"s":"ch:第七章 脾胃系病证","t":"d:痢疾","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"lv:掌握","t":"d:痢疾","rel":"层级要求","src":"p014.html","views":["level"]},{"s":"ch:第七章 脾胃系病证","t":"d:便秘","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"lv:掌握","t":"d:便秘","rel":"层级要求","src":"p014.html","views":["level"]},{"s":"ch:第七章 脾胃系病证","t":"d:噎膈","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"lv:熟悉","t":"d:噎膈","rel":"层级要求","src":"p014.html","views":["level"]},{"s":"ch:第七章 脾胃系病证","t":"d:呃逆","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"lv:熟悉","t":"d:呃逆","rel":"层级要求","src":"p014.html","views":["level"]},{"s":"ch:第七章 脾胃系病证","t":"d:吐酸","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"ch:第七章 脾胃系病证","t":"d:嘈杂","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"ch:第七章 脾胃系病证","t":"d:反胃","rel":"所属章节","src":"p014.html","views":["disease"]},{"s":"ch:第八章 肝胆系病证","t":"d:胁痛","rel":"所属章节","src":"p015.html","views":["disease"]},{"s":"lv:掌握","t":"d:胁痛","rel":"层级要求","src":"p015.html","views":["level"]},{"s":"ch:第八章 肝胆系病证","t":"d:黄疸","rel":"所属章节","src":"p015.html","views":["disease"]},{"s":"lv:掌握","t":"d:黄疸","rel":"层级要求","src":"p015.html","views":["level"]},{"s":"ch:第八章 肝胆系病证","t":"d:鼓胀","rel":"所属章节","src":"p015.html","views":["disease"]},{"s":"lv:掌握","t":"d:鼓胀","rel":"层级要求","src":"p015.html","views":["level"]},{"s":"ch:第八章 肝胆系病证","t":"d:积聚","rel":"所属章节","src":"p015.html","views":["disease"]},{"s":"lv:熟悉","t":"d:积聚","rel":"层级要求","src":"p015.html","views":["level"]},{"s":"ch:第八章 肝胆系病证","t":"d:瘿病","rel":"所属章节","src":"p015.html","views":["disease"]},{"s":"lv:熟悉","t":"d:瘿病","rel":"层级要求","src":"p015.html","views":["level"]},{"s":"ch:第八章 肝胆系病证","t":"d:萎黄","rel":"所属章节","src":"p015.html","views":["disease"]},{"s":"ch:第八章 肝胆系病证","t":"d:疟疾","rel":"所属章节","src":"p015.html","views":["disease"]},{"s":"lv:了解","t":"d:疟疾","rel":"层级要求","src":"p015.html","views":["level"]},{"s":"ch:第九章 肾系病证","t":"d:水肿","rel":"所属章节","src":"p016.html","views":["disease"]},{"s":"lv:掌握","t":"d:水肿","rel":"层级要求","src":"p016.html","views":["level"]},{"s":"ch:第九章 肾系病证","t":"d:淋证","rel":"所属章节","src":"p016.html","views":["disease"]},{"s":"lv:掌握","t":"d:淋证","rel":"层级要求","src":"p016.html","views":["level"]},{"s":"ch:第九章 肾系病证","t":"d:癃闭","rel":"所属章节","src":"p016.html","views":["disease"]},{"s":"lv:掌握","t":"d:癃闭","rel":"层级要求","src":"p016.html","views":["level"]},{"s":"ch:第九章 肾系病证","t":"d:阳痿","rel":"所属章节","src":"p016.html","views":["disease"]},{"s":"lv:熟悉","t":"d:阳痿","rel":"层级要求","src":"p016.html","views":["level"]},{"s":"ch:第九章 肾系病证","t":"d:遗精","rel":"所属章节","src":"p016.html","views":["disease"]},{"s":"lv:熟悉","t":"d:遗精","rel":"层级要求","src":"p016.html","views":["level"]},{"s":"ch:第九章 肾系病证","t":"d:尿浊","rel":"所属章节","src":"p016.html","views":["disease"]},{"s":"ch:第九章 肾系病证","t":"d:关格","rel":"所属章节","src":"p016.html","views":["disease"]},{"s":"ch:第九章 肾系病证","t":"d:早泄","rel":"所属章节","src":"p016.html","views":["disease"]},{"s":"ch:第十章 气血津液病证","t":"d:郁证","rel":"所属章节","src":"p017.html","views":["disease"]},{"s":"lv:掌握","t":"d:郁证","rel":"层级要求","src":"p017.html","views":["level"]},{"s":"ch:第十章 气血津液病证","t":"d:血证","rel":"所属章节","src":"p017.html","views":["disease"]},{"s":"lv:掌握","t":"d:血证","rel":"层级要求","src":"p017.html","views":["level"]},{"s":"ch:第十章 气血津液病证","t":"d:痰饮","rel":"所属章节","src":"p017.html","views":["disease"]},{"s":"lv:掌握","t":"d:痰饮","rel":"层级要求","src":"p017.html","views":["level"]},{"s":"ch:第十章 气血津液病证","t":"d:消渴","rel":"所属章节","src":"p017.html","views":["disease"]},{"s":"lv:掌握","t":"d:消渴","rel":"层级要求","src":"p017.html","views":["level"]},{"s":"ch:第十章 气血津液病证","t":"d:内伤发热","rel":"所属章节","src":"p017.html","views":["disease"]},{"s":"lv:掌握","t":"d:内伤发热","rel":"层级要求","src":"p017.html","views":["level"]},{"s":"ch:第十章 气血津液病证","t":"d:虚劳","rel":"所属章节","src":"p017.html","views":["disease"]},{"s":"lv:掌握","t":"d:虚劳","rel":"层级要求","src":"p017.html","views":["level"]},{"s":"ch:第十章 气血津液病证","t":"d:汗证","rel":"所属章节","src":"p017.html","views":["disease"]},{"s":"lv:熟悉","t":"d:汗证","rel":"层级要求","src":"p017.html","views":["level"]},{"s":"ch:第十章 气血津液病证","t":"d:厥证","rel":"所属章节","src":"p017.html","views":["disease"]},{"s":"lv:熟悉","t":"d:厥证","rel":"层级要求","src":"p017.html","views":["level"]},{"s":"ch:第十章 气血津液病证","t":"d:肥胖","rel":"所属章节","src":"p017.html","views":["disease"]},{"s":"lv:熟悉","t":"d:肥胖","rel":"层级要求","src":"p017.html","views":["level"]},{"s":"ch:第十章 气血津液病证","t":"d:癌病","rel":"所属章节","src":"p017.html","views":["disease"]},{"s":"lv:熟悉","t":"d:癌病","rel":"层级要求","src":"p017.html","views":["level"]},{"s":"ch:第十一章 肢体经络病证","t":"d:痹证","rel":"所属章节","src":"p018.html","views":["disease"]},{"s":"lv:掌握","t":"d:痹证","rel":"层级要求","src":"p018.html","views":["level"]},{"s":"ch:第十一章 肢体经络病证","t":"d:腰痛","rel":"所属章节","src":"p018.html","views":["disease"]},{"s":"lv:掌握","t":"d:腰痛","rel":"层级要求","src":"p018.html","views":["level"]},{"s":"ch:第十一章 肢体经络病证","t":"d:颤证","rel":"所属章节","src":"p018.html","views":["disease"]},{"s":"lv:掌握","t":"d:颤证","rel":"层级要求","src":"p018.html","views":["level"]},{"s":"ch:第十一章 肢体经络病证","t":"d:痉证","rel":"所属章节","src":"p018.html","views":["disease"]},{"s":"lv:熟悉","t":"d:痉证","rel":"层级要求","src":"p018.html","views":["level"]},{"s":"ch:第十一章 肢体经络病证","t":"d:痿证","rel":"所属章节","src":"p018.html","views":["disease"]},{"s":"lv:熟悉","t":"d:痿证","rel":"层级要求","src":"p018.html","views":["level"]},{"s":"df:哮病 ／ 喘证","t":"d:哮病","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:哮病 ／ 喘证","t":"d:喘证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:肺胀 ／ 喘证","t":"d:肺胀","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:肺胀 ／ 喘证","t":"d:喘证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:外感咳嗽 ／ 内伤咳嗽","t":"d:外感咳嗽","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:外感咳嗽 ／ 内伤咳嗽","t":"d:内伤咳嗽","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:肺痨 ／ 虚劳","t":"d:肺痨","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:肺痨 ／ 虚劳","t":"d:虚劳","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:胸痹 ／ 真心痛","t":"d:胸痹","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:胸痹 ／ 真心痛","t":"d:真心痛","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:胸痹 ／ 心悸","t":"d:胸痹","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:胸痹 ／ 心悸","t":"d:心悸","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:中经络 ／ 中脏腑","t":"d:中经络","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:中经络 ／ 中脏腑","t":"d:中脏腑","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:闭证 ／ 脱证","t":"d:闭证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:闭证 ／ 脱证","t":"d:脱证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:外感头痛 ／ 内伤头痛","t":"d:外感头痛","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:外感头痛 ／ 内伤头痛","t":"d:内伤头痛","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:胃痛 ／ 胃痞","t":"d:胃痛","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:胃痛 ／ 胃痞","t":"d:胃痞","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:泄泻 ／ 痢疾","t":"d:泄泻","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:泄泻 ／ 痢疾","t":"d:痢疾","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:呃逆 ／ 呕吐","t":"d:呃逆","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:呃逆 ／ 呕吐","t":"d:呕吐","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:噎膈 ／ 反胃","t":"d:噎膈","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:噎膈 ／ 反胃","t":"d:反胃","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:阳黄 ／ 阴黄","t":"d:阳黄","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:阳黄 ／ 阴黄","t":"d:阴黄","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:黄疸 ／ 萎黄","t":"d:黄疸","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:黄疸 ／ 萎黄","t":"d:萎黄","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:积聚 ／ 鼓胀","t":"d:积聚","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:积聚 ／ 鼓胀","t":"d:鼓胀","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:阳水 ／ 阴水","t":"d:阳水","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:阳水 ／ 阴水","t":"d:阴水","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:淋证 ／ 癃闭","t":"d:淋证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:淋证 ／ 癃闭","t":"d:癃闭","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:淋证 ／ 尿浊","t":"d:淋证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:淋证 ／ 尿浊","t":"d:尿浊","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:外感发热 ／ 内伤发热","t":"d:外感发热","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:外感发热 ／ 内伤发热","t":"d:内伤发热","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:虚劳 ／ 一般虚证","t":"d:虚劳","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:虚劳 ／ 一般虚证","t":"d:一般虚证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:痹证 ／ 痿证","t":"d:痹证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:痹证 ／ 痿证","t":"d:痿证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:痉证 ／ 痫证／厥证／中风","t":"d:痉证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:痉证 ／ 痫证／厥证／中风","t":"d:痫证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:痉证 ／ 痫证／厥证／中风","t":"d:厥证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:痉证 ／ 痫证／厥证／中风","t":"d:中风","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:腰痛 ／ 肾虚／淋证／妇科腰痛","t":"d:腰痛","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:腰痛 ／ 肾虚／淋证／妇科腰痛","t":"d:肾虚","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:腰痛 ／ 肾虚／淋证／妇科腰痛","t":"d:淋证","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"df:腰痛 ／ 肾虚／淋证／妇科腰痛","t":"d:妇科腰痛","rel":"鉴别病证","src":"p026.html","views":["diff"]},{"s":"sys:呼吸系统","t":"gap:间质性肺疾病","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:呼吸系统","t":"gap:支气管扩张症","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:呼吸系统","t":"gap:新型冠状病毒感染重型／危重型","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:消化系统","t":"gap:克罗恩病","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:消化系统","t":"gap:肝豆状核变性","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:消化系统","t":"gap:慢加急性肝衰竭","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:风湿免疫系统","t":"gap:系统性红斑狼疮","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:风湿免疫系统","t":"gap:抗磷脂综合征","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:风湿免疫系统","t":"gap:干燥综合征","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:神经系统","t":"gap:重症肌无力（参照痿证）","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:神经系统","t":"gap:帕金森病（参照颤证）","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:血液系统","t":"gap:骨髓移植并发症","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:血液系统","t":"gap:骨髓增生异常综合征","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:血液系统","t":"gap:白血病","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:泌尿系统","t":"gap:IgA 肾病","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:泌尿系统","t":"gap:膜性肾病","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"sys:泌尿系统","t":"gap:中草药相关肾损伤","rel":"缺口病种","src":"p023.html","views":["mapping"]},{"s":"gap:心脏瓣膜病","t":"d:心悸","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:心脏瓣膜病","t":"d:胸痹","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:外周动脉硬化","t":"d:心悸","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:外周动脉硬化","t":"d:胸痹","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:冠状动脉微血管病","t":"d:心悸","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:冠状动脉微血管病","t":"d:胸痹","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:甲状腺结节","t":"d:瘿病","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:甲亢","t":"d:瘿病","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:Graves 病","t":"d:瘿病","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:胆石症","t":"d:胁痛","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:胆石症","t":"d:黄疸","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:代谢综合征","t":"d:消渴","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:代谢综合征","t":"d:肥胖","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:代谢综合征","t":"d:痰饮","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:肥胖症","t":"d:消渴","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:肥胖症","t":"d:肥胖","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:肥胖症","t":"d:痰饮","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:失眠","t":"d:不寐","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:失眠","t":"d:郁证","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:焦虑","t":"d:不寐","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:焦虑","t":"d:郁证","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:抑郁","t":"d:不寐","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"gap:抑郁","t":"d:郁证","rel":"延伸到的病证","src":"p023.html","views":["mapping"]},{"s":"ch:第一章 导言","t":"q:q1","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q1","t":"p:p007.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第二章 中医内科疾病辨证论治思路与原则","t":"q:q2","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q2","t":"p:p008.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第二章 中医内科疾病辨证论治思路与原则","t":"q:q3","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q3","t":"p:p008.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第三章 中医内科疾病辨证论治概要","t":"q:q4","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q4","t":"p:p009.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第三章 中医内科疾病辨证论治概要","t":"q:q5","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q5","t":"p:p009.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第四章 肺系病证","t":"q:q6","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q6","t":"p:p011.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第四章 肺系病证","t":"q:q7","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q7","t":"p:p011.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第四章 肺系病证","t":"q:q8","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q8","t":"p:p011.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第四章 肺系病证","t":"q:q9","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q9","t":"p:p011.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第五章 心系病证","t":"q:q10","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q10","t":"p:p012.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第五章 心系病证","t":"q:q11","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q11","t":"p:p012.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第五章 心系病证","t":"q:q12","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q12","t":"p:p012.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第六章 脑系病证","t":"q:q13","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q13","t":"p:p013.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第六章 脑系病证","t":"q:q14","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q14","t":"p:p013.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第六章 脑系病证","t":"q:q15","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q15","t":"p:p013.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第七章 脾胃系病证","t":"q:q16","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q16","t":"p:p014.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第七章 脾胃系病证","t":"q:q17","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q17","t":"p:p014.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第七章 脾胃系病证","t":"q:q18","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q18","t":"p:p014.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第八章 肝胆系病证","t":"q:q19","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q19","t":"p:p015.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第八章 肝胆系病证","t":"q:q20","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q20","t":"p:p015.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第八章 肝胆系病证","t":"q:q21","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q21","t":"p:p015.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第九章 肾系病证","t":"q:q22","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q22","t":"p:p016.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第九章 肾系病证","t":"q:q23","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q23","t":"p:p016.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第九章 肾系病证","t":"q:q24","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q24","t":"p:p016.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第十章 气血津液病证","t":"q:q25","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q25","t":"p:p017.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第十章 气血津液病证","t":"q:q26","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q26","t":"p:p017.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第十章 气血津液病证","t":"q:q27","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q27","t":"p:p017.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第十一章 肢体经络病证","t":"q:q28","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q28","t":"p:p018.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第十一章 肢体经络病证","t":"q:q29","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q29","t":"p:p018.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"ch:第十一章 肢体经络病证","t":"q:q30","rel":"所属自测章节","src":"p025.html","views":["qa"]},{"s":"q:q30","t":"p:p018.html","rel":"回查原页","src":"p025.html","views":["qa"]},{"s":"pr:1","t":"p:p020.html","rel":"实训出处","src":"p020.html","views":["qa"]},{"s":"pr:2","t":"p:p020.html","rel":"实训出处","src":"p020.html","views":["qa"]},{"s":"pr:3","t":"p:p020.html","rel":"实训出处","src":"p020.html","views":["qa"]},{"s":"pr:4","t":"p:p020.html","rel":"实训出处","src":"p020.html","views":["qa"]},{"s":"pr:合计","t":"p:p020.html","rel":"实训出处","src":"p020.html","views":["qa"]}],"views":{"nav":["g:g0","g:g1","g:g2","g:g3","g:g4","g:g5","p:index.html","p:p002.html","p:p003.html","p:p004.html","p:p005.html","p:p006.html","p:p007.html","p:p008.html","p:p009.html","p:p010.html","p:p011.html","p:p012.html","p:p013.html","p:p014.html","p:p015.html","p:p016.html","p:p017.html","p:p018.html","p:p019.html","p:p020.html","p:p021.html","p:p022.html","p:p023.html","p:p024.html","p:p025.html","p:p026.html"],"main":["ch:第七章 脾胃系病证","ch:第九章 肾系病证","ch:第五章 心系病证","ch:第八章 肝胆系病证","ch:第六章 脑系病证","ch:第十一章 肢体经络病证","ch:第十章 气血津液病证","ch:第四章 肺系病证","sys:内分泌疾病（8）","sys:呼吸系统疾病（11）","sys:心血管系统疾病（11）","sys:泌尿系统疾病（9）","sys:消化系统疾病（13）","sys:神经系统疾病（11）","sys:血液系统疾病（6）","sys:风湿免疫病（7）"],"mapping":["ch:下篇 各论：八系 61 病证全景","ch:第一章 导言","ch:第七章 脾胃系病证","ch:第三章 中医内科疾病辨证论治概要","ch:第九章 肾系病证","ch:第二章 中医内科疾病辨证论治思路与原则","ch:第五章 心系病证","ch:第八章 肝胆系病证","ch:第六章 脑系病证","ch:第十一章 肢体经络病证","ch:第十章 气血津液病证","ch:第四章 肺系病证","d:不寐","d:心悸","d:消渴","d:痰饮","d:瘿病","d:肥胖","d:胁痛","d:胸痹","d:郁证","d:黄疸","gap:Graves 病","gap:IgA 肾病","gap:中草药相关肾损伤","gap:代谢综合征","gap:克罗恩病","gap:冠状动脉微血管病","gap:外周动脉硬化","gap:失眠","gap:帕金森病（参照颤证）","gap:干燥综合征","gap:心脏瓣膜病","gap:慢加急性肝衰竭","gap:抑郁","gap:抗磷脂综合征","gap:支气管扩张症","gap:新型冠状病毒感染重型／危重型","gap:焦虑","gap:甲亢","gap:甲状腺结节","gap:白血病","gap:系统性红斑狼疮","gap:肝豆状核变性","gap:肥胖症","gap:胆石症","gap:膜性肾病","gap:重症肌无力（参照痿证）","gap:间质性肺疾病","gap:骨髓增生异常综合征","gap:骨髓移植并发症","sys:内分泌疾病（8）","sys:呼吸系统","sys:呼吸系统疾病（11）","sys:心血管系统疾病（11）","sys:泌尿系统","sys:泌尿系统疾病（9）","sys:消化系统","sys:消化系统疾病（13）","sys:神经系统","sys:神经系统疾病（11）","sys:血液系统","sys:血液系统疾病（6）","sys:风湿免疫病（7）","sys:风湿免疫系统"],"level":["d:不寐","d:中风","d:便秘","d:内伤发热","d:厥证","d:呃逆","d:呕吐","d:咳嗽","d:哮病","d:喘证","d:噎膈","d:头痛","d:心悸","d:心衰","d:感冒","d:水肿","d:汗证","d:泄泻","d:消渴","d:淋证","d:疟疾","d:痉证","d:痢疾","d:痫证","d:痰饮","d:痴呆","d:痹证","d:痿证","d:瘿病","d:癃闭","d:癌病","d:癫狂","d:眩晕","d:积聚","d:肥胖","d:肺痈","d:肺痨","d:肺痿","d:肺胀","d:胁痛","d:胃痛","d:胃痞","d:胸痹","d:腰痛","d:腹痛","d:虚劳","d:血证","d:遗精","d:郁证","d:阳痿","d:颤证","d:黄疸","d:鼓胀","lv:了解","lv:掌握","lv:熟悉"],"disease":["ch:下篇 各论：八系 61 病证全景","ch:第一章 导言","ch:第七章 脾胃系病证","ch:第三章 中医内科疾病辨证论治概要","ch:第九章 肾系病证","ch:第二章 中医内科疾病辨证论治思路与原则","ch:第五章 心系病证","ch:第八章 肝胆系病证","ch:第六章 脑系病证","ch:第十一章 肢体经络病证","ch:第十章 气血津液病证","ch:第四章 肺系病证","d:不寐","d:中风","d:便秘","d:关格","d:内伤发热","d:厥证","d:反胃","d:吐酸","d:呃逆","d:呕吐","d:咳嗽","d:哮病","d:喘证","d:嘈杂","d:噎膈","d:多寐","d:头痛","d:尿浊","d:心悸","d:心衰","d:感冒","d:早泄","d:水肿","d:汗证","d:泄泻","d:消渴","d:淋证","d:疟疾","d:痉证","d:痢疾","d:痫证","d:痰饮","d:痴呆","d:痹证","d:痿证","d:瘿病","d:癃闭","d:癌病","d:癫狂","d:眩晕","d:积聚","d:肥胖","d:肺痈","d:肺痨","d:肺痿","d:肺胀","d:胁痛","d:胃痛","d:胃痞","d:胸痹","d:腰痛","d:腹痛","d:萎黄","d:虚劳","d:血证","d:遗精","d:郁证","d:阳痿","d:颤证","d:黄疸","d:鼓胀"],"diff":["d:一般虚证","d:中经络","d:中脏腑","d:中风","d:内伤发热","d:内伤咳嗽","d:内伤头痛","d:厥证","d:反胃","d:呃逆","d:呕吐","d:哮病","d:喘证","d:噎膈","d:外感发热","d:外感咳嗽","d:外感头痛","d:妇科腰痛","d:尿浊","d:心悸","d:泄泻","d:淋证","d:痉证","d:痢疾","d:痫证","d:痹证","d:痿证","d:癃闭","d:真心痛","d:积聚","d:肺痨","d:肺胀","d:肾虚","d:胃痛","d:胃痞","d:胸痹","d:脱证","d:腰痛","d:萎黄","d:虚劳","d:闭证","d:阳水","d:阳黄","d:阴水","d:阴黄","d:黄疸","d:鼓胀","df:中经络 ／ 中脏腑","df:呃逆 ／ 呕吐","df:哮病 ／ 喘证","df:噎膈 ／ 反胃","df:外感发热 ／ 内伤发热","df:外感咳嗽 ／ 内伤咳嗽","df:外感头痛 ／ 内伤头痛","df:泄泻 ／ 痢疾","df:淋证 ／ 尿浊","df:淋证 ／ 癃闭","df:痉证 ／ 痫证／厥证／中风","df:痹证 ／ 痿证","df:积聚 ／ 鼓胀","df:肺痨 ／ 虚劳","df:肺胀 ／ 喘证","df:胃痛 ／ 胃痞","df:胸痹 ／ 心悸","df:胸痹 ／ 真心痛","df:腰痛 ／ 肾虚／淋证／妇科腰痛","df:虚劳 ／ 一般虚证","df:闭证 ／ 脱证","df:阳水 ／ 阴水","df:阳黄 ／ 阴黄","df:黄疸 ／ 萎黄"],"qa":["ch:第一章 导言","ch:第七章 脾胃系病证","ch:第三章 中医内科疾病辨证论治概要","ch:第九章 肾系病证","ch:第二章 中医内科疾病辨证论治思路与原则","ch:第五章 心系病证","ch:第八章 肝胆系病证","ch:第六章 脑系病证","ch:第十一章 肢体经络病证","ch:第十章 气血津液病证","ch:第四章 肺系病证","p:p007.html","p:p008.html","p:p009.html","p:p011.html","p:p012.html","p:p013.html","p:p014.html","p:p015.html","p:p016.html","p:p017.html","p:p018.html","p:p020.html","pr:1","pr:2","pr:3","pr:4","pr:合计","q:q1","q:q10","q:q11","q:q12","q:q13","q:q14","q:q15","q:q16","q:q17","q:q18","q:q19","q:q2","q:q20","q:q21","q:q22","q:q23","q:q24","q:q25","q:q26","q:q27","q:q28","q:q29","q:q3","q:q30","q:q4","q:q5","q:q6","q:q7","q:q8","q:q9"]}};
+const TYPES = {
+  "group": {
+    "name": "编组",
+    "color": "#0F766E"
+  },
+  "page": {
+    "name": "页面",
+    "color": "#64748B"
+  },
+  "system": {
+    "name": "西医系统",
+    "color": "#0891B2"
+  },
+  "chapter": {
+    "name": "教材章节",
+    "color": "#0EA9A5"
+  },
+  "disease": {
+    "name": "病证",
+    "color": "#DC2626"
+  },
+  "level": {
+    "name": "层级要求",
+    "color": "#D97706"
+  },
+  "diff": {
+    "name": "鉴别对",
+    "color": "#A63B2A"
+  },
+  "gap": {
+    "name": "缺口／延伸",
+    "color": "#B45309"
+  },
+  "practice": {
+    "name": "实训项目",
+    "color": "#16A34A"
+  },
+  "qa": {
+    "name": "自测问",
+    "color": "#9333EA"
+  }
+};
+const VIEWS = [
+  {
+    "k": "main",
+    "t": "八系统贯通",
+    "d": "国家大纲 8 西医系统 ↔ 教材章节覆盖对位（默认视图）"
+  },
+  {
+    "k": "nav",
+    "t": "全书导航",
+    "d": "卷首至自测共 6 编 26 页"
+  },
+  {
+    "k": "disease",
+    "t": "病证体系",
+    "d": "11 章 61 病证与所属章节、层级"
+  },
+  {
+    "k": "level",
+    "t": "层级要求",
+    "d": "掌握／熟悉／了解三级要求落到具体病证"
+  },
+  {
+    "k": "diff",
+    "t": "类证鉴别",
+    "d": "24 组鉴别对与一分判据"
+  },
+  {
+    "k": "mapping",
+    "t": "覆盖缺口",
+    "d": "八系统对照、缺口病种与西医病种延伸"
+  },
+  {
+    "k": "qa",
+    "t": "自测与实训",
+    "d": "30 个自测问、回查原页与 5 项实训"
+  }
+];
+const SCHEMES = [
+  {
+    "k": "star",
+    "t": "方案一 · 星图联动",
+    "d": "力导向网络：拖拽探索实体关联，聚焦单点脉络"
+  },
+  {
+    "k": "flow",
+    "t": "方案二 · 层级贯通",
+    "d": "分层泳道流向：按层级从左到右排列，适合教学演示与截图"
+  },
+  {
+    "k": "card",
+    "t": "方案三 · 卡片矩阵",
+    "d": "分类卡片墙：属性与出处一目了然，适合查阅与移动端"
+  }
+];
+const FLOW_COLS = {
+  "main": [
+    {
+      "t": "西医系统",
+      "k": [
+        "system"
+      ]
+    },
+    {
+      "t": "教材章节",
+      "k": [
+        "chapter"
+      ]
+    }
+  ],
+  "nav": [
+    {
+      "t": "编组",
+      "k": [
+        "group"
+      ]
+    },
+    {
+      "t": "页面",
+      "k": [
+        "page"
+      ]
+    }
+  ],
+  "disease": [
+    {
+      "t": "教材章节",
+      "k": [
+        "chapter"
+      ]
+    },
+    {
+      "t": "层级要求",
+      "k": [
+        "level"
+      ]
+    },
+    {
+      "t": "病证",
+      "k": [
+        "disease"
+      ]
+    }
+  ],
+  "level": [
+    {
+      "t": "层级要求",
+      "k": [
+        "level"
+      ]
+    },
+    {
+      "t": "病证",
+      "k": [
+        "disease"
+      ]
+    }
+  ],
+  "diff": [
+    {
+      "t": "病证",
+      "k": [
+        "disease"
+      ]
+    },
+    {
+      "t": "鉴别对",
+      "k": [
+        "diff"
+      ]
+    }
+  ],
+  "mapping": [
+    {
+      "t": "西医系统",
+      "k": [
+        "system"
+      ]
+    },
+    {
+      "t": "教材章节",
+      "k": [
+        "chapter"
+      ]
+    },
+    {
+      "t": "缺口／延伸",
+      "k": [
+        "gap"
+      ]
+    }
+  ],
+  "qa": [
+    {
+      "t": "所属章节",
+      "k": [
+        "chapter"
+      ]
+    },
+    {
+      "t": "自测问",
+      "k": [
+        "qa"
+      ]
+    },
+    {
+      "t": "回查原页",
+      "k": [
+        "page"
+      ]
+    },
+    {
+      "t": "实训项目",
+      "k": [
+        "practice"
+      ]
+    }
+  ]
+};
+const META_KEYS = [
+  "学时",
+  "笔试权重",
+  "所属章节",
+  "层级",
+  "大纲落点",
+  "覆盖判断",
+  "补足路径",
+  "一分判据",
+  "大纲依据",
+  "等级",
+  "内容提要",
+  "问题",
+  "所属自测章节",
+  "补足方式",
+  "标注要求",
+  "类别",
+  "分组",
+  "说明"
+];
+const NMAP = Object.create(null);
+DATA.nodes.forEach(n=>NMAP[n.id]=n);
+const ADJ = Object.create(null);
+DATA.edges.forEach(e=>{
+  if(e.s===e.t)return;
+  (ADJ[e.s]=ADJ[e.s]||[]).push({other:e.t,rel:e.rel,dir:"out",src:e.src});
+  (ADJ[e.t]=ADJ[e.t]||[]).push({other:e.s,rel:e.rel,dir:"in",src:e.src});
+});
+
+let view="main", mode="star", hidden=new Set(), selected=null, hover=null, query="";
+let nodes=[], edges=[], pos=new Map();
+let scale=1, tx=0, ty=0, alpha=1, anim=null;
+let dragNode=null, panning=false, lastX=0, lastY=0, moved=false;
+// 方案二专用状态
+let fcols=[], fpos=new Map(), fscale=1, ftx=0, fty=0, fclipped=0;
+const COLW=196, COLGAP=118, NODEH=26, NODEGAP=9, COLMAX=48;
+// 方案三专用状态
+let cardSort="deg";
+const cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+const fcv=document.getElementById("fcv"), fctx=fcv.getContext("2d");
+const stage=document.getElementById("stage"), tip=document.getElementById("tip");
+const panel=document.getElementById("panel"), hud=document.getElementById("hud");
+const cardsEl=document.getElementById("cards");
+let W=0,H=0,DPR=1;
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function hrefOf(src){return (src||"index.html").split("#")[0];}
+function deg(id){return (ADJ[id]||[]).length;}
+
+function initViews(){
+  document.getElementById("views").innerHTML=VIEWS.map(v=>
+    '<button class="vbtn" data-v="'+v.k+'" title="'+esc(v.d)+'">'+v.t+'</button>').join("");
+  document.querySelectorAll(".vbtn").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.v)));
+  document.getElementById("schemes").innerHTML=SCHEMES.map(s=>
+    '<button class="scheme" data-m="'+s.k+'" title="'+esc(s.d)+'">'+esc(s.t.replace(/^方案[一二三] · /,""))+'</button>').join("");
+  document.querySelectorAll(".scheme").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.m)));
+  document.getElementById("smodes").innerHTML=SCHEMES.map(s=>
+    '<button class="smode" data-m="'+s.k+'"><b>'+esc(s.t)+'</b><small>'+esc(s.d)+'</small></button>').join("");
+  document.querySelectorAll(".smode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.m)));
+}
+function syncSchemeUI(){
+  document.querySelectorAll(".scheme,.smode").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
+  cv.classList.toggle("hide",mode!=="star");
+  fcv.classList.toggle("hide",mode!=="flow");
+  cardsEl.classList.toggle("on",mode==="card");
+  hud.style.display=mode==="card"?"none":"flex";
+  document.getElementById("hint").textContent=mode==="star"
+    ?"拖拽节点 · 滚轮缩放 · 拖动空白平移 · 点击节点查看出处与关联"
+    :(mode==="flow"?"滚轮平移 · 按住 Ctrl 滚轮缩放 · 拖动空白处平移 · 点击胶囊查看链路"
+    :"按类型筛选 · 搜索定位 · 点击卡片查看出处与关联实体");
+}
+function setMode(m){
+  mode=m; syncSchemeUI(); build();
+  if(selected&&NMAP[selected])showPanel(NMAP[selected]);
+  else showPanel(null);
+}
+function renderLegend(){
+  const counts={};
+  (DATA.views[view]||[]).forEach(id=>{const n=NMAP[id];if(n)counts[n.type]=(counts[n.type]||0)+1;});
+  document.getElementById("legend").innerHTML=Object.keys(TYPES).filter(t=>counts[t]).map(t=>
+    '<div class="lg'+(hidden.has(t)?" off":"")+'" data-t="'+t+'"><i style="background:'+TYPES[t].color+'"></i>'+
+    '<span>'+TYPES[t].name+'</span><b>'+counts[t]+'</b></div>').join("");
+  document.querySelectorAll(".lg").forEach(el=>el.addEventListener("click",()=>{
+    const t=el.dataset.t;
+    if(hidden.has(t))hidden.delete(t);else hidden.add(t);
+    build();
+  }));
+}
+function setView(v){
+  view=v; selected=null; query=""; document.getElementById("search").value="";
+  document.querySelectorAll(".vbtn").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  hidden.clear();
+  build();
+  panel.innerHTML='<div class="empty"><b>'+esc(VIEWS.find(x=>x.k===v).t)+'</b>：'+esc(VIEWS.find(x=>x.k===v).d)+'。<br><br>点击图中任意节点，查看出处、原文要点与关联实体。</div>';
+}
+function build(){
+  const ids=DATA.views[view]||[];
+  nodes=ids.map(id=>NMAP[id]).filter(n=>n&&!hidden.has(n.type));
+  const set=new Set(nodes.map(n=>n.id));
+  edges=DATA.edges.filter(e=>e.views.includes(view)&&set.has(e.s)&&set.has(e.t));
+  renderLegend();
+  if(mode==="star")buildStar();
+  else if(mode==="flow")buildFlow();
+  else buildCards();
+  updateHud();
+}
+function updateHud(){
+  const s=DATA.stats.views[view]||{nodes:0,edges:0};
+  let extra="";
+  if(mode==="flow"&&fclipped)extra='<span>高密度列取前 <b>'+COLMAX+'</b> 项</span>';
+  if(mode==="card"&&query)extra='<span>命中 <b>'+nodes.filter(isMatched).length+'</b> 项</span>';
+  hud.innerHTML='<span>当前视图 <b>'+esc(VIEWS.find(x=>x.k===view).t)+'</b></span>'+
+   '<span>显示 <b>'+nodes.length+'</b> / '+s.nodes+' 节点</span>'+
+   '<span>关系 <b>'+edges.length+'</b> 条</span>'+
+   '<span>全书 <b>'+DATA.stats.pages+'</b> 页</span>'+extra;
+}
+/* ---------- 方案一：星图联动 ---------- */
+function buildStar(){
+  pos=new Map();
+  const types=Object.keys(TYPES).filter(t=>nodes.some(n=>n.type===t));
+  const cx=W/2, cy=H/2;
+  nodes.forEach((n)=>{
+    const ti=Math.max(0,types.indexOf(n.type));
+    const same=nodes.filter(x=>x.type===n.type);
+    const idx=same.indexOf(n);
+    const ang=(idx/Math.max(1,same.length))*Math.PI*2+ti*.47;
+    const rad=70+ti*26+Math.sqrt(idx)*14;
+    pos.set(n.id,{x:cx+Math.cos(ang)*rad,y:cy+Math.sin(ang)*rad,vx:0,vy:0});
+  });
+  alpha=1;
+  for(let k=0;k<45;k++)step();
+  alpha=.75; fitStar();
+}
+function fitStar(){
+  if(!nodes.length)return;
+  let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  nodes.forEach(n=>{const p=pos.get(n.id);if(!p)return;minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);});
+  const pad=90, w=Math.max(1,maxX-minX), h=Math.max(1,maxY-minY);
+  scale=Math.min(2.3,Math.min((W-pad*2)/w,(H-pad*2)/h));
+  scale=Math.max(.18,scale);
+  tx=W/2-(minX+maxX)/2*scale; ty=H/2-(minY+maxY)/2*scale;
+  reheat();
+}
+function reheat(){alpha=Math.max(alpha,.55); if(!anim)anim=requestAnimationFrame(tick);}
+function resize(){
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  W=stage.clientWidth; H=stage.clientHeight;
+  [cv,fcv].forEach(c=>{c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);});
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  fctx.setTransform(DPR,0,0,DPR,0,0);
+  if(!nodes.length){build();return;}
+  if(mode==="star"){if(pos.size)drawStar();else buildStar();}
+  else if(mode==="flow"){if(fpos.size)drawFlow();else buildFlow();}
+}
+function radius(n){return Math.min(15,5.5+Math.sqrt(deg(n.id))*.85);}
+function step(){
+  if(alpha<.018)return;
+  const N=nodes.length, cell=120, grid=new Map();
+  for(let i=0;i<N;i++){
+    const p=pos.get(nodes[i].id);if(!p)continue;
+    const k=Math.floor(p.x/cell)+","+Math.floor(p.y/cell);
+    let b=grid.get(k);if(!b){b=[];grid.set(k,b);}b.push(i);
+  }
+  for(let i=0;i<N;i++){
+    const a=nodes[i],pa=pos.get(a.id); if(!pa)continue;
+    let fx=0,fy=0;
+    const gx=Math.floor(pa.x/cell),gy=Math.floor(pa.y/cell);
+    for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){
+      const list=grid.get((gx+ox)+","+(gy+oy));if(!list)continue;
+      for(const j of list){
+        if(i===j)continue;
+        const b=nodes[j],pb=pos.get(b.id); if(!pb)continue;
+        let dx=pa.x-pb.x,dy=pa.y-pb.y,d2=dx*dx+dy*dy;
+        if(d2<1){dx=(i%7)-3;dy=(j%7)-3;d2=dx*dx+dy*dy+1;}
+        const d=Math.sqrt(d2), minD=radius(a)+radius(b)+12;
+        const rep=Math.min(1400,520/d2);
+        fx+=dx/d*rep; fy+=dy/d*rep;
+        if(d<minD){const push=(minD-d)*.45;fx+=dx/d*push;fy+=dy/d*push;}
+      }
+    }
+    fx+=(W/2-pa.x)*.0025; fy+=(H/2-pa.y)*.0025;
+    pa.vx=(pa.vx+fx*.06)*.82; pa.vy=(pa.vy+fy*.06)*.82;
+  }
+  for(const e of edges){
+    const pa=pos.get(e.s),pb=pos.get(e.t); if(!pa||!pb)continue;
+    const dx=pb.x-pa.x,dy=pb.y-pa.y,d=Math.max(1,Math.sqrt(dx*dx+dy*dy));
+    const target=e.rel==="阅读顺序"||e.rel==="包含页"?72:115;
+    const f=(d-target)*.018;
+    const ux=dx/d*f,uy=dy/d*f;
+    pa.vx+=ux;pa.vy+=uy;pb.vx-=ux;pb.vy-=uy;
+  }
+  for(const n of nodes){
+    const p=pos.get(n.id); if(!p)continue;
+    if(dragNode===n.id){p.vx=0;p.vy=0;continue;}
+    p.x=Math.max(-400,Math.min(W+400,p.x+p.vx*alpha));
+    p.y=Math.max(-400,Math.min(H+400,p.y+p.vy*alpha));
+  }
+  alpha*=.975;
+}
+function isMatched(n){return query&&(n.label.includes(query)||JSON.stringify(n.meta||{}).includes(query));}
+function focusSet(){
+  if(!selected)return null;
+  const s=new Set([selected]);
+  (ADJ[selected]||[]).forEach(x=>s.add(x.other));
+  return s;
+}
+function drawStar(){
+  ctx.clearRect(0,0,W,H);
+  const focus=focusSet();
+  ctx.save();ctx.translate(tx,ty);ctx.scale(scale,scale);
+  for(const e of edges){
+    const pa=pos.get(e.s),pb=pos.get(e.t); if(!pa||!pb)continue;
+    const dim=focus&&!(focus.has(e.s)&&focus.has(e.t));
+    const weak=e.rel==="歌诀含药"||e.rel==="同名互见"||e.rel==="抓主症";
+    ctx.strokeStyle=dim?"rgba(100,116,139,.07)":(e.rel.startsWith("四层贯通")?"rgba(166,59,42,.38)":(weak?"rgba(15,118,110,.16)":"rgba(15,118,110,.30)"));
+    ctx.lineWidth=(focus&&!dim?1.5:1)/Math.max(.4,scale);
+    ctx.setLineDash(weak?[4/Math.max(.4,scale),4/Math.max(.4,scale)]:[]);
+    ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  for(const n of nodes){
+    const p=pos.get(n.id); if(!p)continue;
+    const r=radius(n), col=(TYPES[n.type]||TYPES.cat).color;
+    const dim=focus&&!focus.has(n.id);
+    const hit=isMatched(n);
+    ctx.globalAlpha=dim?.16:1;
+    if(hit||selected===n.id){
+      ctx.beginPath();ctx.arc(p.x,p.y,r+5,0,Math.PI*2);
+      ctx.fillStyle=hit?"rgba(217,119,6,.16)":"rgba(15,118,110,.14)";ctx.fill();
+      ctx.strokeStyle=hit?"#D97706":"#0F766E";ctx.lineWidth=2/Math.max(.4,scale);ctx.stroke();
+    }
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);
+    ctx.fillStyle=col;ctx.fill();
+    ctx.strokeStyle="#fff";ctx.lineWidth=1.6/Math.max(.4,scale);ctx.stroke();
+    const showLabel=!dim&&(selected===n.id||(focus&&focus.has(n.id))||hit||
+      (nodes.length<=70&&scale>.65)||(scale>1.15&&deg(n.id)>=3));
+    if(showLabel){
+      const fs=(selected===n.id?13:11)/Math.max(.55,scale);
+      ctx.font=(selected===n.id?"700 ":"600 ")+fs+"px "+"Microsoft YaHei,sans-serif";
+      ctx.lineWidth=3/Math.max(.55,scale);
+      ctx.strokeStyle="rgba(252,253,253,.92)";
+      ctx.strokeText(n.label,p.x+r+3,p.y+4);
+      ctx.fillStyle=selected===n.id?"#A63B2A":"#12312F";
+      ctx.fillText(n.label,p.x+r+3,p.y+4);
+    }
+    ctx.globalAlpha=1;
+  }
+  ctx.restore();
+}
+function tick(){step();if(mode==="star")drawStar();if(alpha>=.018||dragNode)anim=requestAnimationFrame(tick);else anim=null;}
+function pickStar(x,y){
+  const wx=(x-tx)/scale, wy=(y-ty)/scale;
+  let best=null,bd=1e9;
+  for(let i=nodes.length-1;i>=0;i--){
+    const n=nodes[i],p=pos.get(n.id);if(!p)continue;
+    const dx=wx-p.x,dy=wy-p.y,d=dx*dx+dy*dy,r=radius(n)+5;
+    if(d<r*r&&d<bd){best=n;bd=d;}
+  }
+  return best;
+}
+/* ---------- 方案二：四层贯通 ---------- */
+function colIndexOf(n){
+  const cols=FLOW_COLS[view]||[];
+  for(let i=0;i<cols.length;i++)if(cols[i].k.includes(n.type))return i;
+  return Math.max(0,cols.length-1);
+}
+function buildFlow(){
+  const cols=FLOW_COLS[view]||[];
+  const buckets=cols.map(()=>[]);
+  fclipped=0;
+  nodes.forEach(n=>buckets[colIndexOf(n)].push(n));
+  buckets.forEach(b=>{
+    b.sort((a,b2)=>deg(b2.id)-deg(a.id)||a.label.localeCompare(b2.label,"zh"));
+    if(b.length>COLMAX){fclipped=1;b.length=COLMAX;}
+  });
+  // 邻接重心重排，减少连线交叉
+  for(let pass=0;pass<3;pass++){
+    buckets.forEach((b,ci)=>{
+      const old=new Map(b.map((n,i)=>[n.id,i]));
+      b.sort((a,b2)=>{
+        const bary=id=>{
+          const nb=(ADJ[id]||[]).map(x=>NMAP[x.other]).filter(o=>o&&colIndexOf(o)!==ci);
+          if(!nb.length)return 1e6;
+          return nb.reduce((s,o)=>s+old.get(o.id),0)/nb.length;
+        };
+        const d=bary(a.id)-bary(b2.id);
+        return Math.abs(d)>1e-6?d:a.label.localeCompare(b2.label,"zh");
+      });
+    });
+  }
+  fcols=buckets; fpos=new Map();
+  buckets.forEach((b,ci)=>b.forEach((n,ri)=>fpos.set(n.id,{c:ci,r:ri,x:ci*(COLW+COLGAP),y:44+ri*(NODEH+NODEGAP)})));
+  fitFlow();
+}
+function fitFlow(){
+  if(!fcols.length)return;
+  const maxR=Math.max(1,...fcols.map(b=>b.length));
+  const fw=fcols.length*COLW+(fcols.length-1)*COLGAP;
+  const fh=44+maxR*(NODEH+NODEGAP)+20;
+  const pad=30;
+  fscale=Math.min(1.4,Math.min((W-pad*2)/fw,(H-pad*2)/fh));
+  fscale=Math.max(.28,fscale);
+  ftx=(W-fw*fscale)/2; fty=(H-fh*fscale)/2;
+  drawFlow();
+}
+function drawFlow(){
+  fctx.clearRect(0,0,W,H);
+  const cols=FLOW_COLS[view]||[];
+  const focus=focusSet();
+  const maxR=Math.max(1,...fcols.map(b=>b.length));
+  const fw=fcols.length*COLW+(fcols.length-1)*COLGAP;
+  const fh=44+maxR*(NODEH+NODEGAP)+20;
+  fctx.save();fctx.translate(ftx,fty);fctx.scale(fscale,fscale);
+  // 泳道底
+  cols.forEach((c,ci)=>{
+    const x=ci*(COLW+COLGAP);
+    fctx.fillStyle="rgba(244,248,247,.85)";
+    fctx.strokeStyle="rgba(230,236,235,.95)";
+    fctx.lineWidth=1;
+    fctx.beginPath();fctx.roundRect(x,0,COLW,fh,9);fctx.fill();fctx.stroke();
+    fctx.fillStyle="#0B4E49";fctx.font="700 13px Microsoft YaHei,sans-serif";
+    fctx.fillText(c.t,x+12,25);
+    fctx.fillStyle="#5E837F";fctx.font="600 11px Microsoft YaHei,sans-serif";
+    fctx.fillText(fcols[ci].length+" 项",x+COLW-42,25);
+  });
+  const shown=new Set(fpos.keys());
+  for(const e of edges){
+    if(!shown.has(e.s)||!shown.has(e.t))continue;
+    const pa=fpos.get(e.s),pb=fpos.get(e.t);
+    if(pa.c===pb.c)continue;
+    const back=pa.c>pb.c;
+    const x1=back?pa.x:pa.x+COLW,x2=back?pb.x+COLW:pb.x;
+    const y1=pa.y+NODEH/2,y2=pb.y+NODEH/2;
+    const mx=(x1+x2)/2;
+    const dim=focus&&!(focus.has(e.s)&&focus.has(e.t));
+    const weak=e.rel==="歌诀含药"||e.rel==="同名互见"||e.rel==="抓主症";
+    fctx.strokeStyle=dim?"rgba(100,116,139,.06)":(e.rel.startsWith("四层贯通")?"rgba(166,59,42,.42)":(weak?"rgba(15,118,110,.13)":"rgba(15,118,110,.26)"));
+    fctx.lineWidth=dim?0.7:(focus?1.6:1);
+    fctx.setLineDash(weak?[4,4]:[]);
+    fctx.beginPath();fctx.moveTo(x1,y1);fctx.bezierCurveTo(mx,y1,mx,y2,x2,y2);fctx.stroke();
+  }
+  fctx.setLineDash([]);
+  for(const n of nodes){
+    const p=fpos.get(n.id);if(!p)continue;
+    const col=(TYPES[n.type]||TYPES.cat).color;
+    const dim=focus&&!focus.has(n.id);
+    const hit=isMatched(n);
+    fctx.globalAlpha=dim?.22:1;
+    fctx.fillStyle=(hit||selected===n.id)?"#FFF8ED":"#FFFFFF";
+    fctx.strokeStyle=hit?"#D97706":(selected===n.id?"#0F766E":"#E0E8E6");
+    fctx.lineWidth=(hit||selected===n.id)?1.8:1;
+    fctx.beginPath();fctx.roundRect(p.x,p.y,COLW,NODEH,5);fctx.fill();fctx.stroke();
+    fctx.fillStyle=col;
+    fctx.beginPath();fctx.roundRect(p.x,p.y,4,NODEH,[5,0,0,5]);fctx.fill();
+    fctx.fillStyle=selected===n.id?"#A63B2A":"#12312F";
+    fctx.font=(selected===n.id?"700 ":"600 ")+"11.5px Microsoft YaHei,sans-serif";
+    let label=n.label;
+    while(label.length>3&&fctx.measureText(label).width>COLW-20)label=label.slice(0,-1);
+    if(label!==n.label)label=label.slice(0,-1)+"…";
+    fctx.fillText(label,p.x+11,p.y+17.5);
+    fctx.globalAlpha=1;
+  }
+  fctx.restore();
+}
+function pickFlow(x,y){
+  const wx=(x-ftx)/fscale, wy=(y-fty)/fscale;
+  for(const n of nodes){
+    const p=fpos.get(n.id);if(!p)continue;
+    if(wx>=p.x&&wx<=p.x+COLW&&wy>=p.y&&wy<=p.y+NODEH)return n;
+  }
+  return null;
+}
+/* ---------- 方案三：卡片矩阵 ---------- */
+function buildCards(){
+  const order=["cat","group","meridian","herb","formula","symptom","syndrome","disease","acupoint","page"];
+  const list=nodes.slice().sort((a,b)=>cardSort==="deg"?deg(b.id)-deg(a.id)||a.label.localeCompare(b.label,"zh"):a.label.localeCompare(b.label,"zh"));
+  let html='<div class="cbar"><span>排序</span>'+
+    '<button class="chip'+(cardSort==="deg"?" on":"")+'" data-s="deg">关联度优先</button>'+
+    '<button class="chip'+(cardSort==="name"?" on":"")+'" data-s="name">名称排序</button>'+
+    '<span style="margin-left:auto">当前 '+esc(VIEWS.find(x=>x.k===view).t)+' · '+list.length+' 项</span></div>';
+  order.forEach(t=>{
+    const arr=list.filter(n=>n.type===t);
+    if(!arr.length)return;
+    const meta=TYPES[t];
+    html+='<section class="cgrp"><h3><i style="background:'+meta.color+'"></i>'+esc(meta.name)+'<em>'+arr.length+'</em></h3><div class="cgrid">';
+    arr.slice(0,240).forEach(n=>{
+      const keys=META_KEYS.filter(k=>n.meta&&n.meta[k]);
+      const brief=keys.slice(0,2).map(k=>'<strong>'+esc(k)+'：</strong>'+esc(String(n.meta[k]).slice(0,56))).join("<br>");
+      html+='<div class="card'+(selected===n.id?" sel":"")+'" data-id="'+esc(n.id)+'" style="border-top-color:'+meta.color+'">'+
+        '<b>'+esc(n.label)+'</b>'+
+        (brief?'<p>'+brief+'</p>':'')+
+        '<div class="cfoot"><span>关联 '+deg(n.id)+'</span><a href="'+esc(hrefOf(n.src))+'" target="_blank" rel="noopener">原页 ↗</a></div></div>';
+    });
+    if(arr.length>240)html+='<p style="font-size:11px;color:var(--ink-soft)">本类共 '+arr.length+' 项，卡片墙展示前 240 项；完整列表请用搜索或星图联动视图。</p>';
+    html+='</div></section>';
+  });
+  cardsEl.innerHTML=html;
+  cardsEl.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{cardSort=b.dataset.s;buildCards();}));
+  cardsEl.querySelectorAll(".card").forEach(el=>el.addEventListener("click",e=>{
+    if(e.target.tagName==="A")return;
+    const n=NMAP[el.dataset.id];if(!n)return;
+    selected=n.id;showPanel(n);buildCards();
+  }));
+}
+function fit(){if(mode==="star")fitStar();else if(mode==="flow")fitFlow();else cardsEl.scrollTop=0;}
+/* ---------- 共用详情面板与交互 ---------- */
+function showPanel(n){
+  if(!n){panel.innerHTML='<div class="empty">点击图中任意节点，查看出处、原文要点与关联实体。</div>';if(mode==="card")buildCards();return;}
+  const t=TYPES[n.type]||TYPES.cat;
+  const rels=(ADJ[n.id]||[]).slice().sort((a,b)=>a.rel.localeCompare(b.rel,"zh"));
+  let html='<span class="ptype" style="background:'+t.color+'">'+t.name+'</span><h2>'+esc(n.label)+'</h2>';
+  if(n.src)html+='<a class="plink" href="'+esc(hrefOf(n.src))+'" target="_blank" rel="noopener">↗ 打开原页 '+esc(hrefOf(n.src))+'</a>';
+  const meta=n.meta||{};
+  const keys=Object.keys(meta).filter(k=>meta[k]);
+  if(keys.length){
+    html+='<dl class="pmeta">'+keys.map(k=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(meta[k])+'</dd></div>').join("")+'</dl>';
+  }
+  html+='<h3>关联实体（'+rels.length+'）</h3>';
+  if(rels.length){
+    html+='<div class="rel-list">'+rels.slice(0,60).map(r=>{
+      const o=NMAP[r.other];
+      if(!o)return "";
+      return '<div class="rel" data-id="'+esc(o.id)+'"><em>'+esc(r.rel)+'</em><span>'+esc(o.label)+'</span></div>';
+    }).join("")+'</div>';
+    if(rels.length>60)html+='<p style="color:var(--ink-soft);font-size:11px">仅列前 60 条，点击节点可切换聚焦。</p>';
+  }else{
+    html+='<p style="color:var(--ink-soft);font-size:11.5px">当前视图无关联边。</p>';
+  }
+  panel.innerHTML=html;
+  panel.querySelectorAll(".rel").forEach(el=>el.addEventListener("click",()=>{
+    const o=NMAP[el.dataset.id]; if(!o)return;
+    if(!nodes.some(x=>x.id===o.id)){build();}
+    selected=o.id; showPanel(o);
+    if(mode==="star")reheat();else if(mode==="flow")drawFlow();else buildCards();
+  }));
+  if(mode==="card")buildCards();
+}
+function toStage(e){const r=stage.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+stage.addEventListener("mousedown",e=>{
+  const [x,y]=toStage(e);
+  if(mode==="star"){
+    const n=pickStar(x,y);
+    moved=false;lastX=e.clientX;lastY=e.clientY;
+    if(n){dragNode=n.id;selected=n.id;showPanel(n);reheat();}
+    else{panning=true;cv.classList.add("drag");}
+  }else if(mode==="flow"){
+    const n=pickFlow(x,y);
+    moved=false;lastX=e.clientX;lastY=e.clientY;
+    if(n){selected=n.id;showPanel(n);drawFlow();}
+    else{panning=true;fcv.classList.add("drag");}
+  }
+});
+window.addEventListener("mousemove",e=>{
+  if(mode==="card")return;
+  const [x,y]=toStage(e);
+  if(dragNode){
+    const p=pos.get(dragNode);
+    if(p){p.x=(x-tx)/scale;p.y=(y-ty)/scale;p.vx=p.vy=0;moved=true;reheat();}
+  }else if(panning){
+    if(mode==="star"){tx+=e.clientX-lastX;ty+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved=true;drawStar();}
+    else{ftx+=e.clientX-lastX;fty+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved=true;drawFlow();}
+  }else{
+    const n=mode==="star"?pickStar(x,y):pickFlow(x,y);
+    hover=n;
+    if(n){tip.style.display="block";tip.textContent=n.label+" · "+(TYPES[n.type]||TYPES.cat).name;tip.style.left=(x+14)+"px";tip.style.top=(y+12)+"px";}
+    else tip.style.display="none";
+    if(mode==="star")cv.style.cursor=n?"pointer":"grab";
+    else fcv.style.cursor=n?"pointer":"grab";
+  }
+});
+window.addEventListener("mouseup",()=>{dragNode=null;panning=false;cv.classList.remove("drag");fcv.classList.remove("drag");});
+stage.addEventListener("mouseleave",()=>{tip.style.display="none";});
+stage.addEventListener("wheel",e=>{
+  e.preventDefault();
+  const [x,y]=toStage(e);
+  if(mode==="card")return;
+  if(mode==="flow"&&!e.ctrlKey){
+    ftx-=e.deltaX||0;fty-=e.deltaY||0;drawFlow();return;
+  }
+  const wx=(x-(mode==="star"?tx:ftx))/(mode==="star"?scale:fscale);
+  const wy=(y-(mode==="star"?ty:fty))/(mode==="star"?scale:fscale);
+  const k=e.deltaY<0?1.12:1/1.12;
+  if(mode==="star"){
+    scale=Math.max(.14,Math.min(3,scale*k));
+    tx=x-wx*scale;ty=y-wy*scale;drawStar();
+  }else{
+    fscale=Math.max(.2,Math.min(2.6,fscale*k));
+    ftx=x-wx*fscale;fty=y-wy*fscale;drawFlow();
+  }
+},{passive:false});
+document.getElementById("search").addEventListener("input",e=>{
+  query=e.target.value.trim();
+  const hit=nodes.filter(isMatched);
+  if(hit.length){const n=hit[0];selected=n.id;showPanel(n);}
+  updateHud();
+  if(mode==="star")drawStar();else if(mode==="flow")drawFlow();else buildCards();
+});
+document.getElementById("fit").addEventListener("click",()=>{selected=null;showPanel(null);fit();});
+window.addEventListener("resize",resize);
+
+initViews();
+syncSchemeUI();
+resize();
+setView("main");
+</script>
+</body>
+</html>

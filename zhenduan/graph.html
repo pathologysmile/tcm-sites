@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中医诊断学 · 知识图谱</title>
+<style>
+:root{
+--primary:#0F766E;--secondary:#16D5C6;--accent:#0EA9A5;--accent-soft:#E8F3F1;--accent-ink:#0B4E49;
+--bg:#FCFDFD;--bg-app:#F4F8F7;--surface:#FFFFFF;--surface2:#F7FBFA;--line:#E6ECEB;
+--ink:#12312F;--ink-soft:#5E837F;--warn:#B45309;--warn-bg:#FDF3E7;--red:#A63B2A;
+--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.top{height:58px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:8px;flex:none;padding-right:12px;border-right:1px solid var(--line)}
+.brand b{font-size:11px;letter-spacing:.2em;color:var(--primary)}
+.brand span{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+.views{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.views::-webkit-scrollbar{display:none}
+.vbtn{border:1px solid var(--line);background:var(--surface2);color:var(--ink-soft);border-radius:6px;
+padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--sans)}
+.vbtn:hover{border-color:var(--primary);color:var(--primary)}
+.vbtn.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.schemes{display:flex;gap:0;flex:none;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--surface2)}
+.scheme{border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink-soft);
+padding:0 10px;height:32px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--sans)}
+.scheme:last-child{border-right:0}
+.scheme:hover{color:var(--primary)}
+.scheme.on{background:var(--accent-ink);color:#fff}
+.tools{display:flex;align-items:center;gap:6px;flex:none}
+.search{width:158px;height:32px;border:1px solid var(--line);border-radius:6px;padding:0 10px;font-size:12px;
+font-family:var(--sans);color:var(--ink);background:var(--surface2);outline:none}
+.search:focus{border-color:var(--primary);background:#fff}
+.tbtn{height:32px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;
+padding:0 10px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;font-family:var(--sans);white-space:nowrap}
+.tbtn:hover{border-color:var(--primary);color:var(--primary)}
+.layout{display:grid;grid-template-columns:206px minmax(0,1fr) 286px;height:calc(100% - 58px - 28px)}
+.side{background:var(--bg-app);border-right:1px solid var(--line);overflow:auto;padding:12px 12px 20px}
+.side h4{margin:4px 0 8px;font-size:11px;letter-spacing:.12em;color:var(--ink-soft);font-weight:700}
+.legend{display:flex;flex-direction:column;gap:3px}
+.lg{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:5px;cursor:pointer;user-select:none;border:1px solid transparent}
+.lg:hover{background:var(--surface)}
+.lg.off{opacity:.36}
+.lg i{width:10px;height:10px;border-radius:50%;flex:none}
+.lg span{flex:1;font-size:12px}
+.lg b{font-size:11px;color:var(--ink-soft);font-weight:600;font-variant-numeric:tabular-nums}
+.note{margin-top:14px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:6px;font-size:11.5px;color:var(--ink-soft);line-height:1.65}
+.note b{color:var(--primary)}
+.smodes{margin-top:12px;display:flex;flex-direction:column;gap:5px}
+.smode{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 9px;cursor:pointer;font-family:var(--sans)}
+.smode:hover{border-color:var(--primary)}
+.smode.on{border-color:var(--primary);background:var(--accent-soft)}
+.smode b{display:block;font-size:12px;color:var(--ink)}
+.smode small{display:block;font-size:10.5px;color:var(--ink-soft);margin-top:2px;line-height:1.5}
+.stage{position:relative;background:var(--bg);overflow:hidden}
+canvas{display:block;width:100%;height:100%;cursor:grab;position:absolute;inset:0}
+canvas.drag{cursor:grabbing}
+canvas.hide{display:none}
+.hud{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border:1px solid var(--line);
+border-radius:6px;padding:7px 11px;font-size:11.5px;color:var(--ink-soft);display:flex;gap:14px;box-shadow:0 2px 10px rgba(15,118,110,.06);z-index:4}
+.hud b{color:var(--primary);font-variant-numeric:tabular-nums}
+.hint{position:absolute;left:14px;top:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);
+border-radius:6px;padding:6px 10px;font-size:11px;color:var(--ink-soft);pointer-events:none;z-index:4}
+.tip{position:absolute;display:none;pointer-events:none;background:#12312F;color:#fff;padding:6px 10px;border-radius:5px;
+font-size:12px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:9}
+/* 方案三：卡片矩阵 */
+.cards{display:none;position:absolute;inset:0;overflow:auto;padding:14px 16px 40px;background:
+radial-gradient(circle at 12% 0%,rgba(15,118,110,.045),transparent 38%),var(--bg)}
+.cards.on{display:block}
+.cbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:7px}
+.cbar span{font-size:11.5px;color:var(--ink-soft);font-weight:600}
+.chip{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:99px;padding:3px 10px;font-size:11px;cursor:pointer;font-family:var(--sans)}
+.chip:hover{border-color:var(--primary)}
+.chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.cgrp{margin-bottom:22px}
+.cgrp h3{margin:0 0 9px;font-size:13px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.cgrp h3 i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.cgrp h3 em{font-style:normal;font-size:11px;color:var(--ink-soft);font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}
+.card{border:1px solid var(--line);border-top:3px solid var(--primary);border-radius:7px;background:var(--surface);
+padding:10px 11px 9px;cursor:pointer;transition:border-color .15s,box-shadow .15s;min-width:0}
+.card:hover{border-color:var(--primary);box-shadow:0 3px 12px rgba(15,118,110,.09)}
+.card.sel{border-color:var(--primary);background:var(--accent-soft);box-shadow:0 0 0 2px rgba(15,118,110,.16)}
+.card b{display:block;font-size:13px;color:var(--ink);line-height:1.4;margin-bottom:5px;word-break:break-word}
+.card p{margin:0 0 6px;font-size:11px;color:var(--ink-soft);line-height:1.55;word-break:break-word}
+.card p strong{color:var(--accent-ink);font-weight:600}
+.card .cfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-top:6px;font-size:10.5px;color:var(--ink-soft)}
+.card .cfoot a{color:var(--primary);text-decoration:none;font-weight:600}
+.card .cfoot a:hover{text-decoration:underline}
+.panel{background:var(--surface);border-left:1px solid var(--line);overflow:auto;padding:16px 15px 24px}
+.panel .empty{color:var(--ink-soft);font-size:12.5px;padding:24px 4px;line-height:1.8}
+.ptype{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:99px;color:#fff;margin-bottom:8px}
+.panel h2{font-size:19px;line-height:1.4;margin:0 0 10px;color:var(--ink)}
+.plink{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--primary);color:var(--primary);
+border-radius:5px;text-decoration:none;font-size:12px;font-weight:600;margin-bottom:12px}
+.plink:hover{background:var(--primary);color:#fff}
+.pmeta{margin:0 0 14px;border-top:1px solid var(--line)}
+.pmeta div{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.pmeta dt{color:var(--ink-soft);font-weight:600}
+.pmeta dd{margin:0;color:var(--ink);word-break:break-word;line-height:1.6}
+.panel h3{font-size:12px;color:var(--primary);margin:14px 0 7px;letter-spacing:.06em}
+.rel-list{display:flex;flex-direction:column;gap:4px}
+.rel{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:5px;
+cursor:pointer;background:var(--surface2);font-size:11.5px}
+.rel:hover{border-color:var(--primary);background:var(--accent-soft)}
+.rel em{font-style:normal;color:var(--ink-soft);font-size:10.5px;flex:none}
+.rel span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.foot{height:28px;background:var(--bg-app);border-top:1px solid var(--line);display:flex;align-items:center;
+justify-content:space-between;padding:0 16px;font-size:11px;color:var(--ink-soft)}
+.foot .sign{color:var(--red);font-weight:700;letter-spacing:.18em}
+@media(max-width:1240px){.layout{grid-template-columns:180px minmax(0,1fr) 250px}.search{width:126px}.brand span{display:none}}
+@media(max-width:980px){.schemes{display:none}}
+@media(max-width:860px){
+.layout{grid-template-columns:minmax(0,1fr);height:calc(100% - 58px - 28px - 116px)}
+.side{display:none}.panel{height:116px;border-left:0;border-top:1px solid var(--line);padding:10px 12px}
+.hint{display:none}.top{padding:0 8px;gap:6px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>PHOENIX</b><span>知识图谱</span></div>
+  <nav class="views" id="views"></nav>
+  <div class="schemes" id="schemes"></div>
+  <div class="tools">
+    <input class="search" id="search" placeholder="搜证型、脉象、诊法、自测问…" autocomplete="off" spellcheck="false">
+    <button class="tbtn" id="fit" title="重置视图">复位</button>
+    <a class="tbtn" href="mindmap.html" title="全书结构思维导图">思维导图</a>
+    <a class="tbtn" href="index.html" title="返回全书封面">← 回全书</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side">
+    <h4>实体类型（点击显隐）</h4>
+    <div class="legend" id="legend"></div>
+    <h4 style="margin-top:16px">显示方案</h4>
+    <div class="smodes" id="smodes"></div>
+    <div class="note"><b>数据来源</b><br>全部节点与关系从本站 84 页正文、表格与回查链接结构化提取；点节点可回查原页。<br><br><b>口径说明</b><br>「大纲贯通」取自 p003 学时地图；「全书导航」含各编首节页表的大纲章归属；「辨证分型」按教材小节标题归大纲章；「易混组对」取自 p084 八组相似脉＋八组相似证候；30 个自测问为自检清单，不构成题库。</div>
+  </aside>
+  <main class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <canvas id="fcv" class="hide"></canvas>
+    <div class="cards" id="cards"></div>
+    <div class="hint" id="hint">拖拽节点 · 滚轮缩放 · 拖动空白平移 · 点击节点查看出处与关联</div>
+    <div class="hud" id="hud"></div>
+    <div class="tip" id="tip"></div>
+  </main>
+  <aside class="panel" id="panel"><div class="empty">点击图中任意节点，查看出处、原文要点与关联实体；也可在上方搜索框按名称定位。<br><br>默认展示「大纲贯通」视图：10 个大纲单元与起读节页的对应关系，点节点查看全部关联。</div></aside>
+</div>
+<footer class="foot">
+  <span>中医诊断学 · 离线自包含知识图谱 · 关系均标注原页出处</span>
+  <span class="sign">PHOENIX</span>
+  <span>内容仅供学习，不作为诊疗依据</span>
+</footer>
+<script>
+const DATA = {"stats":{"nodes":364,"edges":664,"views":{"nav":{"nodes":103,"edges":237},"main":{"nodes":25,"edges":10},"fourdiag":{"nodes":127,"edges":198},"syndrome":{"nodes":91,"edges":85},"qa":{"nodes":82,"edges":91},"eight":{"nodes":41,"edges":43}},"pages":84},"nodes":[{"id":"d:亡阴／亡阳","label":"亡阴／亡阳","type":"diff","src":"p084.html","meta":{"一句话分判":"亡阴＝汗热而黏、肌热肢温、脉细数疾；亡阳＝汗冷清稀、肌冷肢厥、脉微欲绝。共同点是都属危候。","等级":"▲"}},{"id":"d:弦／紧","label":"弦／紧","type":"diff","src":"p084.html","meta":{"一句话分判":"弦＝端直以长、如按琴弦（气机／肝胆）；紧＝绷急弹指、如转索无常（寒、痛、宿食）。","等级":"▲"}},{"id":"d:得神／少神／失神／假神","label":"得神／少神／失神／假神","type":"diff","src":"p084.html","meta":{"一句话分判":"一看“精充与目彩”，二看“久病忽佳”：假神＝久病重病本已失神，突然精神转“佳”，是阴阳离决前的假象。","等级":"▲"}},{"id":"d:数／促","label":"数／促","type":"diff","src":"p084.html","meta":{"一句话分判":"数是“至数”（一息五至以上），促是“数而时有一止”（止无定数）；促必数，数未必促。","等级":"▲"}},{"id":"d:气滞／气逆","label":"气滞／气逆","type":"diff","src":"p084.html","meta":{"一句话分判":"气滞是“行不畅”（胀闷痛而走窜），气逆是“方向反”（咳喘、呕恶、呕血、头痛面红）。","等级":"▲"}},{"id":"d:气血两虚／气随血脱","label":"气血两虚／气随血脱","type":"diff","src":"p084.html","meta":{"一句话分判":"两虚是“慢性双亏”（面色淡白、乏力气短、脉细弱）；气随血脱是“急症暴脱”（大出血后汗出肢冷、脉微）。","等级":"▲"}},{"id":"d:沉／牢","label":"沉／牢","type":"diff","src":"p084.html","meta":{"一句话分判":"沉是“位”（轻取不应、重按始得），牢是“沉取实大弦长、坚牢不移”；牢必沉，沉未必牢。","等级":"▲"}},{"id":"d:浮／虚","label":"浮／虚","type":"diff","src":"p084.html","meta":{"一句话分判":"浮是“位”（举之有余、按之不足），虚是“势”（举按皆无力）；浮而无力才是虚，浮而有力仍属表实。","等级":"▲"}},{"id":"d:涩／细","label":"涩／细","type":"diff","src":"p084.html","meta":{"一句话分判":"涩是“势”（往来艰涩、如轻刀刮竹），细是“形”（脉细如线而应指明显）；涩可细，细未必涩。","等级":"▲"}},{"id":"d:滑／数","label":"滑／数","type":"diff","src":"p084.html","meta":{"一句话分判":"滑是“形”（往来流利、如珠走盘），数是“率”；滑脉可数可不数，不可用“流利”判热。","等级":"▲"}},{"id":"d:痰／饮／水／湿","label":"痰／饮／水／湿","type":"diff","src":"p084.html","meta":{"一句话分判":"按“稠稀聚散”分：痰稠浊，饮清稀，水更清而停聚，湿为无形弥漫之气；四者同源而异态。","等级":"▲"}},{"id":"d:真实假虚／真虚假实","label":"真实假虚／真虚假实","type":"diff","src":"p084.html","meta":{"一句话分判":"看“拒按与喜按”“脉之有力无力”“病之新久”：至虚有盛候（真虚假实）脉多虚弱，大实有羸状（真实假虚）脉多有力。","等级":"▲"}},{"id":"d:真热假寒／真寒假热","label":"真热假寒／真寒假热","type":"diff","src":"p084.html","meta":{"一句话分判":"看“喜恶”与“二便”：身大寒反不欲近衣、脉沉而有力者为真热；身热反欲近衣、脉大而无根者为真寒。","等级":"▲"}},{"id":"d:组对","label":"组对","type":"diff","src":"p084.html","meta":{"一句话分判":"一句话分判","等级":"等级"}},{"id":"d:结／代／促","label":"结／代／促","type":"diff","src":"p084.html","meta":{"一句话分判":"三者都“时有一止”：结＝缓而一止、止无定数；代＝迟而中止、止有定数；促＝数而一止。","等级":"▲"}},{"id":"d:迟／缓","label":"迟／缓","type":"diff","src":"p084.html","meta":{"一句话分判":"迟＝一息不足四至；缓＝一息四至、来去缓怠而均匀（病缓脉），两者都慢，缓脉不数不迟。","等级":"▲"}},{"id":"g:g0","label":"卷首","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g1","label":"绪论","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g2","label":"四诊","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g3","label":"八纲","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g4","label":"辨证","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g5","label":"诊断与病案","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g6","label":"大纲台账","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g7","label":"对照与缺口","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"g:g8","label":"自测","type":"group","src":"index.html","meta":{"说明":"全书目录分组"}},{"id":"i:。但寒不热","label":"。但寒不热","type":"item","src":"p025.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问寒热–无汗"}},{"id":"i:。但热不寒","label":"。但热不寒","type":"item","src":"p025.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问寒热–无汗"}},{"id":"i:。口味","label":"。口味","type":"item","src":"p029.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问食欲与食量–问小便"}},{"id":"i:。寒热往来","label":"。寒热往来","type":"item","src":"p025.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问寒热–无汗"}},{"id":"i:。局部汗","label":"。局部汗","type":"item","src":"p028.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 有汗–问口渴与饮水"}},{"id":"i:。恶寒发热","label":"。恶寒发热","type":"item","src":"p025.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问寒热–无汗"}},{"id":"i:。无汗","label":"。无汗","type":"item","src":"p025.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问寒热–无汗"}},{"id":"i:。有汗","label":"。有汗","type":"item","src":"p028.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 有汗–问口渴与饮水"}},{"id":"i:。脉象分类与主病","label":"。脉象分类与主病","type":"item","src":"p033.html","meta":{"四诊":"望诊","出处页":"脉诊 · 脉象分类与主病"}},{"id":"i:。问口渴与饮水","label":"。问口渴与饮水","type":"item","src":"p028.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 有汗–问口渴与饮水"}},{"id":"i:。问周身其他不适","label":"。问周身其他不适","type":"item","src":"p028.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 有汗–问口渴与饮水"}},{"id":"i:。问大便","label":"。问大便","type":"item","src":"p029.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问食欲与食量–问小便"}},{"id":"i:。问小便","label":"。问小便","type":"item","src":"p029.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问食欲与食量–问小便"}},{"id":"i:。问带下","label":"。问带下","type":"item","src":"p030.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问睡眠–问小儿"}},{"id":"i:。问月经","label":"。问月经","type":"item","src":"p030.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问睡眠–问小儿"}},{"id":"i:。问疼痛","label":"。问疼痛","type":"item","src":"p026.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问疼痛"}},{"id":"i:。问食欲与食量","label":"。问食欲与食量","type":"item","src":"p029.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问食欲与食量–问小便"}},{"id":"i:与大纲章序的对应","label":"与大纲章序的对应","type":"item","src":"p012.html","meta":{"四诊":"望诊","出处页":"四诊 · 望闻问切"}},{"id":"i:主诉","label":"主诉","type":"item","src":"p024.html","meta":{"四诊":"问诊","出处页":"问主诉和病史"}},{"id":"i:亡阳","label":"亡阳","type":"item","src":"p046.html","meta":{"出处页":"亡阴与亡阳"}},{"id":"i:亡阳证","label":"亡阳证","type":"item","src":"p046.html","meta":{"出处页":"亡阴与亡阳"}},{"id":"i:亡阴","label":"亡阴","type":"item","src":"p046.html","meta":{"出处页":"亡阴与亡阳"}},{"id":"i:亡阴证","label":"亡阴证","type":"item","src":"p046.html","meta":{"出处页":"亡阴与亡阳"}},{"id":"i:假神","label":"假神","type":"item","src":"p013.html","meta":{"四诊":"望诊","出处页":"整体望诊 · 望神–常色"}},{"id":"i:内容","label":"内容","type":"item","src":"p074.html","meta":{"出处页":"病案：沿革、内容要求与书写格式"}},{"id":"i:大纲要求（本编全量）","label":"大纲要求（本编全量）","type":"item","src":"p012.html","meta":{"四诊":"望诊","出处页":"四诊 · 望闻问切"}},{"id":"i:失神","label":"失神","type":"item","src":"p013.html","meta":{"四诊":"望诊","出处页":"整体望诊 · 望神–常色"}},{"id":"i:实热证","label":"实热证","type":"item","src":"p044.html","meta":{"出处页":"虚实与表里寒热的关系"}},{"id":"i:寒实证","label":"寒实证","type":"item","src":"p044.html","meta":{"出处页":"虚实与表里寒热的关系"}},{"id":"i:寒热真假","label":"寒热真假","type":"item","src":"p040.html","meta":{"出处页":"寒热的关系：错杂、真假与转化"}},{"id":"i:寒热转化","label":"寒热转化","type":"item","src":"p040.html","meta":{"出处页":"寒热的关系：错杂、真假与转化"}},{"id":"i:常色","label":"常色","type":"item","src":"p013.html","meta":{"四诊":"望诊","出处页":"整体望诊 · 望神–常色"}},{"id":"i:形态","label":"形态","type":"item","src":"p016.html","meta":{"四诊":"望诊","出处页":"局部望诊 · 望躯体–形态"}},{"id":"i:得神","label":"得神","type":"item","src":"p013.html","meta":{"四诊":"望诊","出处页":"整体望诊 · 望神–常色"}},{"id":"i:意义","label":"意义","type":"item","src":"p035.html","meta":{"四诊":"望诊","出处页":"按诊 · 方法–按手足"}},{"id":"i:按手足","label":"按手足","type":"item","src":"p035.html","meta":{"四诊":"望诊","出处页":"按诊 · 方法–按手足"}},{"id":"i:按肌肤","label":"按肌肤","type":"item","src":"p035.html","meta":{"四诊":"望诊","出处页":"按诊 · 方法–按手足"}},{"id":"i:按胸腹","label":"按胸腹","type":"item","src":"p036.html","meta":{"四诊":"望诊","出处页":"按诊 · 按胸腹–按腧穴"}},{"id":"i:按腧穴","label":"按腧穴","type":"item","src":"p036.html","meta":{"四诊":"望诊","出处页":"按诊 · 按胸腹–按腧穴"}},{"id":"i:按诊的内容","label":"按诊的内容","type":"item","src":"p035.html","meta":{"四诊":"望诊","出处页":"按诊 · 方法–按手足"}},{"id":"i:教材原文","label":"教材原文","type":"item","src":"p023.html","meta":{"四诊":"望诊","出处页":"问诊方法与一般项目"}},{"id":"i:方法","label":"方法","type":"item","src":"p035.html","meta":{"四诊":"望诊","出处页":"按诊 · 方法–按手足"}},{"id":"i:既往、生活、家族史","label":"既往、生活、家族史","type":"item","src":"p024.html","meta":{"四诊":"问诊","出处页":"问主诉和病史"}},{"id":"i:望五官","label":"望五官","type":"item","src":"p015.html","meta":{"四诊":"望诊","出处页":"局部望诊 · 望头面部–望五官"}},{"id":"i:望呕吐物","label":"望呕吐物","type":"item","src":"p019.html","meta":{"四诊":"望诊","出处页":"望排出物"}},{"id":"i:望四肢","label":"望四肢","type":"item","src":"p016.html","meta":{"四诊":"望诊","出处页":"局部望诊 · 望躯体–形态"}},{"id":"i:望大便","label":"望大便","type":"item","src":"p019.html","meta":{"四诊":"望诊","出处页":"望排出物"}},{"id":"i:望头面部","label":"望头面部","type":"item","src":"p015.html","meta":{"四诊":"望诊","出处页":"局部望诊 · 望头面部–望五官"}},{"id":"i:望姿态","label":"望姿态","type":"item","src":"p014.html","meta":{"四诊":"望诊","出处页":"整体望诊 · 病色–望姿态"}},{"id":"i:望小便","label":"望小便","type":"item","src":"p019.html","meta":{"四诊":"望诊","出处页":"望排出物"}},{"id":"i:望形体","label":"望形体","type":"item","src":"p014.html","meta":{"四诊":"望诊","出处页":"整体望诊 · 病色–望姿态"}},{"id":"i:望指纹的临床意义","label":"望指纹的临床意义","type":"item","src":"p020.html","meta":{"四诊":"望诊","出处页":"望小儿指纹"}},{"id":"i:望指纹的方法","label":"望指纹的方法","type":"item","src":"p020.html","meta":{"四诊":"望诊","出处页":"望小儿指纹"}},{"id":"i:望皮肤","label":"望皮肤","type":"item","src":"p016.html","meta":{"四诊":"望诊","出处页":"局部望诊 · 望躯体–形态"}},{"id":"i:望舌方法与注意事项","label":"望舌方法与注意事项","type":"item","src":"p018.html","meta":{"四诊":"望诊","出处页":"望舌 · 望舌苔–望舌方法与注意事项"}},{"id":"i:望舌的内容","label":"望舌的内容","type":"item","src":"p017.html","meta":{"四诊":"望诊","出处页":"望舌 · 舌与脏腑经络的关系–望舌质"}},{"id":"i:望舌苔","label":"望舌苔","type":"item","src":"p018.html","meta":{"四诊":"望诊","出处页":"望舌 · 望舌苔–望舌方法与注意事项"}},{"id":"i:望舌质","label":"望舌质","type":"item","src":"p017.html","meta":{"四诊":"望诊","出处页":"望舌 · 舌与脏腑经络的关系–望舌质"}},{"id":"i:望色","label":"望色","type":"item","src":"p013.html","meta":{"四诊":"望诊","出处页":"整体望诊 · 望神–常色"}},{"id":"i:望躯体","label":"望躯体","type":"item","src":"p016.html","meta":{"四诊":"望诊","出处页":"局部望诊 · 望躯体–形态"}},{"id":"i:本编怎么读","label":"本编怎么读","type":"item","src":"p012.html","meta":{"四诊":"望诊","出处页":"四诊 · 望闻问切"}},{"id":"i:现病史","label":"现病史","type":"item","src":"p024.html","meta":{"四诊":"问诊","出处页":"问主诉和病史"}},{"id":"i:病色","label":"病色","type":"item","src":"p014.html","meta":{"四诊":"望诊","出处页":"整体望诊 · 病色–望姿态"}},{"id":"i:相兼脉与主病","label":"相兼脉与主病","type":"item","src":"p034.html","meta":{"四诊":"望诊","出处页":"脉诊 · 虚脉类–相兼脉与主病"}},{"id":"i:真阳不足（肾阳不足）","label":"真阳不足（肾阳不足）","type":"item","src":"p045.html","meta":{"出处页":"阴证与阳证、真阴真阳不足"}},{"id":"i:真阴不足","label":"真阴不足","type":"item","src":"p045.html","meta":{"出处页":"阴证与阳证、真阴真阳不足"}},{"id":"i:神志异常","label":"神志异常","type":"item","src":"p013.html","meta":{"四诊":"望诊","出处页":"整体望诊 · 望神–常色"}},{"id":"i:神气不足","label":"神气不足","type":"item","src":"p013.html","meta":{"四诊":"望诊","出处页":"整体望诊 · 望神–常色"}},{"id":"i:第九章 中医医案与病历书写 2 学时 · 权重 4%","label":"第九章 中医医案与病历书写 2 学时 · 权重 4%","type":"item","src":"p071.html","meta":{"出处页":"诊断与病案 · 从证到案"}},{"id":"i:第五章 八纲辨证 7 学时 · 权重 10%","label":"第五章 八纲辨证 7 学时 · 权重 10%","type":"item","src":"p037.html","meta":{"出处页":"八纲 · 定位定性的总纲"}},{"id":"i:第八章 中医诊断思维与应用 4 学时 · 权重 8%","label":"第八章 中医诊断思维与应用 4 学时 · 权重 8%","type":"item","src":"p071.html","meta":{"出处页":"诊断与病案 · 从证到案"}},{"id":"i:舌与脏腑经络的关系","label":"舌与脏腑经络的关系","type":"item","src":"p017.html","meta":{"四诊":"望诊","出处页":"望舌 · 舌与脏腑经络的关系–望舌质"}},{"id":"i:舌质与舌苔的综合诊察","label":"舌质与舌苔的综合诊察","type":"item","src":"p018.html","meta":{"四诊":"望诊","出处页":"望舌 · 望舌苔–望舌方法与注意事项"}},{"id":"i:色泽","label":"色泽","type":"item","src":"p016.html","meta":{"四诊":"望诊","出处页":"局部望诊 · 望躯体–形态"}},{"id":"i:虚实真假","label":"虚实真假","type":"item","src":"p043.html","meta":{"出处页":"虚实的关系"}},{"id":"i:虚实转化","label":"虚实转化","type":"item","src":"p043.html","meta":{"出处页":"虚实的关系"}},{"id":"i:虚寒证","label":"虚寒证","type":"item","src":"p044.html","meta":{"出处页":"虚实与表里寒热的关系"}},{"id":"i:虚热证","label":"虚热证","type":"item","src":"p044.html","meta":{"出处页":"虚实与表里寒热的关系"}},{"id":"i:虚脉类","label":"虚脉类","type":"item","src":"p034.html","meta":{"四诊":"望诊","出处页":"脉诊 · 虚脉类–相兼脉与主病"}},{"id":"i:表实证","label":"表实证","type":"item","src":"p044.html","meta":{"出处页":"虚实与表里寒热的关系"}},{"id":"i:表寒证","label":"表寒证","type":"item","src":"p041.html","meta":{"出处页":"寒热与表里的关系"}},{"id":"i:表热证","label":"表热证","type":"item","src":"p041.html","meta":{"出处页":"寒热与表里的关系"}},{"id":"i:表虚证","label":"表虚证","type":"item","src":"p044.html","meta":{"出处页":"虚实与表里寒热的关系"}},{"id":"i:要求","label":"要求","type":"item","src":"p074.html","meta":{"出处页":"病案：沿革、内容要求与书写格式"}},{"id":"i:辨证的综合运用","label":"辨证的综合运用","type":"item","src":"p072.html","meta":{"出处页":"证候诊断"}},{"id":"i:辨证的要点","label":"辨证的要点","type":"item","src":"p072.html","meta":{"出处页":"证候诊断"}},{"id":"i:里实证","label":"里实证","type":"item","src":"p044.html","meta":{"出处页":"虚实与表里寒热的关系"}},{"id":"i:里寒证","label":"里寒证","type":"item","src":"p041.html","meta":{"出处页":"寒热与表里的关系"}},{"id":"i:里热证","label":"里热证","type":"item","src":"p041.html","meta":{"出处页":"寒热与表里的关系"}},{"id":"i:里虚证","label":"里虚证","type":"item","src":"p044.html","meta":{"出处页":"虚实与表里寒热的关系"}},{"id":"i:问二便","label":"问二便","type":"item","src":"p029.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问食欲与食量–问小便"}},{"id":"i:问周身","label":"问周身","type":"item","src":"p028.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 有汗–问口渴与饮水"}},{"id":"i:问寒热","label":"问寒热","type":"item","src":"p025.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问寒热–无汗"}},{"id":"i:问小儿","label":"问小儿","type":"item","src":"p030.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问睡眠–问小儿"}},{"id":"i:问汗","label":"问汗","type":"item","src":"p025.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问寒热–无汗"}},{"id":"i:问睡眠","label":"问睡眠","type":"item","src":"p030.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问睡眠–问小儿"}},{"id":"i:问经带","label":"问经带","type":"item","src":"p030.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 问睡眠–问小儿"}},{"id":"i:问饮食与口味","label":"问饮食与口味","type":"item","src":"p028.html","meta":{"四诊":"问诊","出处页":"问现在症状 · 有汗–问口渴与饮水"}},{"id":"i:阳证","label":"阳证","type":"item","src":"p045.html","meta":{"出处页":"阴证与阳证、真阴真阳不足"}},{"id":"i:阴证和阳证的鉴别","label":"阴证和阳证的鉴别","type":"item","src":"p045.html","meta":{"出处页":"阴证与阳证、真阴真阳不足"}},{"id":"i:（－）寒热错杂","label":"（－）寒热错杂","type":"item","src":"p040.html","meta":{"出处页":"寒热的关系：错杂、真假与转化"}},{"id":"i:（－）望痰涎","label":"（－）望痰涎","type":"item","src":"p019.html","meta":{"四诊":"望诊","出处页":"望排出物"}},{"id":"i:（－）望神","label":"（－）望神","type":"item","src":"p013.html","meta":{"四诊":"望诊","出处页":"整体望诊 · 望神–常色"}},{"id":"i:（－）虚实错杂","label":"（－）虚实错杂","type":"item","src":"p043.html","meta":{"出处页":"虚实的关系"}},{"id":"i:（－）辨证的方法","label":"（－）辨证的方法","type":"item","src":"p072.html","meta":{"出处页":"证候诊断"}},{"id":"i:（－）阴证","label":"（－）阴证","type":"item","src":"p045.html","meta":{"出处页":"阴证与阳证、真阴真阳不足"}},{"id":"m:切诊","label":"切诊","type":"method","src":"p031.html","meta":{"四诊":"切诊"}},{"id":"m:望诊","label":"望诊","type":"method","src":"p012.html","meta":{"四诊":"望诊"}},{"id":"m:问诊","label":"问诊","type":"method","src":"p023.html","meta":{"四诊":"问诊"}},{"id":"m:闻诊","label":"闻诊","type":"method","src":"p021.html","meta":{"四诊":"闻诊"}},{"id":"p:index.html","label":"封面 · 全书导览","type":"page","src":"index.html","meta":{"分组":"卷首"}},{"id":"p:p002.html","label":"用法与结构","type":"page","src":"p002.html","meta":{"分组":"卷首"}},{"id":"p:p003.html","label":"72 学时怎么分","type":"page","src":"p003.html","meta":{"分组":"卷首"}},{"id":"p:p004.html","label":"走读路径","type":"page","src":"p004.html","meta":{"分组":"卷首"}},{"id":"p:p005.html","label":"口径与边界","type":"page","src":"p005.html","meta":{"分组":"卷首"}},{"id":"p:p006.html","label":"教材目录（原书序次）","type":"page","src":"p006.html","meta":{"分组":"卷首"}},{"id":"p:p007.html","label":"绪论 · 中医诊断学的地基","type":"page","src":"p007.html","meta":{"分组":"绪论"}},{"id":"p:p008.html","label":"中医诊断学发展简史","type":"page","src":"p008.html","meta":{"分组":"绪论","原文汉字":"1,117","大纲章":"绪论"}},{"id":"p:p009.html","label":"诊断学原理","type":"page","src":"p009.html","meta":{"分组":"绪论","原文汉字":"436","大纲章":"绪论"}},{"id":"p:p010.html","label":"诊断学原则","type":"page","src":"p010.html","meta":{"分组":"绪论","原文汉字":"1,216","大纲章":"绪论"}},{"id":"p:p011.html","label":"中医诊断学的主要内容","type":"page","src":"p011.html","meta":{"分组":"绪论","原文汉字":"560","大纲章":"绪论"}},{"id":"p:p012.html","label":"四诊 · 望闻问切","type":"page","src":"p012.html","meta":{"分组":"四诊"}},{"id":"p:p013.html","label":"整体望诊 · 望神–常色","type":"page","src":"p013.html","meta":{"分组":"四诊","原文汉字":"1,636","大纲章":"第一章"}},{"id":"p:p014.html","label":"整体望诊 · 病色–望姿态","type":"page","src":"p014.html","meta":{"分组":"四诊","原文汉字":"1,638","大纲章":"第一章"}},{"id":"p:p015.html","label":"局部望诊 · 望头面部–望五官","type":"page","src":"p015.html","meta":{"分组":"四诊","原文汉字":"2,203","大纲章":"第一章"}},{"id":"p:p016.html","label":"局部望诊 · 望躯体–形态","type":"page","src":"p016.html","meta":{"分组":"四诊","原文汉字":"1,916","大纲章":"第一章"}},{"id":"p:p017.html","label":"望舌 · 舌与脏腑经络的关系–望舌质","type":"page","src":"p017.html","meta":{"分组":"四诊","原文汉字":"2,418","大纲章":"第一章"}},{"id":"p:p018.html","label":"望舌 · 望舌苔–望舌方法与注意事项","type":"page","src":"p018.html","meta":{"分组":"四诊","原文汉字":"2,198","大纲章":"第一章"}},{"id":"p:p019.html","label":"望排出物","type":"page","src":"p019.html","meta":{"分组":"四诊","原文汉字":"950","大纲章":"第一章"}},{"id":"p:p020.html","label":"望小儿指纹","type":"page","src":"p020.html","meta":{"分组":"四诊","原文汉字":"546","大纲章":"第一章"}},{"id":"p:p021.html","label":"听声音","type":"page","src":"p021.html","meta":{"分组":"四诊","原文汉字":"2,771","大纲章":"第二章"}},{"id":"p:p022.html","label":"嗅气味","type":"page","src":"p022.html","meta":{"分组":"四诊","原文汉字":"861","大纲章":"第二章"}},{"id":"p:p023.html","label":"问诊方法与一般项目","type":"page","src":"p023.html","meta":{"分组":"四诊","原文汉字":"1,188","大纲章":"第三章"}},{"id":"p:p024.html","label":"问主诉和病史","type":"page","src":"p024.html","meta":{"分组":"四诊","原文汉字":"1,294","大纲章":"第三章"}},{"id":"p:p025.html","label":"问现在症状 · 问寒热–无汗","type":"page","src":"p025.html","meta":{"分组":"四诊","原文汉字":"2,357","大纲章":"第三章"}},{"id":"p:p026.html","label":"问现在症状 · 问疼痛","type":"page","src":"p026.html","meta":{"分组":"四诊","原文汉字":"2,364","大纲章":"第三章"}},{"id":"p:p027.html","label":"问现在症状（三）","type":"page","src":"p027.html","meta":{"分组":"四诊","原文汉字":"79","大纲章":"第三章"}},{"id":"p:p028.html","label":"问现在症状 · 有汗–问口渴与饮水","type":"page","src":"p028.html","meta":{"分组":"四诊","原文汉字":"2,193","大纲章":"第三章"}},{"id":"p:p029.html","label":"问现在症状 · 问食欲与食量–问小便","type":"page","src":"p029.html","meta":{"分组":"四诊","原文汉字":"1,969","大纲章":"第三章"}},{"id":"p:p030.html","label":"问现在症状 · 问睡眠–问小儿","type":"page","src":"p030.html","meta":{"分组":"四诊","原文汉字":"1,525","大纲章":"第三章"}},{"id":"p:p031.html","label":"脉诊（一）","type":"page","src":"p031.html","meta":{"分组":"四诊","原文汉字":"2,882","大纲章":"第四章"}},{"id":"p:p032.html","label":"脉诊（二）","type":"page","src":"p032.html","meta":{"分组":"四诊","原文汉字":"710","大纲章":"第四章"}},{"id":"p:p033.html","label":"脉诊 · 脉象分类与主病","type":"page","src":"p033.html","meta":{"分组":"四诊","原文汉字":"1,963","大纲章":"第四章"}},{"id":"p:p034.html","label":"脉诊 · 虚脉类–相兼脉与主病","type":"page","src":"p034.html","meta":{"分组":"四诊","原文汉字":"2,110","大纲章":"第四章"}},{"id":"p:p035.html","label":"按诊 · 方法–按手足","type":"page","src":"p035.html","meta":{"分组":"四诊","原文汉字":"1,258","大纲章":"第四章"}},{"id":"p:p036.html","label":"按诊 · 按胸腹–按腧穴","type":"page","src":"p036.html","meta":{"分组":"四诊","原文汉字":"1,235","大纲章":"第四章"}},{"id":"p:p037.html","label":"八纲 · 定位定性的总纲","type":"page","src":"p037.html","meta":{"分组":"八纲"}},{"id":"p:p038.html","label":"表里辨证：表证、里证与半表半里","type":"page","src":"p038.html","meta":{"分组":"八纲","原文汉字":"2,038","大纲章":"第五章"}},{"id":"p:p039.html","label":"寒证与热证","type":"page","src":"p039.html","meta":{"分组":"八纲","原文汉字":"830","大纲章":"第五章"}},{"id":"p:p040.html","label":"寒热的关系：错杂、真假与转化","type":"page","src":"p040.html","meta":{"分组":"八纲","原文汉字":"1,730","大纲章":"第五章"}},{"id":"p:p041.html","label":"寒热与表里的关系","type":"page","src":"p041.html","meta":{"分组":"八纲","原文汉字":"612","大纲章":"第五章"}},{"id":"p:p042.html","label":"虚证与实证","type":"page","src":"p042.html","meta":{"分组":"八纲","原文汉字":"968","大纲章":"第五章"}},{"id":"p:p043.html","label":"虚实的关系","type":"page","src":"p043.html","meta":{"分组":"八纲","原文汉字":"1,297","大纲章":"第五章"}},{"id":"p:p044.html","label":"虚实与表里寒热的关系","type":"page","src":"p044.html","meta":{"分组":"八纲","原文汉字":"1,237","大纲章":"第五章"}},{"id":"p:p045.html","label":"阴证与阳证、真阴真阳不足","type":"page","src":"p045.html","meta":{"分组":"八纲","原文汉字":"1,446","大纲章":"第五章"}},{"id":"p:p046.html","label":"亡阴与亡阳","type":"page","src":"p046.html","meta":{"分组":"八纲","原文汉字":"590","大纲章":"第五章"}},{"id":"p:p047.html","label":"辨证 · 病性与病位","type":"page","src":"p047.html","meta":{"分组":"辨证"}},{"id":"p:p048.html","label":"六淫与疫疠证候","type":"page","src":"p048.html","meta":{"分组":"辨证","原文汉字":"2,528","大纲章":"第六章"}},{"id":"p:p049.html","label":"七情、饮食劳逸与外伤证候","type":"page","src":"p049.html","meta":{"分组":"辨证"}},{"id":"p:p050.html","label":"气病辨证","type":"page","src":"p050.html","meta":{"分组":"辨证","原文汉字":"1,085","大纲章":"第六章"}},{"id":"p:p051.html","label":"血病辨证","type":"page","src":"p051.html","meta":{"分组":"辨证","原文汉字":"1,287","大纲章":"第六章"}},{"id":"p:p052.html","label":"气血同病辨证","type":"page","src":"p052.html","meta":{"分组":"辨证","原文汉字":"1,145","大纲章":"第六章"}},{"id":"p:p053.html","label":"津液病辨证","type":"page","src":"p053.html","meta":{"分组":"辨证","原文汉字":"1,584","大纲章":"第六章"}},{"id":"p:p054.html","label":"肝与胆病辨证 · 肝气郁结证–肝风内动证","type":"page","src":"p054.html","meta":{"分组":"辨证","原文汉字":"2,769","大纲章":"第七章"}},{"id":"p:p055.html","label":"肝与胆病辨证 · 小结与鉴别–胆郁痰扰证","type":"page","src":"p055.html","meta":{"分组":"辨证","原文汉字":"928","大纲章":"第七章"}},{"id":"p:p056.html","label":"心与小肠病辨证","type":"page","src":"p056.html","meta":{"分组":"辨证","原文汉字":"2,853","大纲章":"第七章"}},{"id":"p:p057.html","label":"脾与胃病辨证 · 脾气虚证–胃热证","type":"page","src":"p057.html","meta":{"分组":"辨证","原文汉字":"2,830","大纲章":"第七章"}},{"id":"p:p058.html","label":"脾与胃病辨证 · 小结与鉴别","type":"page","src":"p058.html","meta":{"分组":"辨证","原文汉字":"155","大纲章":"第七章"}},{"id":"p:p059.html","label":"肺与大肠病辨证","type":"page","src":"p059.html","meta":{"分组":"辨证","原文汉字":"2,383","大纲章":"第七章"}},{"id":"p:p060.html","label":"肾与膀胱病辨证","type":"page","src":"p060.html","meta":{"分组":"辨证","原文汉字":"2,321","大纲章":"第七章"}},{"id":"p:p061.html","label":"脏腑兼病辨证 · 心肾不交证–肝胃不和证","type":"page","src":"p061.html","meta":{"分组":"辨证","原文汉字":"2,707","大纲章":"第七章"}},{"id":"p:p062.html","label":"脏腑兼病辨证 · 肝肾阴虚证–肺肾阴虚证","type":"page","src":"p062.html","meta":{"分组":"辨证","原文汉字":"1,372","大纲章":"第七章"}},{"id":"p:p063.html","label":"十二经脉病证 · 手太阴肺经病证–足太阳膀胱经病证","type":"page","src":"p063.html","meta":{"分组":"辨证","原文汉字":"2,624","大纲章":"第七章"}},{"id":"p:p064.html","label":"十二经脉病证 · 足少阴肾经病证–足厥阴肝经病证","type":"page","src":"p064.html","meta":{"分组":"辨证","原文汉字":"1,238","大纲章":"第七章"}},{"id":"p:p065.html","label":"奇经八脉病证","type":"page","src":"p065.html","meta":{"分组":"辨证","原文汉字":"1,473","大纲章":"第七章"}},{"id":"p:p066.html","label":"六经病证的分类 · 太阳病证–太阴病证","type":"page","src":"p066.html","meta":{"分组":"辨证","原文汉字":"2,863","大纲章":"第七章"}},{"id":"p:p067.html","label":"六经病证的分类 · 少阴病证–厥阴病证","type":"page","src":"p067.html","meta":{"分组":"辨证","原文汉字":"698","大纲章":"第七章"}},{"id":"p:p068.html","label":"六经病的传变","type":"page","src":"p068.html","meta":{"分组":"辨证","原文汉字":"713","大纲章":"第七章"}},{"id":"p:p069.html","label":"卫气营血辨证","type":"page","src":"p069.html","meta":{"分组":"辨证","原文汉字":"1,830","大纲章":"第七章"}},{"id":"p:p070.html","label":"三焦辨证","type":"page","src":"p070.html","meta":{"分组":"辨证","原文汉字":"1,735","大纲章":"第七章"}},{"id":"p:p071.html","label":"诊断与病案 · 从证到案","type":"page","src":"p071.html","meta":{"分组":"诊断与病案"}},{"id":"p:p072.html","label":"证候诊断","type":"page","src":"p072.html","meta":{"分组":"诊断与病案","原文汉字":"2,511","大纲章":"第八章"}},{"id":"p:p073.html","label":"疾病诊断与辨病辨证的关系","type":"page","src":"p073.html","meta":{"分组":"诊断与病案","原文汉字":"958","大纲章":"第八章"}},{"id":"p:p074.html","label":"病案：沿革、内容要求与书写格式","type":"page","src":"p074.html","meta":{"分组":"诊断与病案","原文汉字":"1,507","大纲章":"第九章"}},{"id":"p:p075.html","label":"学时分配总表与三条自洽","type":"page","src":"p075.html","meta":{"分组":"大纲台账"}},{"id":"p:p076.html","label":"实训 28 学时怎么排","type":"page","src":"p076.html","meta":{"分组":"大纲台账"}},{"id":"p:p077.html","label":"考核 30／70 与五种题型","type":"page","src":"p077.html","meta":{"分组":"大纲台账"}},{"id":"p:p078.html","label":"国家大纲条目映射与中基分工","type":"page","src":"p078.html","meta":{"分组":"大纲台账"}},{"id":"p:p079.html","label":"版本书目与待核参数","type":"page","src":"p079.html","meta":{"分组":"大纲台账"}},{"id":"p:p080.html","label":"大纲↔教材结构对照","type":"page","src":"p080.html","meta":{"分组":"对照与缺口"}},{"id":"p:p081.html","label":"大纲↔教材九处不一致","type":"page","src":"p081.html","meta":{"分组":"对照与缺口"}},{"id":"p:p082.html","label":"覆盖缺口与待核参数","type":"page","src":"p082.html","meta":{"分组":"对照与缺口"}},{"id":"p:p083.html","label":"30 个自测问","type":"page","src":"p083.html","meta":{"分组":"自测"}},{"id":"p:p084.html","label":"易混点索引","type":"page","src":"p084.html","meta":{"分组":"自测"}},{"id":"pl:代","label":"代脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:促","label":"促脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:实","label":"实脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:弦","label":"弦脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:微","label":"微脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:数","label":"数脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:沉","label":"沉脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:洪","label":"洪脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:浮","label":"浮脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:涩","label":"涩脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:滑","label":"滑脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:细","label":"细脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:结","label":"结脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:缓","label":"缓脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:虚","label":"虚脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"pl:迟","label":"迟脉","type":"pulse","src":"p033.html","meta":{"类别":"常见病理脉象","出处":"p033.html"}},{"id":"q:q1","label":"Q1 · “司外揣内、见微知著、以常达变”各指什么？三者合起来说明中医诊断走的","type":"qa","src":"p083.html#q1","meta":{"问题":"“司外揣内、见微知著、以常达变”各指什么？三者合起来说明中医诊断走的是哪条认识路径？","所属章节":"绪论"}},{"id":"q:q10","label":"Q10 · 但寒不热、但热不寒（壮热/潮热/微热）、寒热往来各主什么？","type":"qa","src":"p083.html#q10","meta":{"问题":"但寒不热、但热不寒（壮热/潮热/微热）、寒热往来各主什么？","所属章节":"第三章 问诊"}},{"id":"q:q11","label":"Q11 · 自汗、盗汗、绝汗、战汗的病机区别？头汗、半身汗、手足心汗各主什么？","type":"qa","src":"p083.html#q11","meta":{"问题":"自汗、盗汗、绝汗、战汗的病机区别？头汗、半身汗、手足心汗各主什么？","所属章节":"第三章 问诊"}},{"id":"q:q12","label":"Q12 · 疼痛性质（胀、刺、冷、灼、隐、重、绞痛）与喜按拒按，各指向什么病性病","type":"qa","src":"p083.html#q12","meta":{"问题":"疼痛性质（胀、刺、冷、灼、隐、重、绞痛）与喜按拒按，各指向什么病性病位？","所属章节":"第三章 问诊"}},{"id":"q:q13","label":"Q13 · 寸口脉“有胃、有神、有根”各指什么？布指与举按寻怎么操作？","type":"qa","src":"p083.html#q13","meta":{"问题":"寸口脉“有胃、有神、有根”各指什么？布指与举按寻怎么操作？","所属章节":"第四章 切诊"}},{"id":"q:q14","label":"Q14 · 浮、沉、迟、数、虚、实六大基础脉的脉象特征与主病各是什么？","type":"qa","src":"p083.html#q14","meta":{"问题":"浮、沉、迟、数、虚、实六大基础脉的脉象特征与主病各是什么？","所属章节":"第四章 切诊"}},{"id":"q:q15","label":"Q15 · 相兼脉的组合规律？什么情况可“舍脉从症”、什么情况“舍症从脉”？","type":"qa","src":"p083.html#q15","meta":{"问题":"相兼脉的组合规律？什么情况可“舍脉从症”、什么情况“舍症从脉”？","所属章节":"第四章 切诊"}},{"id":"q:q16","label":"Q16 · 按肌肤、按手足、按腹部（虚里、脘腹、胁肋、少腹）各能辨什么？","type":"qa","src":"p083.html#q16","meta":{"问题":"按肌肤、按手足、按腹部（虚里、脘腹、胁肋、少腹）各能辨什么？","所属章节":"第四章 切诊"}},{"id":"q:q17","label":"Q17 · 表证与里证怎样鉴别？半表半里证定位在哪、表里出入说明什么？","type":"qa","src":"p083.html#q17","meta":{"问题":"表证与里证怎样鉴别？半表半里证定位在哪、表里出入说明什么？","所属章节":"第五章 八纲辨证"}},{"id":"q:q18","label":"Q18 · 真热假寒、真寒假热、真实假虚、真虚假实的辨证依据？舍从怎么定？","type":"qa","src":"p083.html#q18","meta":{"问题":"真热假寒、真寒假热、真实假虚、真虚假实的辨证依据？舍从怎么定？","所属章节":"第五章 八纲辨证"}},{"id":"q:q19","label":"Q19 · 亡阴与亡阳如何鉴别？为什么单列为急救识别？","type":"qa","src":"p083.html#q19","meta":{"问题":"亡阴与亡阳如何鉴别？为什么单列为急救识别？","所属章节":"第五章 八纲辨证"}},{"id":"q:q2","label":"Q2 · 症、证、病三者的定义与关系？为什么“病证结合”不等于“西医病名＋中医","type":"qa","src":"p083.html#q2","meta":{"问题":"症、证、病三者的定义与关系？为什么“病证结合”不等于“西医病名＋中医证型”？","所属章节":"绪论"}},{"id":"q:q20","label":"Q20 · 风、寒、暑、湿、燥、火（热）淫证的辨证要点各一句？","type":"qa","src":"p083.html#q20","meta":{"问题":"风、寒、暑、湿、燥、火（热）淫证的辨证要点各一句？","所属章节":"第六章 病性辨证"}},{"id":"q:q21","label":"Q21 · 气虚与气陷、气滞与气逆、血瘀与血寒如何分辨？","type":"qa","src":"p083.html#q21","meta":{"问题":"气虚与气陷、气滞与气逆、血瘀与血寒如何分辨？","所属章节":"第六章 病性辨证"}},{"id":"q:q22","label":"Q22 · 痰、饮、水、湿四者怎么区分？气血同病五种（两虚/气滞血瘀/气虚血瘀/","type":"qa","src":"p083.html#q22","meta":{"问题":"痰、饮、水、湿四者怎么区分？气血同病五种（两虚/气滞血瘀/气虚血瘀/气不摄血/气随血脱）各自主症？","所属章节":"第六章 病性辨证"}},{"id":"q:q23","label":"Q23 · 心气虚→心阳虚→心阳暴脱如何递进？痰蒙心神与痰火扰神怎么分？","type":"qa","src":"p083.html#q23","meta":{"问题":"心气虚→心阳虚→心阳暴脱如何递进？痰蒙心神与痰火扰神怎么分？","所属章节":"第七章 病位辨证"}},{"id":"q:q24","label":"Q24 · 脾气虚、脾阳虚、脾虚气陷、脾不统血四者的边界？湿热蕴脾与寒湿困脾怎么","type":"qa","src":"p083.html#q24","meta":{"问题":"脾气虚、脾阳虚、脾虚气陷、脾不统血四者的边界？湿热蕴脾与寒湿困脾怎么分？","所属章节":"第七章 病位辨证"}},{"id":"q:q25","label":"Q25 · 肝气郁结、肝火上炎、肝阳上亢、肝风内动是四级递进吗？各自要点？","type":"qa","src":"p083.html#q25","meta":{"问题":"肝气郁结、肝火上炎、肝阳上亢、肝风内动是四级递进吗？各自要点？","所属章节":"第七章 病位辨证"}},{"id":"q:q26","label":"Q26 · 六经传变有哪几种（循经/越经/表里/直中/合病/并病）？太阳与阳明的","type":"qa","src":"p083.html#q26","meta":{"问题":"六经传变有哪几种（循经/越经/表里/直中/合病/并病）？太阳与阳明的界标？","所属章节":"第七章 病位辨证"}},{"id":"q:q27","label":"Q27 · 卫气营血四分的证候标志与顺传逆传？三焦辨证与六经辨证如何互补？","type":"qa","src":"p083.html#q27","meta":{"问题":"卫气营血四分的证候标志与顺传逆传？三焦辨证与六经辨证如何互补？","所属章节":"第七章 病位辨证"}},{"id":"q:q28","label":"Q28 · 辨症、辨证、辨病、辨人、辨机五层次各解决什么？为什么不能停在“辨病”","type":"qa","src":"p083.html#q28","meta":{"问题":"辨症、辨证、辨病、辨人、辨机五层次各解决什么？为什么不能停在“辨病”？","所属章节":"第八章 中医诊断思维与应用"}},{"id":"q:q29","label":"Q29 · 病案分析题的答题骨架：从四诊资料到诊断结论要写哪几步？","type":"qa","src":"p083.html#q29","meta":{"问题":"病案分析题的答题骨架：从四诊资料到诊断结论要写哪几步？","所属章节":"第八章 中医诊断思维与应用"}},{"id":"q:q3","label":"Q3 · 得神、少神、失神、假神的鉴别要点？假神为何是临终预警？","type":"qa","src":"p083.html#q3","meta":{"问题":"得神、少神、失神、假神的鉴别要点？假神为何是临终预警？","所属章节":"第一章 望诊"}},{"id":"q:q30","label":"Q30 · 中医医案的基本要素有哪些？门诊病历、住院病历与跟师医案的格式差异？","type":"qa","src":"p083.html#q30","meta":{"问题":"中医医案的基本要素有哪些？门诊病历、住院病历与跟师医案的格式差异？","所属章节":"第九章 中医医案与病历书写"}},{"id":"q:q4","label":"Q4 · 五色主病各主什么？“见红即火”错在哪一步？","type":"qa","src":"p083.html#q4","meta":{"问题":"五色主病各主什么？“见红即火”错在哪一步？","所属章节":"第一章 望诊"}},{"id":"q:q5","label":"Q5 · 淡白、红、绛、紫四色舌与胖大、瘦薄、裂纹、齿痕、点刺五种舌形各主什么","type":"qa","src":"p083.html#q5","meta":{"问题":"淡白、红、绛、紫四色舌与胖大、瘦薄、裂纹、齿痕、点刺五种舌形各主什么？","所属章节":"第一章 望诊"}},{"id":"q:q6","label":"Q6 · 苔质六项（厚薄、润燥、腐腻、剥落、偏全、真假）与苔色三类（白、黄、灰","type":"qa","src":"p083.html#q6","meta":{"问题":"苔质六项（厚薄、润燥、腐腻、剥落、偏全、真假）与苔色三类（白、黄、灰黑）各主什么？","所属章节":"第一章 望诊"}},{"id":"q:q7","label":"Q7 · 谵语、郑声、独语、狂言如何分虚实？","type":"qa","src":"p083.html#q7","meta":{"问题":"谵语、郑声、独语、狂言如何分虚实？","所属章节":"第二章 闻诊"}},{"id":"q:q8","label":"Q8 · 咳声重浊、干咳、顿咳、犬吠样咳各提示什么？口气与病室之气常见指向？","type":"qa","src":"p083.html#q8","meta":{"问题":"咳声重浊、干咳、顿咳、犬吠样咳各提示什么？口气与病室之气常见指向？","所属章节":"第二章 闻诊"}},{"id":"q:q9","label":"Q9 · 主诉的规范写法是什么？为什么不能写诊断名或西医病名？","type":"qa","src":"p083.html#q9","meta":{"问题":"主诉的规范写法是什么？为什么不能写诊断名或西医病名？","所属章节":"第三章 问诊"}},{"id":"s:下焦病证","label":"下焦病证","type":"syndrome","src":"p070.html","meta":{"出处页":"三焦辨证"}},{"id":"s:中气下陷证","label":"中气下陷证","type":"syndrome","src":"p057.html","meta":{"出处页":"脾与胃病辨证 · 脾气虚证–胃热证"}},{"id":"s:中焦病证","label":"中焦病证","type":"syndrome","src":"p070.html","meta":{"出处页":"三焦辨证"}},{"id":"s:任脉病证","label":"任脉病证","type":"syndrome","src":"p065.html","meta":{"出处页":"奇经八脉病证"}},{"id":"s:劳逸所伤证","label":"劳逸所伤证","type":"syndrome","src":"p049.html","meta":{"出处页":"七情、饮食劳逸与外伤证候"}},{"id":"s:厥阴病证","label":"厥阴病证","type":"syndrome","src":"p067.html","meta":{"出处页":"六经病证的分类 · 少阴病证–厥阴病证"}},{"id":"s:大肠液亏证","label":"大肠液亏证","type":"syndrome","src":"p059.html","meta":{"出处页":"肺与大肠病辨证"}},{"id":"s:大肠湿热证","label":"大肠湿热证","type":"syndrome","src":"p059.html","meta":{"出处页":"肺与大肠病辨证"}},{"id":"s:太阳经证","label":"太阳经证","type":"syndrome","src":"p066.html","meta":{"出处页":"六经病证的分类 · 太阳病证–太阴病证"}},{"id":"s:太阳腑证","label":"太阳腑证","type":"syndrome","src":"p066.html","meta":{"出处页":"六经病证的分类 · 太阳病证–太阴病证"}},{"id":"s:太阴病证","label":"太阴病证","type":"syndrome","src":"p066.html","meta":{"出处页":"六经病证的分类 · 太阳病证–太阴病证"}},{"id":"s:寒凝肝脉证","label":"寒凝肝脉证","type":"syndrome","src":"p055.html","meta":{"出处页":"肝与胆病辨证 · 小结与鉴别–胆郁痰扰证"}},{"id":"s:寒湿困脾证","label":"寒湿困脾证","type":"syndrome","src":"p057.html","meta":{"出处页":"脾与胃病辨证 · 脾气虚证–胃热证"}},{"id":"s:小肠实热证","label":"小肠实热证","type":"syndrome","src":"p056.html","meta":{"出处页":"心与小肠病辨证"}},{"id":"s:少阳病证","label":"少阳病证","type":"syndrome","src":"p066.html","meta":{"出处页":"六经病证的分类 · 太阳病证–太阴病证"}},{"id":"s:少阴病证","label":"少阴病证","type":"syndrome","src":"p067.html","meta":{"出处页":"六经病证的分类 · 少阴病证–厥阴病证"}},{"id":"s:带脉病证","label":"带脉病证","type":"syndrome","src":"p065.html","meta":{"出处页":"奇经八脉病证"}},{"id":"s:心火亢盛证","label":"心火亢盛证","type":"syndrome","src":"p056.html","meta":{"出处页":"心与小肠病辨证"}},{"id":"s:心肝血虚证","label":"心肝血虚证","type":"syndrome","src":"p061.html","meta":{"出处页":"脏腑兼病辨证 · 心肾不交证–肝胃不和证"}},{"id":"s:心肺气虚证","label":"心肺气虚证","type":"syndrome","src":"p061.html","meta":{"出处页":"脏腑兼病辨证 · 心肾不交证–肝胃不和证"}},{"id":"s:心肾阳虚证","label":"心肾阳虚证","type":"syndrome","src":"p061.html","meta":{"出处页":"脏腑兼病辨证 · 心肾不交证–肝胃不和证"}},{"id":"s:心脉痹阻证","label":"心脉痹阻证","type":"syndrome","src":"p056.html","meta":{"出处页":"心与小肠病辨证"}},{"id":"s:心脾两虚证","label":"心脾两虚证","type":"syndrome","src":"p061.html","meta":{"出处页":"脏腑兼病辨证 · 心肾不交证–肝胃不和证"}},{"id":"s:心血虚与心阴虚证","label":"心血虚与心阴虚证","type":"syndrome","src":"p056.html","meta":{"出处页":"心与小肠病辨证"}},{"id":"s:总脉病证","label":"总脉病证","type":"syndrome","src":"p065.html","meta":{"出处页":"奇经八脉病证"}},{"id":"s:房室所伤证","label":"房室所伤证","type":"syndrome","src":"p049.html","meta":{"出处页":"七情、饮食劳逸与外伤证候"}},{"id":"s:手厥阴心包经病证","label":"手厥阴心包经病证","type":"syndrome","src":"p064.html","meta":{"出处页":"十二经脉病证 · 足少阴肾经病证–足厥阴肝经病证"}},{"id":"s:手太阳小肠经病证","label":"手太阳小肠经病证","type":"syndrome","src":"p063.html","meta":{"出处页":"十二经脉病证 · 手太阴肺经病证–足太阳膀胱经病证"}},{"id":"s:手少阳三焦经病证","label":"手少阳三焦经病证","type":"syndrome","src":"p064.html","meta":{"出处页":"十二经脉病证 · 足少阴肾经病证–足厥阴肝经病证"}},{"id":"s:手少阴心经病证","label":"手少阴心经病证","type":"syndrome","src":"p063.html","meta":{"出处页":"十二经脉病证 · 手太阴肺经病证–足太阳膀胱经病证"}},{"id":"s:手阳明大肠经病证","label":"手阳明大肠经病证","type":"syndrome","src":"p063.html","meta":{"出处页":"十二经脉病证 · 手太阴肺经病证–足太阳膀胱经病证"}},{"id":"s:气不摄血证","label":"气不摄血证","type":"syndrome","src":"p052.html","meta":{"出处页":"气血同病辨证"}},{"id":"s:气滞证","label":"气滞证","type":"syndrome","src":"p050.html","meta":{"出处页":"气病辨证"}},{"id":"s:气虚血瘀证","label":"气虚血瘀证","type":"syndrome","src":"p052.html","meta":{"出处页":"气血同病辨证"}},{"id":"s:气虚证","label":"气虚证","type":"syndrome","src":"p050.html","meta":{"出处页":"气病辨证"}},{"id":"s:气血两虚证","label":"气血两虚证","type":"syndrome","src":"p052.html","meta":{"出处页":"气血同病辨证"}},{"id":"s:气逆证","label":"气逆证","type":"syndrome","src":"p050.html","meta":{"出处页":"气病辨证"}},{"id":"s:气陷证","label":"气陷证","type":"syndrome","src":"p050.html","meta":{"出处页":"气病辨证"}},{"id":"s:气随血脱证","label":"气随血脱证","type":"syndrome","src":"p052.html","meta":{"出处页":"气血同病辨证"}},{"id":"s:水液停聚证","label":"水液停聚证","type":"syndrome","src":"p053.html","meta":{"出处页":"津液病辨证"}},{"id":"s:湿热蕴脾证","label":"湿热蕴脾证","type":"syndrome","src":"p057.html","meta":{"出处页":"脾与胃病辨证 · 脾气虚证–胃热证"}},{"id":"s:燥邪犯肺证","label":"燥邪犯肺证","type":"syndrome","src":"p059.html","meta":{"出处页":"肺与大肠病辨证"}},{"id":"s:痰湿阻肺证","label":"痰湿阻肺证","type":"syndrome","src":"p059.html","meta":{"出处页":"肺与大肠病辨证"}},{"id":"s:痰火扰心证","label":"痰火扰心证","type":"syndrome","src":"p056.html","meta":{"出处页":"心与小肠病辨证"}},{"id":"s:痰迷心窍证","label":"痰迷心窍证","type":"syndrome","src":"p056.html","meta":{"出处页":"心与小肠病辨证"}},{"id":"s:督脉病证","label":"督脉病证","type":"syndrome","src":"p065.html","meta":{"出处页":"奇经八脉病证"}},{"id":"s:肝火上炎证","label":"肝火上炎证","type":"syndrome","src":"p054.html","meta":{"出处页":"肝与胆病辨证 · 肝气郁结证–肝风内动证"}},{"id":"s:肝火犯肺证","label":"肝火犯肺证","type":"syndrome","src":"p061.html","meta":{"出处页":"脏腑兼病辨证 · 心肾不交证–肝胃不和证"}},{"id":"s:肝肾阴虚证","label":"肝肾阴虚证","type":"syndrome","src":"p062.html","meta":{"出处页":"脏腑兼病辨证 · 肝肾阴虚证–肺肾阴虚证"}},{"id":"s:肝胃不和证","label":"肝胃不和证","type":"syndrome","src":"p061.html","meta":{"出处页":"脏腑兼病辨证 · 心肾不交证–肝胃不和证"}},{"id":"s:肝胆湿热证","label":"肝胆湿热证","type":"syndrome","src":"p055.html","meta":{"出处页":"肝与胆病辨证 · 小结与鉴别–胆郁痰扰证"}},{"id":"s:肝脾调证","label":"肝脾调证","type":"syndrome","src":"p061.html","meta":{"出处页":"脏腑兼病辨证 · 心肾不交证–肝胃不和证"}},{"id":"s:肝血虚证","label":"肝血虚证","type":"syndrome","src":"p054.html","meta":{"出处页":"肝与胆病辨证 · 肝气郁结证–肝风内动证"}},{"id":"s:肝阳上亢证","label":"肝阳上亢证","type":"syndrome","src":"p054.html","meta":{"出处页":"肝与胆病辨证 · 肝气郁结证–肝风内动证"}},{"id":"s:肝阴虚证","label":"肝阴虚证","type":"syndrome","src":"p054.html","meta":{"出处页":"肝与胆病辨证 · 肝气郁结证–肝风内动证"}},{"id":"s:肝风内动证","label":"肝风内动证","type":"syndrome","src":"p054.html","meta":{"出处页":"肝与胆病辨证 · 肝气郁结证–肝风内动证"}},{"id":"s:肠虚滑泄证","label":"肠虚滑泄证","type":"syndrome","src":"p059.html","meta":{"出处页":"肺与大肠病辨证"}},{"id":"s:肺肾阴虚证","label":"肺肾阴虚证","type":"syndrome","src":"p062.html","meta":{"出处页":"脏腑兼病辨证 · 肝肾阴虚证–肺肾阴虚证"}},{"id":"s:肺阴虚证","label":"肺阴虚证","type":"syndrome","src":"p059.html","meta":{"出处页":"肺与大肠病辨证"}},{"id":"s:肾不纳气证","label":"肾不纳气证","type":"syndrome","src":"p060.html","meta":{"出处页":"肾与膀胱病辨证"}},{"id":"s:肾气不固证","label":"肾气不固证","type":"syndrome","src":"p060.html","meta":{"出处页":"肾与膀胱病辨证"}},{"id":"s:肾精不足证","label":"肾精不足证","type":"syndrome","src":"p060.html","meta":{"出处页":"肾与膀胱病辨证"}},{"id":"s:肾阳虚证","label":"肾阳虚证","type":"syndrome","src":"p060.html","meta":{"出处页":"肾与膀胱病辨证"}},{"id":"s:肾阴虚证","label":"肾阴虚证","type":"syndrome","src":"p060.html","meta":{"出处页":"肾与膀胱病辨证"}},{"id":"s:胃寒证","label":"胃寒证","type":"syndrome","src":"p057.html","meta":{"出处页":"脾与胃病辨证 · 脾气虚证–胃热证"}},{"id":"s:胃热证","label":"胃热证","type":"syndrome","src":"p057.html","meta":{"出处页":"脾与胃病辨证 · 脾气虚证–胃热证"}},{"id":"s:胃阴虚证","label":"胃阴虚证","type":"syndrome","src":"p057.html","meta":{"出处页":"脾与胃病辨证 · 脾气虚证–胃热证"}},{"id":"s:胆郁痰扰证","label":"胆郁痰扰证","type":"syndrome","src":"p055.html","meta":{"出处页":"肝与胆病辨证 · 小结与鉴别–胆郁痰扰证"}},{"id":"s:脾不统血证","label":"脾不统血证","type":"syndrome","src":"p057.html","meta":{"出处页":"脾与胃病辨证 · 脾气虚证–胃热证"}},{"id":"s:脾气虚证","label":"脾气虚证","type":"syndrome","src":"p057.html","meta":{"出处页":"脾与胃病辨证 · 脾气虚证–胃热证"}},{"id":"s:脾肺气虚证","label":"脾肺气虚证","type":"syndrome","src":"p062.html","meta":{"出处页":"脏腑兼病辨证 · 肝肾阴虚证–肺肾阴虚证"}},{"id":"s:脾肾阳虚证","label":"脾肾阳虚证","type":"syndrome","src":"p062.html","meta":{"出处页":"脏腑兼病辨证 · 肝肾阴虚证–肺肾阴虚证"}},{"id":"s:脾阳虚证","label":"脾阳虚证","type":"syndrome","src":"p057.html","meta":{"出处页":"脾与胃病辨证 · 脾气虚证–胃热证"}},{"id":"s:膀胱湿热证","label":"膀胱湿热证","type":"syndrome","src":"p060.html","meta":{"出处页":"肾与膀胱病辨证"}},{"id":"s:虫兽所伤证","label":"虫兽所伤证","type":"syndrome","src":"p049.html","meta":{"出处页":"七情、饮食劳逸与外伤证候"}},{"id":"s:血寒证","label":"血寒证","type":"syndrome","src":"p051.html","meta":{"出处页":"血病辨证"}},{"id":"s:血热证","label":"血热证","type":"syndrome","src":"p051.html","meta":{"出处页":"血病辨证"}},{"id":"s:血瘀证","label":"血瘀证","type":"syndrome","src":"p051.html","meta":{"出处页":"血病辨证"}},{"id":"s:足厥阴肝经病证","label":"足厥阴肝经病证","type":"syndrome","src":"p064.html","meta":{"出处页":"十二经脉病证 · 足少阴肾经病证–足厥阴肝经病证"}},{"id":"s:足太阳膀胱经病证","label":"足太阳膀胱经病证","type":"syndrome","src":"p063.html","meta":{"出处页":"十二经脉病证 · 手太阴肺经病证–足太阳膀胱经病证"}},{"id":"s:足太阴脾经病证","label":"足太阴脾经病证","type":"syndrome","src":"p063.html","meta":{"出处页":"十二经脉病证 · 手太阴肺经病证–足太阳膀胱经病证"}},{"id":"s:足少阳胆经病证","label":"足少阳胆经病证","type":"syndrome","src":"p064.html","meta":{"出处页":"十二经脉病证 · 足少阴肾经病证–足厥阴肝经病证"}},{"id":"s:足少阴肾经病证","label":"足少阴肾经病证","type":"syndrome","src":"p064.html","meta":{"出处页":"十二经脉病证 · 足少阴肾经病证–足厥阴肝经病证"}},{"id":"s:足阳明胃经病证","label":"足阳明胃经病证","type":"syndrome","src":"p063.html","meta":{"出处页":"十二经脉病证 · 手太阴肺经病证–足太阳膀胱经病证"}},{"id":"s:阳明病证","label":"阳明病证","type":"syndrome","src":"p066.html","meta":{"出处页":"六经病证的分类 · 太阳病证–太阴病证"}},{"id":"s:风寒犯肺证","label":"风寒犯肺证","type":"syndrome","src":"p059.html","meta":{"出处页":"肺与大肠病辨证"}},{"id":"s:风热犯肺证","label":"风热犯肺证","type":"syndrome","src":"p059.html","meta":{"出处页":"肺与大肠病辨证"}},{"id":"s:食滞胃脘证","label":"食滞胃脘证","type":"syndrome","src":"p057.html","meta":{"出处页":"脾与胃病辨证 · 脾气虚证–胃热证"}},{"id":"s:饮食所伤证","label":"饮食所伤证","type":"syndrome","src":"p049.html","meta":{"出处页":"七情、饮食劳逸与外伤证候"}},{"id":"u:第一章 望诊","label":"第一章 望诊","type":"unit","src":"p003.html","meta":{"学时":"10","笔试权重":"12%","本站节页":"8 页","起读":"整体望诊 · 望神–常色","类别":"自测章节"}},{"id":"u:第七章 病位辨证","label":"第七章 病位辨证","type":"unit","src":"p003.html","meta":{"学时":"17","笔试权重":"28%","本站节页":"17 页","起读":"肝与胆病辨证 · 肝气郁结证–肝风内动证","类别":"自测章节"}},{"id":"u:第三章 问诊","label":"第三章 问诊","type":"unit","src":"p003.html","meta":{"学时":"9","笔试权重":"10%","本站节页":"8 页","起读":"问诊方法与一般项目","类别":"自测章节"}},{"id":"u:第九章 中医医案与病历书写","label":"第九章 中医医案与病历书写","type":"unit","src":"p003.html","meta":{"学时":"2","笔试权重":"4%","本站节页":"1 页","起读":"病案：沿革、内容要求与书写格式","类别":"自测章节"}},{"id":"u:第二章 闻诊","label":"第二章 闻诊","type":"unit","src":"p003.html","meta":{"学时":"3","笔试权重":"4%","本站节页":"2 页","起读":"听声音","类别":"自测章节"}},{"id":"u:第五章 八纲辨证","label":"第五章 八纲辨证","type":"unit","src":"p003.html","meta":{"学时":"7","笔试权重":"10%","本站节页":"9 页","起读":"表里辨证：表证、里证与半表半里","类别":"自测章节"}},{"id":"u:第八章 中医诊断思维与应用","label":"第八章 中医诊断思维与应用","type":"unit","src":"p003.html","meta":{"学时":"4","笔试权重":"8%","本站节页":"2 页","起读":"证候诊断","类别":"自测章节"}},{"id":"u:第六章 病性辨证","label":"第六章 病性辨证","type":"unit","src":"p003.html","meta":{"学时":"8","笔试权重":"10%","本站节页":"5 页","起读":"六淫与疫疠证候","类别":"自测章节"}},{"id":"u:第四章 切诊","label":"第四章 切诊","type":"unit","src":"p003.html","meta":{"学时":"10","笔试权重":"12%","本站节页":"6 页","起读":"脉诊（一）","类别":"自测章节"}},{"id":"u:绪论","label":"绪论","type":"unit","src":"p003.html","meta":{"学时":"2","笔试权重":"2%","本站节页":"4 页","起读":"中医诊断学发展简史","类别":"自测章节"}}],"edges":[{"s":"g:g0","t":"p:index.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g0","t":"p:p002.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"p:index.html","t":"p:p002.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g0","t":"p:p003.html","rel":"包含页","src":"p002.html","views":["nav"]},{"s":"p:p002.html","t":"p:p003.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g0","t":"p:p004.html","rel":"包含页","src":"p003.html","views":["nav"]},{"s":"p:p003.html","t":"p:p004.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g0","t":"p:p005.html","rel":"包含页","src":"p004.html","views":["nav"]},{"s":"p:p004.html","t":"p:p005.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g0","t":"p:p006.html","rel":"包含页","src":"p005.html","views":["nav"]},{"s":"p:p005.html","t":"p:p006.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g1","t":"p:index.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g1","t":"p:p007.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"p:index.html","t":"p:p007.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g1","t":"p:p008.html","rel":"包含页","src":"p007.html","views":["nav"]},{"s":"p:p007.html","t":"p:p008.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g1","t":"p:p009.html","rel":"包含页","src":"p008.html","views":["nav"]},{"s":"p:p008.html","t":"p:p009.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g1","t":"p:p010.html","rel":"包含页","src":"p009.html","views":["nav"]},{"s":"p:p009.html","t":"p:p010.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g1","t":"p:p011.html","rel":"包含页","src":"p010.html","views":["nav"]},{"s":"p:p010.html","t":"p:p011.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:index.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p012.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"p:index.html","t":"p:p012.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p013.html","rel":"包含页","src":"p012.html","views":["nav"]},{"s":"p:p012.html","t":"p:p013.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p014.html","rel":"包含页","src":"p013.html","views":["nav"]},{"s":"p:p013.html","t":"p:p014.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p015.html","rel":"包含页","src":"p014.html","views":["nav"]},{"s":"p:p014.html","t":"p:p015.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p016.html","rel":"包含页","src":"p015.html","views":["nav"]},{"s":"p:p015.html","t":"p:p016.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p017.html","rel":"包含页","src":"p016.html","views":["nav"]},{"s":"p:p016.html","t":"p:p017.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p018.html","rel":"包含页","src":"p017.html","views":["nav"]},{"s":"p:p017.html","t":"p:p018.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p019.html","rel":"包含页","src":"p018.html","views":["nav"]},{"s":"p:p018.html","t":"p:p019.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p020.html","rel":"包含页","src":"p019.html","views":["nav"]},{"s":"p:p019.html","t":"p:p020.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p021.html","rel":"包含页","src":"p020.html","views":["nav"]},{"s":"p:p020.html","t":"p:p021.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p022.html","rel":"包含页","src":"p021.html","views":["nav"]},{"s":"p:p021.html","t":"p:p022.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p023.html","rel":"包含页","src":"p022.html","views":["nav"]},{"s":"p:p022.html","t":"p:p023.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p024.html","rel":"包含页","src":"p023.html","views":["nav"]},{"s":"p:p023.html","t":"p:p024.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p025.html","rel":"包含页","src":"p024.html","views":["nav"]},{"s":"p:p024.html","t":"p:p025.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p026.html","rel":"包含页","src":"p025.html","views":["nav"]},{"s":"p:p025.html","t":"p:p026.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p027.html","rel":"包含页","src":"p026.html","views":["nav"]},{"s":"p:p026.html","t":"p:p027.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p028.html","rel":"包含页","src":"p027.html","views":["nav"]},{"s":"p:p027.html","t":"p:p028.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p029.html","rel":"包含页","src":"p028.html","views":["nav"]},{"s":"p:p028.html","t":"p:p029.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p030.html","rel":"包含页","src":"p029.html","views":["nav"]},{"s":"p:p029.html","t":"p:p030.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p031.html","rel":"包含页","src":"p030.html","views":["nav"]},{"s":"p:p030.html","t":"p:p031.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p032.html","rel":"包含页","src":"p031.html","views":["nav"]},{"s":"p:p031.html","t":"p:p032.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p033.html","rel":"包含页","src":"p032.html","views":["nav"]},{"s":"p:p032.html","t":"p:p033.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p034.html","rel":"包含页","src":"p033.html","views":["nav"]},{"s":"p:p033.html","t":"p:p034.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p035.html","rel":"包含页","src":"p034.html","views":["nav"]},{"s":"p:p034.html","t":"p:p035.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g2","t":"p:p036.html","rel":"包含页","src":"p035.html","views":["nav"]},{"s":"p:p035.html","t":"p:p036.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:index.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p037.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"p:index.html","t":"p:p037.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p038.html","rel":"包含页","src":"p037.html","views":["nav"]},{"s":"p:p037.html","t":"p:p038.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p039.html","rel":"包含页","src":"p038.html","views":["nav"]},{"s":"p:p038.html","t":"p:p039.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p040.html","rel":"包含页","src":"p039.html","views":["nav"]},{"s":"p:p039.html","t":"p:p040.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p041.html","rel":"包含页","src":"p040.html","views":["nav"]},{"s":"p:p040.html","t":"p:p041.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p042.html","rel":"包含页","src":"p041.html","views":["nav"]},{"s":"p:p041.html","t":"p:p042.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p043.html","rel":"包含页","src":"p042.html","views":["nav"]},{"s":"p:p042.html","t":"p:p043.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p044.html","rel":"包含页","src":"p043.html","views":["nav"]},{"s":"p:p043.html","t":"p:p044.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p045.html","rel":"包含页","src":"p044.html","views":["nav"]},{"s":"p:p044.html","t":"p:p045.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g3","t":"p:p046.html","rel":"包含页","src":"p045.html","views":["nav"]},{"s":"p:p045.html","t":"p:p046.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:index.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p047.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"p:index.html","t":"p:p047.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p048.html","rel":"包含页","src":"p047.html","views":["nav"]},{"s":"p:p047.html","t":"p:p048.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p049.html","rel":"包含页","src":"p048.html","views":["nav"]},{"s":"p:p048.html","t":"p:p049.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p050.html","rel":"包含页","src":"p049.html","views":["nav"]},{"s":"p:p049.html","t":"p:p050.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p051.html","rel":"包含页","src":"p050.html","views":["nav"]},{"s":"p:p050.html","t":"p:p051.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p052.html","rel":"包含页","src":"p051.html","views":["nav"]},{"s":"p:p051.html","t":"p:p052.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p053.html","rel":"包含页","src":"p052.html","views":["nav"]},{"s":"p:p052.html","t":"p:p053.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p054.html","rel":"包含页","src":"p053.html","views":["nav"]},{"s":"p:p053.html","t":"p:p054.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p055.html","rel":"包含页","src":"p054.html","views":["nav"]},{"s":"p:p054.html","t":"p:p055.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p056.html","rel":"包含页","src":"p055.html","views":["nav"]},{"s":"p:p055.html","t":"p:p056.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p057.html","rel":"包含页","src":"p056.html","views":["nav"]},{"s":"p:p056.html","t":"p:p057.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p058.html","rel":"包含页","src":"p057.html","views":["nav"]},{"s":"p:p057.html","t":"p:p058.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p059.html","rel":"包含页","src":"p058.html","views":["nav"]},{"s":"p:p058.html","t":"p:p059.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p060.html","rel":"包含页","src":"p059.html","views":["nav"]},{"s":"p:p059.html","t":"p:p060.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p061.html","rel":"包含页","src":"p060.html","views":["nav"]},{"s":"p:p060.html","t":"p:p061.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p062.html","rel":"包含页","src":"p061.html","views":["nav"]},{"s":"p:p061.html","t":"p:p062.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p063.html","rel":"包含页","src":"p062.html","views":["nav"]},{"s":"p:p062.html","t":"p:p063.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p064.html","rel":"包含页","src":"p063.html","views":["nav"]},{"s":"p:p063.html","t":"p:p064.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p065.html","rel":"包含页","src":"p064.html","views":["nav"]},{"s":"p:p064.html","t":"p:p065.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p066.html","rel":"包含页","src":"p065.html","views":["nav"]},{"s":"p:p065.html","t":"p:p066.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p067.html","rel":"包含页","src":"p066.html","views":["nav"]},{"s":"p:p066.html","t":"p:p067.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p068.html","rel":"包含页","src":"p067.html","views":["nav"]},{"s":"p:p067.html","t":"p:p068.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p069.html","rel":"包含页","src":"p068.html","views":["nav"]},{"s":"p:p068.html","t":"p:p069.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g4","t":"p:p070.html","rel":"包含页","src":"p069.html","views":["nav"]},{"s":"p:p069.html","t":"p:p070.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g5","t":"p:index.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g5","t":"p:p071.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"p:index.html","t":"p:p071.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g5","t":"p:p072.html","rel":"包含页","src":"p071.html","views":["nav"]},{"s":"p:p071.html","t":"p:p072.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g5","t":"p:p073.html","rel":"包含页","src":"p072.html","views":["nav"]},{"s":"p:p072.html","t":"p:p073.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g5","t":"p:p074.html","rel":"包含页","src":"p073.html","views":["nav"]},{"s":"p:p073.html","t":"p:p074.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g6","t":"p:index.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g6","t":"p:p075.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"p:index.html","t":"p:p075.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g6","t":"p:p076.html","rel":"包含页","src":"p075.html","views":["nav"]},{"s":"p:p075.html","t":"p:p076.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g6","t":"p:p077.html","rel":"包含页","src":"p076.html","views":["nav"]},{"s":"p:p076.html","t":"p:p077.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g6","t":"p:p078.html","rel":"包含页","src":"p077.html","views":["nav"]},{"s":"p:p077.html","t":"p:p078.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g6","t":"p:p079.html","rel":"包含页","src":"p078.html","views":["nav"]},{"s":"p:p078.html","t":"p:p079.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g7","t":"p:index.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g7","t":"p:p080.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"p:index.html","t":"p:p080.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g7","t":"p:p081.html","rel":"包含页","src":"p080.html","views":["nav"]},{"s":"p:p080.html","t":"p:p081.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g7","t":"p:p082.html","rel":"包含页","src":"p081.html","views":["nav"]},{"s":"p:p081.html","t":"p:p082.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g8","t":"p:index.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"g:g8","t":"p:p083.html","rel":"包含页","src":"index.html","views":["nav"]},{"s":"p:index.html","t":"p:p083.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"g:g8","t":"p:p084.html","rel":"包含页","src":"p083.html","views":["nav"]},{"s":"p:p083.html","t":"p:p084.html","rel":"阅读顺序","src":"index.html","views":["nav"]},{"s":"u:绪论","t":"p:p008.html","rel":"起读节页","src":"p003.html","views":["main"]},{"s":"u:第一章 望诊","t":"p:p013.html","rel":"起读节页","src":"p003.html","views":["main"]},{"s":"u:第二章 闻诊","t":"p:p021.html","rel":"起读节页","src":"p003.html","views":["main"]},{"s":"u:第三章 问诊","t":"p:p023.html","rel":"起读节页","src":"p003.html","views":["main"]},{"s":"u:第四章 切诊","t":"p:p031.html","rel":"起读节页","src":"p003.html","views":["main"]},{"s":"u:第五章 八纲辨证","t":"p:p038.html","rel":"起读节页","src":"p003.html","views":["main"]},{"s":"u:第六章 病性辨证","t":"p:p048.html","rel":"起读节页","src":"p003.html","views":["main"]},{"s":"u:第七章 病位辨证","t":"p:p054.html","rel":"起读节页","src":"p003.html","views":["main"]},{"s":"u:第八章 中医诊断思维与应用","t":"p:p072.html","rel":"起读节页","src":"p003.html","views":["main"]},{"s":"u:第九章 中医医案与病历书写","t":"p:p074.html","rel":"起读节页","src":"p003.html","views":["main"]},{"s":"u:绪论","t":"p:p008.html","rel":"教材节页归属","src":"p007.html","views":["nav"]},{"s":"u:绪论","t":"p:p009.html","rel":"教材节页归属","src":"p007.html","views":["nav"]},{"s":"u:绪论","t":"p:p010.html","rel":"教材节页归属","src":"p007.html","views":["nav"]},{"s":"u:绪论","t":"p:p011.html","rel":"教材节页归属","src":"p007.html","views":["nav"]},{"s":"u:第一章 望诊","t":"p:p013.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第一章 望诊","t":"p:p014.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第一章 望诊","t":"p:p015.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第一章 望诊","t":"p:p016.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第一章 望诊","t":"p:p017.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第一章 望诊","t":"p:p018.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第一章 望诊","t":"p:p019.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第一章 望诊","t":"p:p020.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第二章 闻诊","t":"p:p021.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第二章 闻诊","t":"p:p022.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第三章 问诊","t":"p:p023.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第三章 问诊","t":"p:p024.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第三章 问诊","t":"p:p025.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第三章 问诊","t":"p:p026.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第三章 问诊","t":"p:p027.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第三章 问诊","t":"p:p028.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第三章 问诊","t":"p:p029.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第三章 问诊","t":"p:p030.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第四章 切诊","t":"p:p031.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第四章 切诊","t":"p:p032.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第四章 切诊","t":"p:p033.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第四章 切诊","t":"p:p034.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第四章 切诊","t":"p:p035.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第四章 切诊","t":"p:p036.html","rel":"教材节页归属","src":"p012.html","views":["nav"]},{"s":"u:第五章 八纲辨证","t":"p:p038.html","rel":"教材节页归属","src":"p037.html","views":["nav"]},{"s":"u:第五章 八纲辨证","t":"p:p039.html","rel":"教材节页归属","src":"p037.html","views":["nav"]},{"s":"u:第五章 八纲辨证","t":"p:p040.html","rel":"教材节页归属","src":"p037.html","views":["nav"]},{"s":"u:第五章 八纲辨证","t":"p:p041.html","rel":"教材节页归属","src":"p037.html","views":["nav"]},{"s":"u:第五章 八纲辨证","t":"p:p042.html","rel":"教材节页归属","src":"p037.html","views":["nav"]},{"s":"u:第五章 八纲辨证","t":"p:p043.html","rel":"教材节页归属","src":"p037.html","views":["nav"]},{"s":"u:第五章 八纲辨证","t":"p:p044.html","rel":"教材节页归属","src":"p037.html","views":["nav"]},{"s":"u:第五章 八纲辨证","t":"p:p045.html","rel":"教材节页归属","src":"p037.html","views":["nav"]},{"s":"u:第五章 八纲辨证","t":"p:p046.html","rel":"教材节页归属","src":"p037.html","views":["nav"]},{"s":"u:第六章 病性辨证","t":"p:p048.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第六章 病性辨证","t":"p:p050.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第六章 病性辨证","t":"p:p051.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第六章 病性辨证","t":"p:p052.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第六章 病性辨证","t":"p:p053.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p054.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p055.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p056.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p057.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p058.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p059.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p060.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p061.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p062.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p063.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p064.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p065.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p066.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p067.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p068.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p069.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第七章 病位辨证","t":"p:p070.html","rel":"教材节页归属","src":"p047.html","views":["nav"]},{"s":"u:第八章 中医诊断思维与应用","t":"p:p072.html","rel":"教材节页归属","src":"p071.html","views":["nav"]},{"s":"u:第八章 中医诊断思维与应用","t":"p:p073.html","rel":"教材节页归属","src":"p071.html","views":["nav"]},{"s":"u:第九章 中医医案与病历书写","t":"p:p074.html","rel":"教材节页归属","src":"p071.html","views":["nav"]},{"s":"m:望诊","t":"i:本编怎么读","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:大纲要求（本编全量）","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:与大纲章序的对应","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:（－）望神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:得神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:失神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:假神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:神气不足","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:神志异常","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望色","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:常色","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:病色","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望形体","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望姿态","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望头面部","rel":"诊法条目","src":"p015.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望五官","rel":"诊法条目","src":"p015.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望躯体","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望四肢","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望皮肤","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:色泽","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:形态","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:舌与脏腑经络的关系","rel":"诊法条目","src":"p017.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望舌的内容","rel":"诊法条目","src":"p017.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望舌质","rel":"诊法条目","src":"p017.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望舌苔","rel":"诊法条目","src":"p018.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:舌质与舌苔的综合诊察","rel":"诊法条目","src":"p018.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望舌方法与注意事项","rel":"诊法条目","src":"p018.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:（－）望痰涎","rel":"诊法条目","src":"p019.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望呕吐物","rel":"诊法条目","src":"p019.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望大便","rel":"诊法条目","src":"p019.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望小便","rel":"诊法条目","src":"p019.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望指纹的方法","rel":"诊法条目","src":"p020.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:望指纹的临床意义","rel":"诊法条目","src":"p020.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:教材原文","rel":"诊法条目","src":"p023.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:。脉象分类与主病","rel":"诊法条目","src":"p033.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:虚脉类","rel":"诊法条目","src":"p034.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:相兼脉与主病","rel":"诊法条目","src":"p034.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:方法","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:意义","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:按诊的内容","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:按肌肤","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:按手足","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:按胸腹","rel":"诊法条目","src":"p036.html","views":["fourdiag"]},{"s":"m:望诊","t":"i:按腧穴","rel":"诊法条目","src":"p036.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:本编怎么读","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:大纲要求（本编全量）","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:与大纲章序的对应","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:（－）望神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:得神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:失神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:假神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:神气不足","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:神志异常","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:望色","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:常色","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:病色","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:望形体","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:望姿态","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:望头面部","rel":"诊法条目","src":"p015.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:望五官","rel":"诊法条目","src":"p015.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:望躯体","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:望四肢","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:望皮肤","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:色泽","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:形态","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:教材原文","rel":"诊法条目","src":"p023.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:。脉象分类与主病","rel":"诊法条目","src":"p033.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:虚脉类","rel":"诊法条目","src":"p034.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:相兼脉与主病","rel":"诊法条目","src":"p034.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:方法","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:意义","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:按诊的内容","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:按肌肤","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:按手足","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:按胸腹","rel":"诊法条目","src":"p036.html","views":["fourdiag"]},{"s":"m:闻诊","t":"i:按腧穴","rel":"诊法条目","src":"p036.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:本编怎么读","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:大纲要求（本编全量）","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:与大纲章序的对应","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:（－）望神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:得神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:失神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:假神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:神气不足","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:神志异常","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:望色","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:常色","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:病色","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:望形体","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:望姿态","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:望头面部","rel":"诊法条目","src":"p015.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:望五官","rel":"诊法条目","src":"p015.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:望躯体","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:望四肢","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:望皮肤","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:色泽","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:形态","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:教材原文","rel":"诊法条目","src":"p023.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:主诉","rel":"诊法条目","src":"p024.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:现病史","rel":"诊法条目","src":"p024.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:既往、生活、家族史","rel":"诊法条目","src":"p024.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:问寒热","rel":"诊法条目","src":"p025.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。但寒不热","rel":"诊法条目","src":"p025.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。但热不寒","rel":"诊法条目","src":"p025.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。恶寒发热","rel":"诊法条目","src":"p025.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。寒热往来","rel":"诊法条目","src":"p025.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:问汗","rel":"诊法条目","src":"p025.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。无汗","rel":"诊法条目","src":"p025.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。问疼痛","rel":"诊法条目","src":"p026.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。有汗","rel":"诊法条目","src":"p028.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。局部汗","rel":"诊法条目","src":"p028.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:问周身","rel":"诊法条目","src":"p028.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。问周身其他不适","rel":"诊法条目","src":"p028.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:问饮食与口味","rel":"诊法条目","src":"p028.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。问口渴与饮水","rel":"诊法条目","src":"p028.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。问食欲与食量","rel":"诊法条目","src":"p029.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。口味","rel":"诊法条目","src":"p029.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:问二便","rel":"诊法条目","src":"p029.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。问大便","rel":"诊法条目","src":"p029.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。问小便","rel":"诊法条目","src":"p029.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:问睡眠","rel":"诊法条目","src":"p030.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:问经带","rel":"诊法条目","src":"p030.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。问月经","rel":"诊法条目","src":"p030.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。问带下","rel":"诊法条目","src":"p030.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:问小儿","rel":"诊法条目","src":"p030.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:。脉象分类与主病","rel":"诊法条目","src":"p033.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:虚脉类","rel":"诊法条目","src":"p034.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:相兼脉与主病","rel":"诊法条目","src":"p034.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:方法","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:意义","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:按诊的内容","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:按肌肤","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:按手足","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:按胸腹","rel":"诊法条目","src":"p036.html","views":["fourdiag"]},{"s":"m:问诊","t":"i:按腧穴","rel":"诊法条目","src":"p036.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:本编怎么读","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:大纲要求（本编全量）","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:与大纲章序的对应","rel":"诊法条目","src":"p012.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:（－）望神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:得神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:失神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:假神","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:神气不足","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:神志异常","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:望色","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:常色","rel":"诊法条目","src":"p013.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:病色","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:望形体","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:望姿态","rel":"诊法条目","src":"p014.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:望头面部","rel":"诊法条目","src":"p015.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:望五官","rel":"诊法条目","src":"p015.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:望躯体","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:望四肢","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:望皮肤","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:色泽","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:形态","rel":"诊法条目","src":"p016.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:教材原文","rel":"诊法条目","src":"p023.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:。脉象分类与主病","rel":"诊法条目","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:虚脉类","rel":"诊法条目","src":"p034.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:相兼脉与主病","rel":"诊法条目","src":"p034.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:方法","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:意义","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:按诊的内容","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:按肌肤","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:按手足","rel":"诊法条目","src":"p035.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:按胸腹","rel":"诊法条目","src":"p036.html","views":["fourdiag"]},{"s":"m:切诊","t":"i:按腧穴","rel":"诊法条目","src":"p036.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:浮","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:沉","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:迟","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:数","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:虚","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:实","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:滑","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:涩","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:弦","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:细","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:洪","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:微","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:缓","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:结","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:代","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"m:切诊","t":"pl:促","rel":"常见病理脉象","src":"p033.html","views":["fourdiag"]},{"s":"u:第六章 病性辨证","t":"s:气虚证","rel":"辨证分型","src":"p050.html","views":["syndrome"]},{"s":"u:第六章 病性辨证","t":"s:气陷证","rel":"辨证分型","src":"p050.html","views":["syndrome"]},{"s":"u:第六章 病性辨证","t":"s:气滞证","rel":"辨证分型","src":"p050.html","views":["syndrome"]},{"s":"u:第六章 病性辨证","t":"s:气逆证","rel":"辨证分型","src":"p050.html","views":["syndrome"]},{"s":"u:第六章 病性辨证","t":"s:血瘀证","rel":"辨证分型","src":"p051.html","views":["syndrome"]},{"s":"u:第六章 病性辨证","t":"s:血热证","rel":"辨证分型","src":"p051.html","views":["syndrome"]},{"s":"u:第六章 病性辨证","t":"s:血寒证","rel":"辨证分型","src":"p051.html","views":["syndrome"]},{"s":"u:第六章 病性辨证","t":"s:气虚血瘀证","rel":"辨证分型","src":"p052.html","views":["syndrome"]},{"s":"u:第六章 病性辨证","t":"s:气血两虚证","rel":"辨证分型","src":"p052.html","views":["syndrome"]},{"s":"u:第六章 病性辨证","t":"s:气不摄血证","rel":"辨证分型","src":"p052.html","views":["syndrome"]},{"s":"u:第六章 病性辨证","t":"s:气随血脱证","rel":"辨证分型","src":"p052.html","views":["syndrome"]},{"s":"u:第六章 病性辨证","t":"s:水液停聚证","rel":"辨证分型","src":"p053.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肝火上炎证","rel":"辨证分型","src":"p054.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肝血虚证","rel":"辨证分型","src":"p054.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肝阴虚证","rel":"辨证分型","src":"p054.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肝阳上亢证","rel":"辨证分型","src":"p054.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肝风内动证","rel":"辨证分型","src":"p054.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:寒凝肝脉证","rel":"辨证分型","src":"p055.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肝胆湿热证","rel":"辨证分型","src":"p055.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:胆郁痰扰证","rel":"辨证分型","src":"p055.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:心血虚与心阴虚证","rel":"辨证分型","src":"p056.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:心火亢盛证","rel":"辨证分型","src":"p056.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:心脉痹阻证","rel":"辨证分型","src":"p056.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:痰迷心窍证","rel":"辨证分型","src":"p056.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:痰火扰心证","rel":"辨证分型","src":"p056.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:小肠实热证","rel":"辨证分型","src":"p056.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:脾气虚证","rel":"辨证分型","src":"p057.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:脾阳虚证","rel":"辨证分型","src":"p057.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:中气下陷证","rel":"辨证分型","src":"p057.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:脾不统血证","rel":"辨证分型","src":"p057.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:寒湿困脾证","rel":"辨证分型","src":"p057.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:湿热蕴脾证","rel":"辨证分型","src":"p057.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:胃阴虚证","rel":"辨证分型","src":"p057.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:食滞胃脘证","rel":"辨证分型","src":"p057.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:胃寒证","rel":"辨证分型","src":"p057.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:胃热证","rel":"辨证分型","src":"p057.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肺阴虚证","rel":"辨证分型","src":"p059.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:风寒犯肺证","rel":"辨证分型","src":"p059.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:风热犯肺证","rel":"辨证分型","src":"p059.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:燥邪犯肺证","rel":"辨证分型","src":"p059.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:痰湿阻肺证","rel":"辨证分型","src":"p059.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:大肠湿热证","rel":"辨证分型","src":"p059.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:大肠液亏证","rel":"辨证分型","src":"p059.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肠虚滑泄证","rel":"辨证分型","src":"p059.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肾阳虚证","rel":"辨证分型","src":"p060.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肾阴虚证","rel":"辨证分型","src":"p060.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肾精不足证","rel":"辨证分型","src":"p060.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肾气不固证","rel":"辨证分型","src":"p060.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肾不纳气证","rel":"辨证分型","src":"p060.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:膀胱湿热证","rel":"辨证分型","src":"p060.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:心肾阳虚证","rel":"辨证分型","src":"p061.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:心肺气虚证","rel":"辨证分型","src":"p061.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:心脾两虚证","rel":"辨证分型","src":"p061.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:心肝血虚证","rel":"辨证分型","src":"p061.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肝火犯肺证","rel":"辨证分型","src":"p061.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肝脾调证","rel":"辨证分型","src":"p061.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肝胃不和证","rel":"辨证分型","src":"p061.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肝肾阴虚证","rel":"辨证分型","src":"p062.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:脾肾阳虚证","rel":"辨证分型","src":"p062.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:脾肺气虚证","rel":"辨证分型","src":"p062.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:肺肾阴虚证","rel":"辨证分型","src":"p062.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:手阳明大肠经病证","rel":"辨证分型","src":"p063.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:足阳明胃经病证","rel":"辨证分型","src":"p063.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:足太阴脾经病证","rel":"辨证分型","src":"p063.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:手少阴心经病证","rel":"辨证分型","src":"p063.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:手太阳小肠经病证","rel":"辨证分型","src":"p063.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:足太阳膀胱经病证","rel":"辨证分型","src":"p063.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:足少阴肾经病证","rel":"辨证分型","src":"p064.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:手厥阴心包经病证","rel":"辨证分型","src":"p064.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:手少阳三焦经病证","rel":"辨证分型","src":"p064.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:足少阳胆经病证","rel":"辨证分型","src":"p064.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:足厥阴肝经病证","rel":"辨证分型","src":"p064.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:督脉病证","rel":"辨证分型","src":"p065.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:任脉病证","rel":"辨证分型","src":"p065.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:总脉病证","rel":"辨证分型","src":"p065.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:带脉病证","rel":"辨证分型","src":"p065.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:太阳经证","rel":"辨证分型","src":"p066.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:太阳腑证","rel":"辨证分型","src":"p066.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:阳明病证","rel":"辨证分型","src":"p066.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:少阳病证","rel":"辨证分型","src":"p066.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:太阴病证","rel":"辨证分型","src":"p066.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:少阴病证","rel":"辨证分型","src":"p067.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:厥阴病证","rel":"辨证分型","src":"p067.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:中焦病证","rel":"辨证分型","src":"p070.html","views":["syndrome"]},{"s":"u:第七章 病位辨证","t":"s:下焦病证","rel":"辨证分型","src":"p070.html","views":["syndrome"]},{"s":"d:组对","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:浮／虚","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:浮／虚","t":"p:p031.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:浮／虚","t":"pl:浮","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:浮／虚","t":"pl:虚","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:沉／牢","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:沉／牢","t":"p:p031.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:沉／牢","t":"pl:沉","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:迟／缓","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:迟／缓","t":"p:p031.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:迟／缓","t":"pl:迟","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:迟／缓","t":"pl:缓","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:数／促","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:数／促","t":"p:p031.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:数／促","t":"pl:数","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:数／促","t":"pl:促","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:滑／数","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:滑／数","t":"p:p031.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:滑／数","t":"pl:滑","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:滑／数","t":"pl:数","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:涩／细","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:涩／细","t":"p:p031.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:涩／细","t":"pl:涩","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:涩／细","t":"pl:细","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:弦／紧","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:弦／紧","t":"p:p031.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:弦／紧","t":"pl:弦","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:结／代／促","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:结／代／促","t":"p:p031.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:结／代／促","t":"pl:结","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:结／代／促","t":"pl:代","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:结／代／促","t":"pl:促","rel":"易混组对","src":"p084.html","views":["fourdiag"]},{"s":"d:得神／少神／失神／假神","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:得神／少神／失神／假神","t":"p:p013.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:真热假寒／真寒假热","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:真热假寒／真寒假热","t":"p:p040.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:真实假虚／真虚假实","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:真实假虚／真虚假实","t":"p:p043.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:亡阴／亡阳","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:亡阴／亡阳","t":"p:p046.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:痰／饮／水／湿","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:痰／饮／水／湿","t":"p:p053.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:气滞／气逆","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:气滞／气逆","t":"p:p050.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"d:气血两虚／气随血脱","t":"p:p084.html","rel":"易混条目","src":"p084.html","views":["qa"]},{"s":"d:气血两虚／气随血脱","t":"p:p052.html","rel":"回查原页","src":"p084.html","views":["qa"]},{"s":"u:第五章 八纲辨证","t":"i:本编怎么读","rel":"辨证条目","src":"p037.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:大纲要求（本编全量）","rel":"辨证条目","src":"p037.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:第五章 八纲辨证 7 学时 · 权重 10%","rel":"辨证条目","src":"p037.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:与大纲章序的对应","rel":"辨证条目","src":"p037.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:教材原文","rel":"辨证条目","src":"p038.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:（－）寒热错杂","rel":"辨证条目","src":"p040.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:寒热转化","rel":"辨证条目","src":"p040.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:寒热真假","rel":"辨证条目","src":"p040.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:表寒证","rel":"辨证条目","src":"p041.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:表热证","rel":"辨证条目","src":"p041.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:里寒证","rel":"辨证条目","src":"p041.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:里热证","rel":"辨证条目","src":"p041.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:（－）虚实错杂","rel":"辨证条目","src":"p043.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:虚实转化","rel":"辨证条目","src":"p043.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:虚实真假","rel":"辨证条目","src":"p043.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:表虚证","rel":"辨证条目","src":"p044.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:表实证","rel":"辨证条目","src":"p044.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:里虚证","rel":"辨证条目","src":"p044.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:里实证","rel":"辨证条目","src":"p044.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:虚寒证","rel":"辨证条目","src":"p044.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:虚热证","rel":"辨证条目","src":"p044.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:寒实证","rel":"辨证条目","src":"p044.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:实热证","rel":"辨证条目","src":"p044.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:（－）阴证","rel":"辨证条目","src":"p045.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:阳证","rel":"辨证条目","src":"p045.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:阴证和阳证的鉴别","rel":"辨证条目","src":"p045.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:真阴不足","rel":"辨证条目","src":"p045.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:真阳不足（肾阳不足）","rel":"辨证条目","src":"p045.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:亡阴","rel":"辨证条目","src":"p046.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:亡阳","rel":"辨证条目","src":"p046.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:亡阴证","rel":"辨证条目","src":"p046.html","views":["eight"]},{"s":"u:第五章 八纲辨证","t":"i:亡阳证","rel":"辨证条目","src":"p046.html","views":["eight"]},{"s":"u:第八章 中医诊断思维与应用","t":"i:本编怎么读","rel":"辨证条目","src":"p071.html","views":["eight"]},{"s":"u:第八章 中医诊断思维与应用","t":"i:大纲要求（本编全量）","rel":"辨证条目","src":"p071.html","views":["eight"]},{"s":"u:第八章 中医诊断思维与应用","t":"i:第八章 中医诊断思维与应用 4 学时 · 权重 8%","rel":"辨证条目","src":"p071.html","views":["eight"]},{"s":"u:第八章 中医诊断思维与应用","t":"i:第九章 中医医案与病历书写 2 学时 · 权重 4%","rel":"辨证条目","src":"p071.html","views":["eight"]},{"s":"u:第八章 中医诊断思维与应用","t":"i:与大纲章序的对应","rel":"辨证条目","src":"p071.html","views":["eight"]},{"s":"u:第八章 中医诊断思维与应用","t":"i:（－）辨证的方法","rel":"辨证条目","src":"p072.html","views":["eight"]},{"s":"u:第八章 中医诊断思维与应用","t":"i:辨证的要点","rel":"辨证条目","src":"p072.html","views":["eight"]},{"s":"u:第八章 中医诊断思维与应用","t":"i:辨证的综合运用","rel":"辨证条目","src":"p072.html","views":["eight"]},{"s":"u:第八章 中医诊断思维与应用","t":"i:教材原文","rel":"辨证条目","src":"p073.html","views":["eight"]},{"s":"u:第八章 中医诊断思维与应用","t":"i:内容","rel":"辨证条目","src":"p074.html","views":["eight"]},{"s":"u:第八章 中医诊断思维与应用","t":"i:要求","rel":"辨证条目","src":"p074.html","views":["eight"]},{"s":"u:绪论","t":"q:q1","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q1","t":"p:p009.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:绪论","t":"q:q2","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q2","t":"p:p011.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第一章 望诊","t":"q:q3","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q3","t":"p:p013.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第一章 望诊","t":"q:q4","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q4","t":"p:p013.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第一章 望诊","t":"q:q5","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q5","t":"p:p017.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第一章 望诊","t":"q:q6","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q6","t":"p:p017.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第二章 闻诊","t":"q:q7","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q7","t":"p:p021.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第二章 闻诊","t":"q:q8","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q8","t":"p:p022.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第三章 问诊","t":"q:q9","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q9","t":"p:p024.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第三章 问诊","t":"q:q10","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q10","t":"p:p025.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第三章 问诊","t":"q:q11","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q11","t":"p:p025.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第三章 问诊","t":"q:q12","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q12","t":"p:p025.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第四章 切诊","t":"q:q13","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q13","t":"p:p031.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第四章 切诊","t":"q:q14","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q14","t":"p:p031.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第四章 切诊","t":"q:q15","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q15","t":"p:p031.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第四章 切诊","t":"q:q16","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q16","t":"p:p035.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第五章 八纲辨证","t":"q:q17","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q17","t":"p:p038.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第五章 八纲辨证","t":"q:q18","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q18","t":"p:p040.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第五章 八纲辨证","t":"q:q19","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q19","t":"p:p046.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第六章 病性辨证","t":"q:q20","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q20","t":"p:p048.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第六章 病性辨证","t":"q:q21","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q21","t":"p:p050.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第六章 病性辨证","t":"q:q22","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q22","t":"p:p053.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第七章 病位辨证","t":"q:q23","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q23","t":"p:p056.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第七章 病位辨证","t":"q:q24","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q24","t":"p:p057.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第七章 病位辨证","t":"q:q25","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q25","t":"p:p054.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第七章 病位辨证","t":"q:q26","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q26","t":"p:p068.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第七章 病位辨证","t":"q:q27","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q27","t":"p:p069.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第八章 中医诊断思维与应用","t":"q:q28","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q28","t":"p:p072.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第八章 中医诊断思维与应用","t":"q:q29","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q29","t":"p:p073.html","rel":"回查原页","src":"p083.html","views":["qa"]},{"s":"u:第九章 中医医案与病历书写","t":"q:q30","rel":"所属自测章节","src":"p083.html","views":["qa"]},{"s":"q:q30","t":"p:p074.html","rel":"回查原页","src":"p083.html","views":["qa"]}],"views":{"nav":["g:g0","g:g1","g:g2","g:g3","g:g4","g:g5","g:g6","g:g7","g:g8","p:index.html","p:p002.html","p:p003.html","p:p004.html","p:p005.html","p:p006.html","p:p007.html","p:p008.html","p:p009.html","p:p010.html","p:p011.html","p:p012.html","p:p013.html","p:p014.html","p:p015.html","p:p016.html","p:p017.html","p:p018.html","p:p019.html","p:p020.html","p:p021.html","p:p022.html","p:p023.html","p:p024.html","p:p025.html","p:p026.html","p:p027.html","p:p028.html","p:p029.html","p:p030.html","p:p031.html","p:p032.html","p:p033.html","p:p034.html","p:p035.html","p:p036.html","p:p037.html","p:p038.html","p:p039.html","p:p040.html","p:p041.html","p:p042.html","p:p043.html","p:p044.html","p:p045.html","p:p046.html","p:p047.html","p:p048.html","p:p049.html","p:p050.html","p:p051.html","p:p052.html","p:p053.html","p:p054.html","p:p055.html","p:p056.html","p:p057.html","p:p058.html","p:p059.html","p:p060.html","p:p061.html","p:p062.html","p:p063.html","p:p064.html","p:p065.html","p:p066.html","p:p067.html","p:p068.html","p:p069.html","p:p070.html","p:p071.html","p:p072.html","p:p073.html","p:p074.html","p:p075.html","p:p076.html","p:p077.html","p:p078.html","p:p079.html","p:p080.html","p:p081.html","p:p082.html","p:p083.html","p:p084.html","u:第一章 望诊","u:第七章 病位辨证","u:第三章 问诊","u:第九章 中医医案与病历书写","u:第二章 闻诊","u:第五章 八纲辨证","u:第八章 中医诊断思维与应用","u:第六章 病性辨证","u:第四章 切诊","u:绪论"],"main":["g:g1","g:g2","g:g3","g:g4","g:g5","p:p008.html","p:p013.html","p:p021.html","p:p023.html","p:p031.html","p:p038.html","p:p048.html","p:p054.html","p:p072.html","p:p074.html","u:第一章 望诊","u:第七章 病位辨证","u:第三章 问诊","u:第九章 中医医案与病历书写","u:第二章 闻诊","u:第五章 八纲辨证","u:第八章 中医诊断思维与应用","u:第六章 病性辨证","u:第四章 切诊","u:绪论"],"fourdiag":["d:弦／紧","d:数／促","d:沉／牢","d:浮／虚","d:涩／细","d:滑／数","d:结／代／促","d:迟／缓","i:。但寒不热","i:。但热不寒","i:。口味","i:。寒热往来","i:。局部汗","i:。恶寒发热","i:。无汗","i:。有汗","i:。脉象分类与主病","i:。问口渴与饮水","i:。问周身其他不适","i:。问大便","i:。问小便","i:。问带下","i:。问月经","i:。问疼痛","i:。问食欲与食量","i:与大纲章序的对应","i:主诉","i:亡阳","i:亡阳证","i:亡阴","i:亡阴证","i:假神","i:大纲要求（本编全量）","i:失神","i:实热证","i:寒实证","i:寒热真假","i:寒热转化","i:常色","i:形态","i:得神","i:意义","i:按手足","i:按肌肤","i:按胸腹","i:按腧穴","i:按诊的内容","i:教材原文","i:方法","i:既往、生活、家族史","i:望五官","i:望呕吐物","i:望四肢","i:望大便","i:望头面部","i:望姿态","i:望小便","i:望形体","i:望指纹的临床意义","i:望指纹的方法","i:望皮肤","i:望舌方法与注意事项","i:望舌的内容","i:望舌苔","i:望舌质","i:望色","i:望躯体","i:本编怎么读","i:现病史","i:病色","i:相兼脉与主病","i:真阳不足（肾阳不足）","i:真阴不足","i:神志异常","i:神气不足","i:第五章 八纲辨证 7 学时 · 权重 10%","i:舌与脏腑经络的关系","i:舌质与舌苔的综合诊察","i:色泽","i:虚实真假","i:虚实转化","i:虚寒证","i:虚热证","i:虚脉类","i:表实证","i:表寒证","i:表热证","i:表虚证","i:里实证","i:里寒证","i:里热证","i:里虚证","i:问二便","i:问周身","i:问寒热","i:问小儿","i:问汗","i:问睡眠","i:问经带","i:问饮食与口味","i:阳证","i:阴证和阳证的鉴别","i:（－）寒热错杂","i:（－）望痰涎","i:（－）望神","i:（－）虚实错杂","i:（－）阴证","m:切诊","m:望诊","m:问诊","m:闻诊","pl:代","pl:促","pl:实","pl:弦","pl:微","pl:数","pl:沉","pl:洪","pl:浮","pl:涩","pl:滑","pl:细","pl:结","pl:缓","pl:虚","pl:迟"],"syndrome":["s:下焦病证","s:中气下陷证","s:中焦病证","s:任脉病证","s:劳逸所伤证","s:厥阴病证","s:大肠液亏证","s:大肠湿热证","s:太阳经证","s:太阳腑证","s:太阴病证","s:寒凝肝脉证","s:寒湿困脾证","s:小肠实热证","s:少阳病证","s:少阴病证","s:带脉病证","s:心火亢盛证","s:心肝血虚证","s:心肺气虚证","s:心肾阳虚证","s:心脉痹阻证","s:心脾两虚证","s:心血虚与心阴虚证","s:总脉病证","s:房室所伤证","s:手厥阴心包经病证","s:手太阳小肠经病证","s:手少阳三焦经病证","s:手少阴心经病证","s:手阳明大肠经病证","s:气不摄血证","s:气滞证","s:气虚血瘀证","s:气虚证","s:气血两虚证","s:气逆证","s:气陷证","s:气随血脱证","s:水液停聚证","s:湿热蕴脾证","s:燥邪犯肺证","s:痰湿阻肺证","s:痰火扰心证","s:痰迷心窍证","s:督脉病证","s:肝火上炎证","s:肝火犯肺证","s:肝肾阴虚证","s:肝胃不和证","s:肝胆湿热证","s:肝脾调证","s:肝血虚证","s:肝阳上亢证","s:肝阴虚证","s:肝风内动证","s:肠虚滑泄证","s:肺肾阴虚证","s:肺阴虚证","s:肾不纳气证","s:肾气不固证","s:肾精不足证","s:肾阳虚证","s:肾阴虚证","s:胃寒证","s:胃热证","s:胃阴虚证","s:胆郁痰扰证","s:脾不统血证","s:脾气虚证","s:脾肺气虚证","s:脾肾阳虚证","s:脾阳虚证","s:膀胱湿热证","s:虫兽所伤证","s:血寒证","s:血热证","s:血瘀证","s:足厥阴肝经病证","s:足太阳膀胱经病证","s:足太阴脾经病证","s:足少阳胆经病证","s:足少阴肾经病证","s:足阳明胃经病证","s:阳明病证","s:风寒犯肺证","s:风热犯肺证","s:食滞胃脘证","s:饮食所伤证","u:第七章 病位辨证","u:第六章 病性辨证"],"qa":["d:亡阴／亡阳","d:弦／紧","d:得神／少神／失神／假神","d:数／促","d:气滞／气逆","d:气血两虚／气随血脱","d:沉／牢","d:浮／虚","d:涩／细","d:滑／数","d:痰／饮／水／湿","d:真实假虚／真虚假实","d:真热假寒／真寒假热","d:组对","d:结／代／促","d:迟／缓","p:p009.html","p:p011.html","p:p013.html","p:p017.html","p:p021.html","p:p022.html","p:p024.html","p:p025.html","p:p031.html","p:p035.html","p:p038.html","p:p040.html","p:p043.html","p:p046.html","p:p048.html","p:p050.html","p:p052.html","p:p053.html","p:p054.html","p:p056.html","p:p057.html","p:p068.html","p:p069.html","p:p072.html","p:p073.html","p:p074.html","q:q1","q:q10","q:q11","q:q12","q:q13","q:q14","q:q15","q:q16","q:q17","q:q18","q:q19","q:q2","q:q20","q:q21","q:q22","q:q23","q:q24","q:q25","q:q26","q:q27","q:q28","q:q29","q:q3","q:q30","q:q4","q:q5","q:q6","q:q7","q:q8","q:q9","u:第一章 望诊","u:第七章 病位辨证","u:第三章 问诊","u:第九章 中医医案与病历书写","u:第二章 闻诊","u:第五章 八纲辨证","u:第八章 中医诊断思维与应用","u:第六章 病性辨证","u:第四章 切诊","u:绪论"],"eight":["i:与大纲章序的对应","i:亡阳","i:亡阳证","i:亡阴","i:亡阴证","i:内容","i:大纲要求（本编全量）","i:实热证","i:寒实证","i:寒热真假","i:寒热转化","i:教材原文","i:本编怎么读","i:真阳不足（肾阳不足）","i:真阴不足","i:第九章 中医医案与病历书写 2 学时 · 权重 4%","i:第五章 八纲辨证 7 学时 · 权重 10%","i:第八章 中医诊断思维与应用 4 学时 · 权重 8%","i:虚实真假","i:虚实转化","i:虚寒证","i:虚热证","i:表实证","i:表寒证","i:表热证","i:表虚证","i:要求","i:辨证的综合运用","i:辨证的要点","i:里实证","i:里寒证","i:里热证","i:里虚证","i:阳证","i:阴证和阳证的鉴别","i:（－）寒热错杂","i:（－）虚实错杂","i:（－）辨证的方法","i:（－）阴证","u:第五章 八纲辨证","u:第八章 中医诊断思维与应用"]}};
+const TYPES = {
+  "group": {
+    "name": "编组",
+    "color": "#0F766E"
+  },
+  "page": {
+    "name": "页面",
+    "color": "#64748B"
+  },
+  "unit": {
+    "name": "大纲单元",
+    "color": "#0EA9A5"
+  },
+  "method": {
+    "name": "诊法体系",
+    "color": "#0891B2"
+  },
+  "pulse": {
+    "name": "脉象",
+    "color": "#0D9488"
+  },
+  "item": {
+    "name": "诊断条目",
+    "color": "#16A34A"
+  },
+  "syndrome": {
+    "name": "证型",
+    "color": "#7C3AED"
+  },
+  "diff": {
+    "name": "易混组对",
+    "color": "#A63B2A"
+  },
+  "qa": {
+    "name": "自测问",
+    "color": "#9333EA"
+  }
+};
+const VIEWS = [
+  {
+    "k": "main",
+    "t": "大纲贯通",
+    "d": "10 个大纲单元与教材原文节页逐条对位（默认视图）"
+  },
+  {
+    "k": "nav",
+    "t": "全书导航",
+    "d": "卷首至自测共 9 编 84 页"
+  },
+  {
+    "k": "fourdiag",
+    "t": "四诊体系",
+    "d": "望闻问切诊法条目、16 常见脉象与相似脉"
+  },
+  {
+    "k": "syndrome",
+    "t": "辨证体系",
+    "d": "教材小节证型与大纲章归属、相似证候"
+  },
+  {
+    "k": "eight",
+    "t": "八纲与病案",
+    "d": "八纲辨证条目、诊断思维与病案书写"
+  },
+  {
+    "k": "qa",
+    "t": "自测与易混",
+    "d": "30 个自测问、回查原页与 16 组易混对"
+  }
+];
+const SCHEMES = [
+  {
+    "k": "star",
+    "t": "方案一 · 星图联动",
+    "d": "力导向网络：拖拽探索实体关联，聚焦单点脉络"
+  },
+  {
+    "k": "flow",
+    "t": "方案二 · 层级贯通",
+    "d": "分层泳道流向：按层级从左到右排列，适合教学演示与截图"
+  },
+  {
+    "k": "card",
+    "t": "方案三 · 卡片矩阵",
+    "d": "分类卡片墙：属性与出处一目了然，适合查阅与移动端"
+  }
+];
+const FLOW_COLS = {
+  "main": [
+    {
+      "t": "编组",
+      "k": [
+        "group"
+      ]
+    },
+    {
+      "t": "大纲单元",
+      "k": [
+        "unit"
+      ]
+    },
+    {
+      "t": "教材节页",
+      "k": [
+        "page"
+      ]
+    }
+  ],
+  "nav": [
+    {
+      "t": "编组",
+      "k": [
+        "group"
+      ]
+    },
+    {
+      "t": "页面",
+      "k": [
+        "page"
+      ]
+    }
+  ],
+  "fourdiag": [
+    {
+      "t": "诊法体系",
+      "k": [
+        "method"
+      ]
+    },
+    {
+      "t": "条目／脉象",
+      "k": [
+        "item",
+        "pulse"
+      ]
+    },
+    {
+      "t": "易混组对",
+      "k": [
+        "diff"
+      ]
+    }
+  ],
+  "syndrome": [
+    {
+      "t": "大纲章",
+      "k": [
+        "unit"
+      ]
+    },
+    {
+      "t": "证型",
+      "k": [
+        "syndrome"
+      ]
+    },
+    {
+      "t": "易混组对",
+      "k": [
+        "diff"
+      ]
+    }
+  ],
+  "eight": [
+    {
+      "t": "大纲单元",
+      "k": [
+        "unit"
+      ]
+    },
+    {
+      "t": "辨证条目",
+      "k": [
+        "item"
+      ]
+    }
+  ],
+  "qa": [
+    {
+      "t": "所属章节",
+      "k": [
+        "unit"
+      ]
+    },
+    {
+      "t": "自测问",
+      "k": [
+        "qa"
+      ]
+    },
+    {
+      "t": "回查原页",
+      "k": [
+        "page"
+      ]
+    },
+    {
+      "t": "易混组对",
+      "k": [
+        "diff"
+      ]
+    }
+  ]
+};
+const META_KEYS = [
+  "学时",
+  "笔试权重",
+  "本站节页",
+  "起读",
+  "原文汉字",
+  "大纲章",
+  "四诊",
+  "类别",
+  "出处页",
+  "一句话分判",
+  "等级",
+  "问题",
+  "所属章节",
+  "分组",
+  "说明"
+];
+const NMAP = Object.create(null);
+DATA.nodes.forEach(n=>NMAP[n.id]=n);
+const ADJ = Object.create(null);
+DATA.edges.forEach(e=>{
+  if(e.s===e.t)return;
+  (ADJ[e.s]=ADJ[e.s]||[]).push({other:e.t,rel:e.rel,dir:"out",src:e.src});
+  (ADJ[e.t]=ADJ[e.t]||[]).push({other:e.s,rel:e.rel,dir:"in",src:e.src});
+});
+
+let view="main", mode="star", hidden=new Set(), selected=null, hover=null, query="";
+let nodes=[], edges=[], pos=new Map();
+let scale=1, tx=0, ty=0, alpha=1, anim=null;
+let dragNode=null, panning=false, lastX=0, lastY=0, moved=false;
+// 方案二专用状态
+let fcols=[], fpos=new Map(), fscale=1, ftx=0, fty=0, fclipped=0;
+const COLW=196, COLGAP=118, NODEH=26, NODEGAP=9, COLMAX=48;
+// 方案三专用状态
+let cardSort="deg";
+const cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+const fcv=document.getElementById("fcv"), fctx=fcv.getContext("2d");
+const stage=document.getElementById("stage"), tip=document.getElementById("tip");
+const panel=document.getElementById("panel"), hud=document.getElementById("hud");
+const cardsEl=document.getElementById("cards");
+let W=0,H=0,DPR=1;
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function hrefOf(src){return (src||"index.html").split("#")[0];}
+function deg(id){return (ADJ[id]||[]).length;}
+
+function initViews(){
+  document.getElementById("views").innerHTML=VIEWS.map(v=>
+    '<button class="vbtn" data-v="'+v.k+'" title="'+esc(v.d)+'">'+v.t+'</button>').join("");
+  document.querySelectorAll(".vbtn").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.v)));
+  document.getElementById("schemes").innerHTML=SCHEMES.map(s=>
+    '<button class="scheme" data-m="'+s.k+'" title="'+esc(s.d)+'">'+esc(s.t.replace(/^方案[一二三] · /,""))+'</button>').join("");
+  document.querySelectorAll(".scheme").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.m)));
+  document.getElementById("smodes").innerHTML=SCHEMES.map(s=>
+    '<button class="smode" data-m="'+s.k+'"><b>'+esc(s.t)+'</b><small>'+esc(s.d)+'</small></button>').join("");
+  document.querySelectorAll(".smode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.m)));
+}
+function syncSchemeUI(){
+  document.querySelectorAll(".scheme,.smode").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
+  cv.classList.toggle("hide",mode!=="star");
+  fcv.classList.toggle("hide",mode!=="flow");
+  cardsEl.classList.toggle("on",mode==="card");
+  hud.style.display=mode==="card"?"none":"flex";
+  document.getElementById("hint").textContent=mode==="star"
+    ?"拖拽节点 · 滚轮缩放 · 拖动空白平移 · 点击节点查看出处与关联"
+    :(mode==="flow"?"滚轮平移 · 按住 Ctrl 滚轮缩放 · 拖动空白处平移 · 点击胶囊查看链路"
+    :"按类型筛选 · 搜索定位 · 点击卡片查看出处与关联实体");
+}
+function setMode(m){
+  mode=m; syncSchemeUI(); build();
+  if(selected&&NMAP[selected])showPanel(NMAP[selected]);
+  else showPanel(null);
+}
+function renderLegend(){
+  const counts={};
+  (DATA.views[view]||[]).forEach(id=>{const n=NMAP[id];if(n)counts[n.type]=(counts[n.type]||0)+1;});
+  document.getElementById("legend").innerHTML=Object.keys(TYPES).filter(t=>counts[t]).map(t=>
+    '<div class="lg'+(hidden.has(t)?" off":"")+'" data-t="'+t+'"><i style="background:'+TYPES[t].color+'"></i>'+
+    '<span>'+TYPES[t].name+'</span><b>'+counts[t]+'</b></div>').join("");
+  document.querySelectorAll(".lg").forEach(el=>el.addEventListener("click",()=>{
+    const t=el.dataset.t;
+    if(hidden.has(t))hidden.delete(t);else hidden.add(t);
+    build();
+  }));
+}
+function setView(v){
+  view=v; selected=null; query=""; document.getElementById("search").value="";
+  document.querySelectorAll(".vbtn").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  hidden.clear();
+  build();
+  panel.innerHTML='<div class="empty"><b>'+esc(VIEWS.find(x=>x.k===v).t)+'</b>：'+esc(VIEWS.find(x=>x.k===v).d)+'。<br><br>点击图中任意节点，查看出处、原文要点与关联实体。</div>';
+}
+function build(){
+  const ids=DATA.views[view]||[];
+  nodes=ids.map(id=>NMAP[id]).filter(n=>n&&!hidden.has(n.type));
+  const set=new Set(nodes.map(n=>n.id));
+  edges=DATA.edges.filter(e=>e.views.includes(view)&&set.has(e.s)&&set.has(e.t));
+  renderLegend();
+  if(mode==="star")buildStar();
+  else if(mode==="flow")buildFlow();
+  else buildCards();
+  updateHud();
+}
+function updateHud(){
+  const s=DATA.stats.views[view]||{nodes:0,edges:0};
+  let extra="";
+  if(mode==="flow"&&fclipped)extra='<span>高密度列取前 <b>'+COLMAX+'</b> 项</span>';
+  if(mode==="card"&&query)extra='<span>命中 <b>'+nodes.filter(isMatched).length+'</b> 项</span>';
+  hud.innerHTML='<span>当前视图 <b>'+esc(VIEWS.find(x=>x.k===view).t)+'</b></span>'+
+   '<span>显示 <b>'+nodes.length+'</b> / '+s.nodes+' 节点</span>'+
+   '<span>关系 <b>'+edges.length+'</b> 条</span>'+
+   '<span>全书 <b>'+DATA.stats.pages+'</b> 页</span>'+extra;
+}
+/* ---------- 方案一：星图联动 ---------- */
+function buildStar(){
+  pos=new Map();
+  const types=Object.keys(TYPES).filter(t=>nodes.some(n=>n.type===t));
+  const cx=W/2, cy=H/2;
+  nodes.forEach((n)=>{
+    const ti=Math.max(0,types.indexOf(n.type));
+    const same=nodes.filter(x=>x.type===n.type);
+    const idx=same.indexOf(n);
+    const ang=(idx/Math.max(1,same.length))*Math.PI*2+ti*.47;
+    const rad=70+ti*26+Math.sqrt(idx)*14;
+    pos.set(n.id,{x:cx+Math.cos(ang)*rad,y:cy+Math.sin(ang)*rad,vx:0,vy:0});
+  });
+  alpha=1;
+  for(let k=0;k<45;k++)step();
+  alpha=.75; fitStar();
+}
+function fitStar(){
+  if(!nodes.length)return;
+  let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  nodes.forEach(n=>{const p=pos.get(n.id);if(!p)return;minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);});
+  const pad=90, w=Math.max(1,maxX-minX), h=Math.max(1,maxY-minY);
+  scale=Math.min(2.3,Math.min((W-pad*2)/w,(H-pad*2)/h));
+  scale=Math.max(.18,scale);
+  tx=W/2-(minX+maxX)/2*scale; ty=H/2-(minY+maxY)/2*scale;
+  reheat();
+}
+function reheat(){alpha=Math.max(alpha,.55); if(!anim)anim=requestAnimationFrame(tick);}
+function resize(){
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  W=stage.clientWidth; H=stage.clientHeight;
+  [cv,fcv].forEach(c=>{c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);});
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  fctx.setTransform(DPR,0,0,DPR,0,0);
+  if(!nodes.length){build();return;}
+  if(mode==="star"){if(pos.size)drawStar();else buildStar();}
+  else if(mode==="flow"){if(fpos.size)drawFlow();else buildFlow();}
+}
+function radius(n){return Math.min(15,5.5+Math.sqrt(deg(n.id))*.85);}
+function step(){
+  if(alpha<.018)return;
+  const N=nodes.length, cell=120, grid=new Map();
+  for(let i=0;i<N;i++){
+    const p=pos.get(nodes[i].id);if(!p)continue;
+    const k=Math.floor(p.x/cell)+","+Math.floor(p.y/cell);
+    let b=grid.get(k);if(!b){b=[];grid.set(k,b);}b.push(i);
+  }
+  for(let i=0;i<N;i++){
+    const a=nodes[i],pa=pos.get(a.id); if(!pa)continue;
+    let fx=0,fy=0;
+    const gx=Math.floor(pa.x/cell),gy=Math.floor(pa.y/cell);
+    for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){
+      const list=grid.get((gx+ox)+","+(gy+oy));if(!list)continue;
+      for(const j of list){
+        if(i===j)continue;
+        const b=nodes[j],pb=pos.get(b.id); if(!pb)continue;
+        let dx=pa.x-pb.x,dy=pa.y-pb.y,d2=dx*dx+dy*dy;
+        if(d2<1){dx=(i%7)-3;dy=(j%7)-3;d2=dx*dx+dy*dy+1;}
+        const d=Math.sqrt(d2), minD=radius(a)+radius(b)+12;
+        const rep=Math.min(1400,520/d2);
+        fx+=dx/d*rep; fy+=dy/d*rep;
+        if(d<minD){const push=(minD-d)*.45;fx+=dx/d*push;fy+=dy/d*push;}
+      }
+    }
+    fx+=(W/2-pa.x)*.0025; fy+=(H/2-pa.y)*.0025;
+    pa.vx=(pa.vx+fx*.06)*.82; pa.vy=(pa.vy+fy*.06)*.82;
+  }
+  for(const e of edges){
+    const pa=pos.get(e.s),pb=pos.get(e.t); if(!pa||!pb)continue;
+    const dx=pb.x-pa.x,dy=pb.y-pa.y,d=Math.max(1,Math.sqrt(dx*dx+dy*dy));
+    const target=e.rel==="阅读顺序"||e.rel==="包含页"?72:115;
+    const f=(d-target)*.018;
+    const ux=dx/d*f,uy=dy/d*f;
+    pa.vx+=ux;pa.vy+=uy;pb.vx-=ux;pb.vy-=uy;
+  }
+  for(const n of nodes){
+    const p=pos.get(n.id); if(!p)continue;
+    if(dragNode===n.id){p.vx=0;p.vy=0;continue;}
+    p.x=Math.max(-400,Math.min(W+400,p.x+p.vx*alpha));
+    p.y=Math.max(-400,Math.min(H+400,p.y+p.vy*alpha));
+  }
+  alpha*=.975;
+}
+function isMatched(n){return query&&(n.label.includes(query)||JSON.stringify(n.meta||{}).includes(query));}
+function focusSet(){
+  if(!selected)return null;
+  const s=new Set([selected]);
+  (ADJ[selected]||[]).forEach(x=>s.add(x.other));
+  return s;
+}
+function drawStar(){
+  ctx.clearRect(0,0,W,H);
+  const focus=focusSet();
+  ctx.save();ctx.translate(tx,ty);ctx.scale(scale,scale);
+  for(const e of edges){
+    const pa=pos.get(e.s),pb=pos.get(e.t); if(!pa||!pb)continue;
+    const dim=focus&&!(focus.has(e.s)&&focus.has(e.t));
+    const weak=e.rel==="歌诀含药"||e.rel==="同名互见"||e.rel==="抓主症";
+    ctx.strokeStyle=dim?"rgba(100,116,139,.07)":(e.rel.startsWith("四层贯通")?"rgba(166,59,42,.38)":(weak?"rgba(15,118,110,.16)":"rgba(15,118,110,.30)"));
+    ctx.lineWidth=(focus&&!dim?1.5:1)/Math.max(.4,scale);
+    ctx.setLineDash(weak?[4/Math.max(.4,scale),4/Math.max(.4,scale)]:[]);
+    ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  for(const n of nodes){
+    const p=pos.get(n.id); if(!p)continue;
+    const r=radius(n), col=(TYPES[n.type]||TYPES.cat).color;
+    const dim=focus&&!focus.has(n.id);
+    const hit=isMatched(n);
+    ctx.globalAlpha=dim?.16:1;
+    if(hit||selected===n.id){
+      ctx.beginPath();ctx.arc(p.x,p.y,r+5,0,Math.PI*2);
+      ctx.fillStyle=hit?"rgba(217,119,6,.16)":"rgba(15,118,110,.14)";ctx.fill();
+      ctx.strokeStyle=hit?"#D97706":"#0F766E";ctx.lineWidth=2/Math.max(.4,scale);ctx.stroke();
+    }
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);
+    ctx.fillStyle=col;ctx.fill();
+    ctx.strokeStyle="#fff";ctx.lineWidth=1.6/Math.max(.4,scale);ctx.stroke();
+    const showLabel=!dim&&(selected===n.id||(focus&&focus.has(n.id))||hit||
+      (nodes.length<=70&&scale>.65)||(scale>1.15&&deg(n.id)>=3));
+    if(showLabel){
+      const fs=(selected===n.id?13:11)/Math.max(.55,scale);
+      ctx.font=(selected===n.id?"700 ":"600 ")+fs+"px "+"Microsoft YaHei,sans-serif";
+      ctx.lineWidth=3/Math.max(.55,scale);
+      ctx.strokeStyle="rgba(252,253,253,.92)";
+      ctx.strokeText(n.label,p.x+r+3,p.y+4);
+      ctx.fillStyle=selected===n.id?"#A63B2A":"#12312F";
+      ctx.fillText(n.label,p.x+r+3,p.y+4);
+    }
+    ctx.globalAlpha=1;
+  }
+  ctx.restore();
+}
+function tick(){step();if(mode==="star")drawStar();if(alpha>=.018||dragNode)anim=requestAnimationFrame(tick);else anim=null;}
+function pickStar(x,y){
+  const wx=(x-tx)/scale, wy=(y-ty)/scale;
+  let best=null,bd=1e9;
+  for(let i=nodes.length-1;i>=0;i--){
+    const n=nodes[i],p=pos.get(n.id);if(!p)continue;
+    const dx=wx-p.x,dy=wy-p.y,d=dx*dx+dy*dy,r=radius(n)+5;
+    if(d<r*r&&d<bd){best=n;bd=d;}
+  }
+  return best;
+}
+/* ---------- 方案二：四层贯通 ---------- */
+function colIndexOf(n){
+  const cols=FLOW_COLS[view]||[];
+  for(let i=0;i<cols.length;i++)if(cols[i].k.includes(n.type))return i;
+  return Math.max(0,cols.length-1);
+}
+function buildFlow(){
+  const cols=FLOW_COLS[view]||[];
+  const buckets=cols.map(()=>[]);
+  fclipped=0;
+  nodes.forEach(n=>buckets[colIndexOf(n)].push(n));
+  buckets.forEach(b=>{
+    b.sort((a,b2)=>deg(b2.id)-deg(a.id)||a.label.localeCompare(b2.label,"zh"));
+    if(b.length>COLMAX){fclipped=1;b.length=COLMAX;}
+  });
+  // 邻接重心重排，减少连线交叉
+  for(let pass=0;pass<3;pass++){
+    buckets.forEach((b,ci)=>{
+      const old=new Map(b.map((n,i)=>[n.id,i]));
+      b.sort((a,b2)=>{
+        const bary=id=>{
+          const nb=(ADJ[id]||[]).map(x=>NMAP[x.other]).filter(o=>o&&colIndexOf(o)!==ci);
+          if(!nb.length)return 1e6;
+          return nb.reduce((s,o)=>s+old.get(o.id),0)/nb.length;
+        };
+        const d=bary(a.id)-bary(b2.id);
+        return Math.abs(d)>1e-6?d:a.label.localeCompare(b2.label,"zh");
+      });
+    });
+  }
+  fcols=buckets; fpos=new Map();
+  buckets.forEach((b,ci)=>b.forEach((n,ri)=>fpos.set(n.id,{c:ci,r:ri,x:ci*(COLW+COLGAP),y:44+ri*(NODEH+NODEGAP)})));
+  fitFlow();
+}
+function fitFlow(){
+  if(!fcols.length)return;
+  const maxR=Math.max(1,...fcols.map(b=>b.length));
+  const fw=fcols.length*COLW+(fcols.length-1)*COLGAP;
+  const fh=44+maxR*(NODEH+NODEGAP)+20;
+  const pad=30;
+  fscale=Math.min(1.4,Math.min((W-pad*2)/fw,(H-pad*2)/fh));
+  fscale=Math.max(.28,fscale);
+  ftx=(W-fw*fscale)/2; fty=(H-fh*fscale)/2;
+  drawFlow();
+}
+function drawFlow(){
+  fctx.clearRect(0,0,W,H);
+  const cols=FLOW_COLS[view]||[];
+  const focus=focusSet();
+  const maxR=Math.max(1,...fcols.map(b=>b.length));
+  const fw=fcols.length*COLW+(fcols.length-1)*COLGAP;
+  const fh=44+maxR*(NODEH+NODEGAP)+20;
+  fctx.save();fctx.translate(ftx,fty);fctx.scale(fscale,fscale);
+  // 泳道底
+  cols.forEach((c,ci)=>{
+    const x=ci*(COLW+COLGAP);
+    fctx.fillStyle="rgba(244,248,247,.85)";
+    fctx.strokeStyle="rgba(230,236,235,.95)";
+    fctx.lineWidth=1;
+    fctx.beginPath();fctx.roundRect(x,0,COLW,fh,9);fctx.fill();fctx.stroke();
+    fctx.fillStyle="#0B4E49";fctx.font="700 13px Microsoft YaHei,sans-serif";
+    fctx.fillText(c.t,x+12,25);
+    fctx.fillStyle="#5E837F";fctx.font="600 11px Microsoft YaHei,sans-serif";
+    fctx.fillText(fcols[ci].length+" 项",x+COLW-42,25);
+  });
+  const shown=new Set(fpos.keys());
+  for(const e of edges){
+    if(!shown.has(e.s)||!shown.has(e.t))continue;
+    const pa=fpos.get(e.s),pb=fpos.get(e.t);
+    if(pa.c===pb.c)continue;
+    const back=pa.c>pb.c;
+    const x1=back?pa.x:pa.x+COLW,x2=back?pb.x+COLW:pb.x;
+    const y1=pa.y+NODEH/2,y2=pb.y+NODEH/2;
+    const mx=(x1+x2)/2;
+    const dim=focus&&!(focus.has(e.s)&&focus.has(e.t));
+    const weak=e.rel==="歌诀含药"||e.rel==="同名互见"||e.rel==="抓主症";
+    fctx.strokeStyle=dim?"rgba(100,116,139,.06)":(e.rel.startsWith("四层贯通")?"rgba(166,59,42,.42)":(weak?"rgba(15,118,110,.13)":"rgba(15,118,110,.26)"));
+    fctx.lineWidth=dim?0.7:(focus?1.6:1);
+    fctx.setLineDash(weak?[4,4]:[]);
+    fctx.beginPath();fctx.moveTo(x1,y1);fctx.bezierCurveTo(mx,y1,mx,y2,x2,y2);fctx.stroke();
+  }
+  fctx.setLineDash([]);
+  for(const n of nodes){
+    const p=fpos.get(n.id);if(!p)continue;
+    const col=(TYPES[n.type]||TYPES.cat).color;
+    const dim=focus&&!focus.has(n.id);
+    const hit=isMatched(n);
+    fctx.globalAlpha=dim?.22:1;
+    fctx.fillStyle=(hit||selected===n.id)?"#FFF8ED":"#FFFFFF";
+    fctx.strokeStyle=hit?"#D97706":(selected===n.id?"#0F766E":"#E0E8E6");
+    fctx.lineWidth=(hit||selected===n.id)?1.8:1;
+    fctx.beginPath();fctx.roundRect(p.x,p.y,COLW,NODEH,5);fctx.fill();fctx.stroke();
+    fctx.fillStyle=col;
+    fctx.beginPath();fctx.roundRect(p.x,p.y,4,NODEH,[5,0,0,5]);fctx.fill();
+    fctx.fillStyle=selected===n.id?"#A63B2A":"#12312F";
+    fctx.font=(selected===n.id?"700 ":"600 ")+"11.5px Microsoft YaHei,sans-serif";
+    let label=n.label;
+    while(label.length>3&&fctx.measureText(label).width>COLW-20)label=label.slice(0,-1);
+    if(label!==n.label)label=label.slice(0,-1)+"…";
+    fctx.fillText(label,p.x+11,p.y+17.5);
+    fctx.globalAlpha=1;
+  }
+  fctx.restore();
+}
+function pickFlow(x,y){
+  const wx=(x-ftx)/fscale, wy=(y-fty)/fscale;
+  for(const n of nodes){
+    const p=fpos.get(n.id);if(!p)continue;
+    if(wx>=p.x&&wx<=p.x+COLW&&wy>=p.y&&wy<=p.y+NODEH)return n;
+  }
+  return null;
+}
+/* ---------- 方案三：卡片矩阵 ---------- */
+function buildCards(){
+  const order=["cat","group","meridian","herb","formula","symptom","syndrome","disease","acupoint","page"];
+  const list=nodes.slice().sort((a,b)=>cardSort==="deg"?deg(b.id)-deg(a.id)||a.label.localeCompare(b.label,"zh"):a.label.localeCompare(b.label,"zh"));
+  let html='<div class="cbar"><span>排序</span>'+
+    '<button class="chip'+(cardSort==="deg"?" on":"")+'" data-s="deg">关联度优先</button>'+
+    '<button class="chip'+(cardSort==="name"?" on":"")+'" data-s="name">名称排序</button>'+
+    '<span style="margin-left:auto">当前 '+esc(VIEWS.find(x=>x.k===view).t)+' · '+list.length+' 项</span></div>';
+  order.forEach(t=>{
+    const arr=list.filter(n=>n.type===t);
+    if(!arr.length)return;
+    const meta=TYPES[t];
+    html+='<section class="cgrp"><h3><i style="background:'+meta.color+'"></i>'+esc(meta.name)+'<em>'+arr.length+'</em></h3><div class="cgrid">';
+    arr.slice(0,240).forEach(n=>{
+      const keys=META_KEYS.filter(k=>n.meta&&n.meta[k]);
+      const brief=keys.slice(0,2).map(k=>'<strong>'+esc(k)+'：</strong>'+esc(String(n.meta[k]).slice(0,56))).join("<br>");
+      html+='<div class="card'+(selected===n.id?" sel":"")+'" data-id="'+esc(n.id)+'" style="border-top-color:'+meta.color+'">'+
+        '<b>'+esc(n.label)+'</b>'+
+        (brief?'<p>'+brief+'</p>':'')+
+        '<div class="cfoot"><span>关联 '+deg(n.id)+'</span><a href="'+esc(hrefOf(n.src))+'" target="_blank" rel="noopener">原页 ↗</a></div></div>';
+    });
+    if(arr.length>240)html+='<p style="font-size:11px;color:var(--ink-soft)">本类共 '+arr.length+' 项，卡片墙展示前 240 项；完整列表请用搜索或星图联动视图。</p>';
+    html+='</div></section>';
+  });
+  cardsEl.innerHTML=html;
+  cardsEl.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{cardSort=b.dataset.s;buildCards();}));
+  cardsEl.querySelectorAll(".card").forEach(el=>el.addEventListener("click",e=>{
+    if(e.target.tagName==="A")return;
+    const n=NMAP[el.dataset.id];if(!n)return;
+    selected=n.id;showPanel(n);buildCards();
+  }));
+}
+function fit(){if(mode==="star")fitStar();else if(mode==="flow")fitFlow();else cardsEl.scrollTop=0;}
+/* ---------- 共用详情面板与交互 ---------- */
+function showPanel(n){
+  if(!n){panel.innerHTML='<div class="empty">点击图中任意节点，查看出处、原文要点与关联实体。</div>';if(mode==="card")buildCards();return;}
+  const t=TYPES[n.type]||TYPES.cat;
+  const rels=(ADJ[n.id]||[]).slice().sort((a,b)=>a.rel.localeCompare(b.rel,"zh"));
+  let html='<span class="ptype" style="background:'+t.color+'">'+t.name+'</span><h2>'+esc(n.label)+'</h2>';
+  if(n.src)html+='<a class="plink" href="'+esc(hrefOf(n.src))+'" target="_blank" rel="noopener">↗ 打开原页 '+esc(hrefOf(n.src))+'</a>';
+  const meta=n.meta||{};
+  const keys=Object.keys(meta).filter(k=>meta[k]);
+  if(keys.length){
+    html+='<dl class="pmeta">'+keys.map(k=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(meta[k])+'</dd></div>').join("")+'</dl>';
+  }
+  html+='<h3>关联实体（'+rels.length+'）</h3>';
+  if(rels.length){
+    html+='<div class="rel-list">'+rels.slice(0,60).map(r=>{
+      const o=NMAP[r.other];
+      if(!o)return "";
+      return '<div class="rel" data-id="'+esc(o.id)+'"><em>'+esc(r.rel)+'</em><span>'+esc(o.label)+'</span></div>';
+    }).join("")+'</div>';
+    if(rels.length>60)html+='<p style="color:var(--ink-soft);font-size:11px">仅列前 60 条，点击节点可切换聚焦。</p>';
+  }else{
+    html+='<p style="color:var(--ink-soft);font-size:11.5px">当前视图无关联边。</p>';
+  }
+  panel.innerHTML=html;
+  panel.querySelectorAll(".rel").forEach(el=>el.addEventListener("click",()=>{
+    const o=NMAP[el.dataset.id]; if(!o)return;
+    if(!nodes.some(x=>x.id===o.id)){build();}
+    selected=o.id; showPanel(o);
+    if(mode==="star")reheat();else if(mode==="flow")drawFlow();else buildCards();
+  }));
+  if(mode==="card")buildCards();
+}
+function toStage(e){const r=stage.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+stage.addEventListener("mousedown",e=>{
+  const [x,y]=toStage(e);
+  if(mode==="star"){
+    const n=pickStar(x,y);
+    moved=false;lastX=e.clientX;lastY=e.clientY;
+    if(n){dragNode=n.id;selected=n.id;showPanel(n);reheat();}
+    else{panning=true;cv.classList.add("drag");}
+  }else if(mode==="flow"){
+    const n=pickFlow(x,y);
+    moved=false;lastX=e.clientX;lastY=e.clientY;
+    if(n){selected=n.id;showPanel(n);drawFlow();}
+    else{panning=true;fcv.classList.add("drag");}
+  }
+});
+window.addEventListener("mousemove",e=>{
+  if(mode==="card")return;
+  const [x,y]=toStage(e);
+  if(dragNode){
+    const p=pos.get(dragNode);
+    if(p){p.x=(x-tx)/scale;p.y=(y-ty)/scale;p.vx=p.vy=0;moved=true;reheat();}
+  }else if(panning){
+    if(mode==="star"){tx+=e.clientX-lastX;ty+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved=true;drawStar();}
+    else{ftx+=e.clientX-lastX;fty+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved=true;drawFlow();}
+  }else{
+    const n=mode==="star"?pickStar(x,y):pickFlow(x,y);
+    hover=n;
+    if(n){tip.style.display="block";tip.textContent=n.label+" · "+(TYPES[n.type]||TYPES.cat).name;tip.style.left=(x+14)+"px";tip.style.top=(y+12)+"px";}
+    else tip.style.display="none";
+    if(mode==="star")cv.style.cursor=n?"pointer":"grab";
+    else fcv.style.cursor=n?"pointer":"grab";
+  }
+});
+window.addEventListener("mouseup",()=>{dragNode=null;panning=false;cv.classList.remove("drag");fcv.classList.remove("drag");});
+stage.addEventListener("mouseleave",()=>{tip.style.display="none";});
+stage.addEventListener("wheel",e=>{
+  e.preventDefault();
+  const [x,y]=toStage(e);
+  if(mode==="card")return;
+  if(mode==="flow"&&!e.ctrlKey){
+    ftx-=e.deltaX||0;fty-=e.deltaY||0;drawFlow();return;
+  }
+  const wx=(x-(mode==="star"?tx:ftx))/(mode==="star"?scale:fscale);
+  const wy=(y-(mode==="star"?ty:fty))/(mode==="star"?scale:fscale);
+  const k=e.deltaY<0?1.12:1/1.12;
+  if(mode==="star"){
+    scale=Math.max(.14,Math.min(3,scale*k));
+    tx=x-wx*scale;ty=y-wy*scale;drawStar();
+  }else{
+    fscale=Math.max(.2,Math.min(2.6,fscale*k));
+    ftx=x-wx*fscale;fty=y-wy*fscale;drawFlow();
+  }
+},{passive:false});
+document.getElementById("search").addEventListener("input",e=>{
+  query=e.target.value.trim();
+  const hit=nodes.filter(isMatched);
+  if(hit.length){const n=hit[0];selected=n.id;showPanel(n);}
+  updateHud();
+  if(mode==="star")drawStar();else if(mode==="flow")drawFlow();else buildCards();
+});
+document.getElementById("fit").addEventListener("click",()=>{selected=null;showPanel(null);fit();});
+window.addEventListener("resize",resize);
+
+initViews();
+syncSchemeUI();
+resize();
+setView("main");
+</script>
+</body>
+</html>
