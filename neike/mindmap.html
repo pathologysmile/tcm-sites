@@ -34,6 +34,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13p
 .tbtn{height:30px;display:inline-flex;align-items:center;padding:0 11px;border:1px solid var(--line);
   border-radius:6px;color:var(--ink-soft);text-decoration:none;font-size:12.5px;white-space:nowrap}
 .tbtn:hover{border-color:var(--accent);color:var(--primary)}
+.tbtn.pri{background:#0F8A78;border-color:#0F8A78;color:#fff}
+.tbtn.pri:hover{background:#0C7466;border-color:#0C7466;color:#fff}
 
 /* 画布 */
 .stage{position:absolute;inset:54px 0 34px 0;overflow:hidden;cursor:grab;
@@ -93,7 +95,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13p
   <button class="btn" data-act="collapse">只留编</button>
   <button class="btn" data-act="fit">适配窗口</button>
   <div class="sp"></div>
-  <a class="tbtn" href="graph.html">知识图谱</a>
+  <a class="tbtn pri" href="graph.html">打开知识图谱</a>
   <a class="tbtn" href="index.html">← 回全书</a>
 </div>
 
