@@ -51,7 +51,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13p
 .root em{display:block;font-style:normal;font-size:10px;letter-spacing:.22em;opacity:.72;margin-top:4px;
   font-family:var(--mono)}
 
-.gnode{position:absolute;display:flex;align-items:center;gap:8px;width:208px;height:36px;
+.gnode{position:absolute;display:flex;align-items:center;gap:8px;width:auto;min-width:150px;max-width:208px;height:36px;
   padding:0 9px 0 11px;border-radius:6px;border:1px solid #CBE3DE;background:#EEF7F5;
   color:var(--accent-ink);font-size:12.5px;font-weight:700;cursor:pointer;user-select:none;
   transition:background .12s,border-color .12s,box-shadow .12s;overflow:hidden}
@@ -62,7 +62,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13p
 .gnode.open{background:var(--primary);border-color:var(--primary);color:#fff}
 .gnode.open .gc{color:var(--primary);border-color:transparent}
 
-.pnode{position:absolute;display:block;width:236px;height:22px;line-height:20px;padding:0 10px;
+.pnode{position:absolute;display:block;width:auto;min-width:112px;max-width:236px;height:22px;line-height:20px;padding:0 10px;
   border:1px solid var(--line);border-radius:5px;background:#fff;color:#24413F;font-size:12px;
   text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   transition:border-color .12s,color .12s,box-shadow .12s}
@@ -218,7 +218,8 @@ function layout() {
       const d = dom[r.gi];
       const y = off + r.y;
       if (r.kind === 'group') {
-        d.g.style.left = gx + 'px';
+        if (side === 'left') { d.g.style.left = 'auto'; d.g.style.right = (W - (gx + GW)) + 'px'; }
+        else { d.g.style.right = 'auto'; d.g.style.left = gx + 'px'; }
         d.g.style.top = y + 'px';
         d.g.style.display = '';
         d.g.classList.toggle('open', open.has(r.gi));
@@ -226,7 +227,8 @@ function layout() {
         pos['g' + r.gi] = { x: gx, y, sign };
       } else {
         const a = d.pages[r.pi];
-        a.style.left = px + 'px';
+        if (side === 'left') { a.style.left = 'auto'; a.style.right = (W - (px + PW)) + 'px'; }
+        else { a.style.right = 'auto'; a.style.left = px + 'px'; }
         a.style.top = y + 'px';
         a.style.display = '';
         a.classList.toggle('l', side === 'left');
@@ -369,8 +371,9 @@ function search() {
   layout();
   if (first) {
     const el = dom[first.g.i].pages[first.pi];
-    const x = parseFloat(el.style.left) + PW / 2;
-    const y = parseFloat(el.style.top) + PH / 2;
+    const cr = canvas.getBoundingClientRect(), er = el.getBoundingClientRect();
+    const x = (er.left + er.width / 2 - cr.left) / scale;
+    const y = (er.top + er.height / 2 - cr.top) / scale;
     tx = stage.clientWidth / 2 - x * scale;
     ty = stage.clientHeight / 2 - y * scale;
     applyTransform();
